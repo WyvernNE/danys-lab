@@ -52,7 +52,7 @@ export async function getExperiences(): Promise<Experience[]> {
 	return sorted.map((post, index) => {
 		const data = post.data.experience!;
 		const score = computeScore(data);
-		const pillar = post.data.category ?? "";
+		const pillar = getPillarName(post) ?? "";
 		const previous = lastByPillar.get(pillar) ?? null;
 		const delta =
 			previous && score !== null ? round1(score - previous.score) : null;
@@ -90,7 +90,13 @@ export function formatScore(n: number, lang: string): string {
 	});
 }
 
-/** Les 4 piliers avec leurs textes traduits. */
+/** Nom du pilier d'un article : le premier de ses tags qui est un pilier. */
+export function getPillarName(post: Post): string | null {
+	const names = getPillars().map((p) => p.name);
+	return (post.data.tags ?? []).find((tag) => names.includes(tag)) ?? null;
+}
+
+/** Les 3 piliers (Boissons, Berne, Tech) avec leurs textes traduits. */
 export function getPillars() {
 	const texts = messages.lab.pillars as Record<
 		string,

@@ -17,15 +17,14 @@ export const labConfig = {
 		github: "https://github.com/WyvernNE",
 	},
 	/**
-	 * Les 4 piliers, dans l'ordre d'affichage. `key` relie un pilier à ses
+	 * Les 3 rubriques (piliers), dans l'ordre d'affichage. `key` relie un pilier à ses
 	 * textes (`lab.pillars.<key>` dans shirones/i18n/messages/<langue>.json) ;
 	 * la catégorie d'un article doit porter le nom traduit du pilier.
 	 */
 	pillars: [
-		{ key: "boire", icon: "material-symbols:coffee-outline-rounded" },
-		{ key: "bouger", icon: "material-symbols:directions-run-rounded" },
+		{ key: "boissons", icon: "material-symbols:coffee-outline-rounded" },
 		{ key: "berne", icon: "material-symbols:map-outline-rounded" },
-		{ key: "batir", icon: "material-symbols:construction-rounded" },
+		{ key: "tech", icon: "material-symbols:code-rounded" },
 	],
 	/**
 	 * Gamification : chaque expérience publiée = +1 repère. Seuils (en repères)

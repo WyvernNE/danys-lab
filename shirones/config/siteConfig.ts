@@ -86,7 +86,7 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 		homeText: {
 			// 仅在首页 Banner 中显示，标题与副标题会上下居中排列。
 			enable: true,
-			title: "Dany's Lab",
+			title: messages.site.bannerTitle,
 			subtitle: messages.site.bannerSubtitles,
 			typewriter: {
 				// 副标题逐字显示；关闭后直接显示完整副标题。

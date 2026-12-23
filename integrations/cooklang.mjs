@@ -29,8 +29,8 @@ const postsDir = (code) => join(ROOT, "shirones/content", code, "posts");
 const outputDir = (code) => join(postsDir(code), "recettes");
 const IMAGE_EXTS = [".webp", ".jpg", ".jpeg", ".png", ".avif"];
 
-// Série par défaut des recettes (la catégorie par défaut est traduite :
-// `recipes.defaultCategory` dans shirones/i18n/messages/<langue>.json).
+// Série par défaut des recettes (le tag de pilier par défaut est traduit :
+// `recipes.defaultTag` dans shirones/i18n/messages/<langue>.json).
 const DEFAULT_SERIES = "labo-cafe";
 
 // Champs de l'en-tête Cooklang recopiés tels quels dans l'article.
@@ -258,13 +258,15 @@ export function convertRecipes(code = currentLocaleCode(), logger = {}) {
 		if (!published) warn(`[cooklang] ${code}/${name} : pas de date « published », date du jour utilisée.`);
 
 		const data = {
-			category: t.defaultCategory,
 			series: DEFAULT_SERIES,
 		};
 		for (const key of PASSTHROUGH) if (raw[key] !== undefined) data[key] = raw[key];
 		data.title ??= slug;
 		data.published = published ?? new Date().toISOString().slice(0, 10);
 		if (Array.isArray(metadata.tags) && metadata.tags.length) data.tags = metadata.tags;
+		// Toute recette porte le tag du pilier « Boissons » (recipes.defaultTag).
+		data.tags = Array.isArray(data.tags) ? data.tags : [];
+		if (!data.tags.includes(t.defaultTag)) data.tags.unshift(t.defaultTag);
 
 		const outDir = join(OUTPUT_DIR, slug);
 		mkdirSync(outDir, { recursive: true });

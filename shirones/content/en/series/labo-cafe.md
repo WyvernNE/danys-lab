@@ -1,7 +1,6 @@
 ---
 title: Drinks lab
 status: ongoing
-defaultCategory: Drink
 ---
 
 Coffee, matcha, cocktails: every drink is an experiment, tested and rated with

@@ -3,8 +3,7 @@
 title: "Étude de cas : augmenter la visibilité du café X"
 published: 2026-11-25
 description: "Comment je rendrais le café X plus visible auprès des expats et télétravailleurs bernois."
-tags: [Étude de cas, Marketing]
-category: Bâtir
+tags: [Tech, Étude de cas, Marketing]
 draft: true
 # Projet non commandé : affiche le badge « Projet conceptuel ». Retire-le pour un vrai client.
 conceptual: true

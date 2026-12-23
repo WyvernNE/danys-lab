@@ -32,10 +32,20 @@ dans `node_modules/shirones` : on ne le modifie pas, on le configure.
 - Positionnement : « Un Neuchâtelois perdu à Berne » (EN : « A Romand lost in Bern »).
   Méthode : je teste, je note, j'ajuste. Signature : « Un peu moins perdu qu'hier. »
   Gamification : chaque expérience = +1 repère ; niveaux dans `shirones/labConfig.ts`.
-- Règles de design « Cozy · Simple · Opti » (internes, pas un slogan). Charte minimaliste : pas d'effets décoratifs (machine à écrire, carrousel, vagues,
-  textures, sélecteurs de couleurs) ; le côté « riche » est réservé aux données.
-- 4 piliers = 4 catégories : Boire, Bouger, Berne, Bâtir (EN : Drink, Move, Bern,
-  Build). Liste et icônes : `shirones/labConfig.ts` ; textes : `lab.pillars` des messages.
+- Règles de design « Cozy · Simple · Opti » (internes, pas un slogan). Charte minimaliste et un peu geek : pas d'effets décoratifs (machine à écrire, carrousel,
+  vagues, sélecteurs de couleurs) ; seul décor admis : le papier quadrillé très léger.
+  Le côté « riche » est réservé aux données (fiches techniques, graphiques).
+- Tout le site est un blog. Les 3 piliers sont des **tags** (pas des catégories) :
+  Boissons, Berne, Tech (EN : Drinks, Bern, Tech). Un article peut en porter plusieurs ;
+  le premier sert de pilier principal (`getPillarName`). Les recettes reçoivent le tag
+  `recipes.defaultTag` automatiquement. Liste et icônes : `shirones/labConfig.ts` ;
+  textes : `lab.pillars` des messages. Le menu les lie aux archives filtrées (`/archive/?tag=…`).
+- Accueil (page 1) : `src/components/organisms/PostPage.astro` ajoute
+  `src/components/lab/LabHome.astro` (compteur essais · approuvés · ratés, tuiles des
+  piliers, journal en pixels filtrable en CSS) avant la liste du thème (3 articles).
+  Un essai compte comme approuvé ou raté selon `experience.result` (`approved` / `failed`).
+- Style « labo » global (papier quadrillé léger, `--lab-mono` pour les chiffres, bannière
+  d'accueil plus basse) : bloc `<style>` de `shirones/config/FooterConfig.html`.
 - Liens (Luma, Instagram, YouTube, email) : `shirones/labConfig.ts`. Vide = masqué.
 - Champs d'en-tête ajoutés aux articles et recettes (`src/content.config.ts`) :
   `experience` (bloc « Expérience #… » + « Verdict » avec Indice confort et radar),

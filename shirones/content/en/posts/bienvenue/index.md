@@ -4,8 +4,7 @@ published: 2026-10-02
 updated: 2026-11-25
 description: "A Romand lost in Bern: how things work here."
 image: ./cover.webp
-tags: [Announcement]
-category: Build
+tags: [Tech, Announcement]
 pinned: true
 ---
 

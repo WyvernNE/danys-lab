@@ -4,8 +4,7 @@ published: 2026-10-02
 updated: 2026-11-25
 description: "Un Neuchâtelois perdu à Berne : comment ça marche ici."
 image: ./cover.webp
-tags: [Annonce]
-category: Bâtir
+tags: [Tech, Annonce]
 pinned: true
 ---
 
