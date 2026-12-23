@@ -3,8 +3,7 @@
 title: "Case study: boosting café X's visibility"
 published: 2026-11-25
 description: "How I would make café X more visible to expats and remote workers in Bern."
-tags: [Case study, Marketing]
-category: Build
+tags: [Tech, Case study, Marketing]
 draft: true
 # Self-initiated project: shows the "Concept project" badge. Remove it for a real client.
 conceptual: true

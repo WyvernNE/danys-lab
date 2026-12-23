@@ -3,6 +3,12 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { postSchema, momentSchema, specSchema, seriesSchema } from "shirones/collections";
 import { currentLocaleCode } from "../shirones/i18n/locales.mjs";
+import { messages } from "../shirones/i18n/messages.mjs";
+import { labConfig } from "../shirones/labConfig";
+
+const pillarNames: string[] = labConfig.pillars.map(
+	(p) => (messages.lab.pillars as Record<string, { name: string }>)[p.key].name,
+);
 
 // Contenu de la langue en cours de construction : shirones/content/<langue>/.
 const root = `./shirones/content/${currentLocaleCode()}`;
@@ -31,6 +37,8 @@ const posts = defineCollection({
 			z
 			.object({
 				number: z.number().int().positive(),
+				// Résultat de l'essai : approuvé (je le referais tel quel) ou raté.
+				result: z.enum(["approved", "failed"]).nullish(),
 				hypothesis: z.string(),
 				variable: z.string().nullish(),
 				duration: z.string().nullish(),
@@ -54,7 +62,12 @@ const posts = defineCollection({
 		conceptual: z.boolean().nullish(),
 		// Contenu sponsorisé : nom du partenaire, affiché en tête (mention obligatoire).
 		sponsor: z.string().nullish(),
-	}),
+	}).transform((data) => ({
+		...data,
+		// Les piliers sont des tags. Le thème, lui, affiche une catégorie : on lui donne
+		// le premier tag de pilier, pour ne jamais voir « Sans catégorie ».
+		category: data.category || (data.tags ?? []).find((tag) => pillarNames.includes(tag)) || data.category,
+	})),
 });
 
 const moments = defineCollection({

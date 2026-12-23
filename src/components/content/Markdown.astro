@@ -53,6 +53,7 @@ const delta =
 			<dt>{t.experience.hypothesis}</dt><dd>{exp.data.hypothesis}</dd>
 			{exp.data.variable && <><dt>{t.experience.variable}</dt><dd>{exp.data.variable}</dd></>}
 			{exp.data.duration && <><dt>{t.experience.duration}</dt><dd>{exp.data.duration}</dd></>}
+			{exp.data.result && <><dt>{t.experience.result}</dt><dd><span class:list={["lab-exp__result", `lab-exp__result--${exp.data.result}`]}>{t.experience[exp.data.result]}</span></dd></>}
 		</dl>
 	</section>
 )}
@@ -118,6 +119,29 @@ const delta =
 		font-size: 0.9rem;
 		line-height: 1.6;
 		color: var(--on-surface);
+	}
+	/* Fiche technique en tête d'article : bloc sombre, façon datasheet. */
+	.lab-exp:not(.lab-exp--verdict) {
+		background: var(--inverse-surface, #2b1a12);
+		color: var(--inverse-on-surface, #f6e7d8);
+	}
+	.lab-exp:not(.lab-exp--verdict) .lab-exp__title {
+		color: var(--inverse-primary, #e0b98f);
+	}
+	.lab-exp:not(.lab-exp--verdict) .lab-exp__grid dt {
+		color: color-mix(in oklab, var(--inverse-on-surface, #f6e7d8) 70%, transparent);
+	}
+	.lab-exp__result {
+		padding: 0.05rem 0.55rem;
+		border-radius: 999px;
+		font-weight: 700;
+		background: var(--inverse-primary, #e0b98f);
+		color: var(--inverse-surface, #2b1a12);
+	}
+	.lab-exp__result--failed {
+		background: transparent;
+		color: inherit;
+		border: 1.5px dashed currentColor;
 	}
 	.lab-exp--verdict {
 		margin: 2rem 0 1.5rem;

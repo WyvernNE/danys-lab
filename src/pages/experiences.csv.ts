@@ -2,7 +2,7 @@
  * Données ouvertes : toutes les expériences au format CSV (/experiences.csv).
  */
 import type { APIRoute } from "astro";
-import { getCriteria, getExperiences } from "../lab/experiences";
+import { getCriteria, getExperiences, getPillarName } from "../lab/experiences";
 
 const cell = (v: unknown) => {
 	const s = v === null || v === undefined ? "" : String(v);
@@ -15,7 +15,7 @@ export const GET: APIRoute = async ({ site }) => {
 	const rows = experiences.map((e) => [
 		e.data.number,
 		e.post.data.title,
-		e.post.data.category ?? "",
+		getPillarName(e.post) ?? "",
 		e.score ?? "",
 		e.post.data.published.toISOString().slice(0, 10),
 		e.data.hypothesis,

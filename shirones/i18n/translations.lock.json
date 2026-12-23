@@ -2,16 +2,16 @@
 	"en": {
 		"content:moments/.gitkeep": "e3b0c44298fc1c14",
 		"content:posts/bienvenue/cover.webp": "f81a8f16a94d8c92",
-		"content:posts/bienvenue/index.md": "8ce2c53b93bb1d10",
-		"content:posts/modele-etude-de-cas/index.md": "ecaab7a7cdb6c2c2",
-		"content:series/labo-cafe.md": "efd4d943e174525d",
+		"content:posts/bienvenue/index.md": "bdd45f6e3f6cd724",
+		"content:posts/modele-etude-de-cas/index.md": "6b20ed33c78240b1",
+		"content:series/labo-cafe.md": "46a5ddf6a6742082",
 		"content:spec/about.md": "f9721b76dc8d03a5",
 		"content:spec/collab.md": "468d23bc3ffcc443",
 		"content:spec/events.md": "4a078228019bb3b6",
-		"messages:": "c81e33d32908ae15",
-		"recipes:espresso.cook": "a977a27bf75af37c",
+		"messages:": "5b94783ccae17c03",
+		"recipes:espresso.cook": "c91a948b8c85e126",
 		"recipes:espresso.webp": "a0ca2d2f58b2b34e",
-		"recipes:matcha-latte.cook": "2dd527df506aa5d0",
+		"recipes:matcha-latte.cook": "1ee82b8544ac9535",
 		"recipes:matcha-latte.webp": "43f485b3f28504eb"
 	}
 }

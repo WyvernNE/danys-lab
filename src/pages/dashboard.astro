@@ -8,7 +8,7 @@ import { url } from "@utils/url-utils";
 import { Icon } from "astro-icon/components";
 import SpecPage from "../components/lab/SpecPage.astro";
 import { barsSvg, columnsSvg } from "../lab/charts";
-import { formatNumber, formatScore, getExperiences, getLevel, getPillars } from "../lab/experiences";
+import { formatNumber, formatScore, getExperiences, getLevel, getPillarName, getPillars } from "../lab/experiences";
 import { currentLocaleCode } from "../../shirones/i18n/locales.mjs";
 import { messages } from "../../shirones/i18n/messages.mjs";
 
@@ -27,7 +27,7 @@ const words = posts.reduce(
 const pillars = getPillars();
 const byPillar = pillars.map((p) => ({
 	label: p.name,
-	value: posts.filter((post) => post.data.category === p.name).length,
+	value: posts.filter((post) => post.data.tags?.includes(p.name)).length,
 }));
 const columns = columnsSvg(
 	scored.map((e) => ({
@@ -97,7 +97,7 @@ const stats = [
 								<tr>
 									<td class="mono">{formatNumber(e.data.number)}</td>
 									<td><a href={e.url}>{e.post.data.title}</a></td>
-									<td>{e.post.data.category}</td>
+									<td>{getPillarName(e.post) ?? ""}</td>
 									<td class="num mono">{e.score !== null ? formatScore(e.score, lang) : "–"}</td>
 									<td class="mono">{dateFmt.format(e.post.data.published)}</td>
 								</tr>

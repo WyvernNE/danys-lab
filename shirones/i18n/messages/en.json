@@ -2,8 +2,9 @@
 	"site": {
 		"subtitle": "A Romand lost in Bern — I test, I score, I tweak.",
 		"bannerSubtitles": [
-			"A Romand lost in Bern."
-		]
+			"Here I write about drinks, Bern and tech: what I test, what works and what fails."
+		],
+		"bannerTitle": "Hi, I'm Dany."
 	},
 	"profile": {
 		"bio": "A Romand lost in Bern. I test, I score, I tweak, until it feels like home."
@@ -38,7 +39,6 @@
 		}
 	},
 	"recipes": {
-		"defaultCategory": "Drink",
 		"servings": "Servings",
 		"time": "Time",
 		"difficulty": "Difficulty",
@@ -46,25 +46,22 @@
 		"cookware": "Equipment",
 		"steps": "Steps",
 		"prepTime": "prep",
-		"cookTime": "cook"
+		"cookTime": "cook",
+		"defaultTag": "Drinks"
 	},
 	"lab": {
 		"pillars": {
-			"boire": {
-				"name": "Drink",
-				"description": "Coffee, matcha, cocktails: drinks that make the day a bit softer."
-			},
-			"bouger": {
-				"name": "Move",
-				"description": "Sport, outings and events: moving without overthinking it."
+			"boissons": {
+				"name": "Drinks",
+				"description": "My recipes in Cooklang, with their tries, their fails and their taste profile."
 			},
 			"berne": {
 				"name": "Bern",
-				"description": "Walks, spots and addresses to enjoy Bern comfortably."
+				"description": "Addresses, cafés, Sunday volleyball and the events I go to."
 			},
-			"batir": {
-				"name": "Build",
-				"description": "Projects, case studies, tools and the backstage of this site."
+			"tech": {
+				"name": "Tech",
+				"description": "How I use AI, code and my tools, explained by testing them."
 			}
 		},
 		"experience": {
@@ -82,7 +79,10 @@
 			"signature": "A little less lost than yesterday.",
 			"radar": "Comfort Index breakdown",
 			"landmark": "+1 landmark",
-			"landmarkNumber": "landmark #"
+			"landmarkNumber": "landmark #",
+			"result": "Result",
+			"approved": "approved",
+			"failed": "failed"
 		},
 		"conceptual": {
 			"badge": "Concept project",
@@ -132,6 +132,25 @@
 			"Curious tourist",
 			"Almost Bernese",
 			"Bernese by adoption"
-		]
+		],
+		"home": {
+			"tries": "tries",
+			"approved": "approved",
+			"failed": "failed",
+			"countersLabel": "Tries counter",
+			"pillarsLabel": "Sections",
+			"articles": "posts",
+			"journalTitle": "1 pixel = 1 landmark",
+			"journalText": "Each square is a day. The darker it is, the more I published that day.",
+			"all": "All",
+			"journalTotal": "landmarks since",
+			"less": "Less",
+			"more": "More",
+			"latest": "Latest posts",
+			"allPosts": "The whole blog",
+			"dayNone": "nothing that day",
+			"day": "landmark(s)",
+			"article": "post"
+		}
 	}
 }

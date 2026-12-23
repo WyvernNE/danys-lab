@@ -48,6 +48,7 @@ content:
         label: Tags
         type: string
         list: true
+        description: "Mets au moins un pilier : Boissons, Berne ou Tech (en anglais : Drinks, Bern, Tech)"
       - name: servings
         label: Portions
         type: number
@@ -59,15 +60,12 @@ content:
         label: Difficulté
         type: string
         description: "Ex. : facile, moyen, difficile"
-      - name: category
-        label: Pilier
-        type: string
-        description: "Boire, Bouger, Berne ou Bâtir (en anglais : Drink, Move, Bern, Build)"
       - name: experience
         label: Expérience (bloc en tête + verdict en fin d'article)
         type: object
         fields:
           - { name: number, label: Numéro, type: number, required: true }
+          - { name: result, label: "Résultat (approved = approuvé, failed = raté)", type: select, options: { values: [approved, failed] } }
           - { name: hypothesis, label: Hypothèse, type: text, required: true }
           - { name: variable, label: Variable, type: string }
           - { name: duration, label: Durée, type: string }
@@ -130,15 +128,12 @@ content:
       - name: image
         label: Couverture
         type: image
-      - name: category
-        label: Pilier
-        type: string
-        description: "Boire, Bouger, Berne ou Bâtir (en anglais : Drink, Move, Bern, Build)"
       - name: experience
         label: Expérience (bloc en tête + verdict en fin d'article)
         type: object
         fields:
           - { name: number, label: Numéro, type: number, required: true }
+          - { name: result, label: "Résultat (approved = approuvé, failed = raté)", type: select, options: { values: [approved, failed] } }
           - { name: hypothesis, label: Hypothèse, type: text, required: true }
           - { name: variable, label: Variable, type: string }
           - { name: duration, label: Durée, type: string }
@@ -165,6 +160,7 @@ content:
         label: Tags
         type: string
         list: true
+        description: "Mets au moins un pilier : Boissons, Berne ou Tech (en anglais : Drinks, Bern, Tech)"
       - name: series
         label: Série (identifiant, ex. labo-cafe)
         type: string

@@ -2,8 +2,9 @@
 	"site": {
 		"subtitle": "Un Neuchâtelois perdu à Berne — je teste, je note, j'ajuste.",
 		"bannerSubtitles": [
-			"Un Neuchâtelois perdu à Berne."
-		]
+			"Ici, je parle de boissons, de Berne et de tech : ce que je teste, ce qui marche et ce qui rate."
+		],
+		"bannerTitle": "Salut, moi c'est Dany."
 	},
 	"profile": {
 		"bio": "Neuchâtelois perdu à Berne. Je teste, je note, j'ajuste, jusqu'à m'y sentir chez moi."
@@ -38,7 +39,6 @@
 		}
 	},
 	"recipes": {
-		"defaultCategory": "Boire",
 		"servings": "Portions",
 		"time": "Temps",
 		"difficulty": "Difficulté",
@@ -46,25 +46,22 @@
 		"cookware": "Matériel",
 		"steps": "Étapes",
 		"prepTime": "préparation",
-		"cookTime": "cuisson"
+		"cookTime": "cuisson",
+		"defaultTag": "Boissons"
 	},
 	"lab": {
 		"pillars": {
-			"boire": {
-				"name": "Boire",
-				"description": "Café, matcha, cocktails : des boissons qui rendent la journée plus douce."
-			},
-			"bouger": {
-				"name": "Bouger",
-				"description": "Sport, sorties et events : bouger sans se prendre la tête."
+			"boissons": {
+				"name": "Boissons",
+				"description": "Mes recettes en Cooklang, avec leurs essais, leurs ratés et leur profil de goût."
 			},
 			"berne": {
 				"name": "Berne",
-				"description": "Balades, spots et adresses pour vivre Berne confortablement."
+				"description": "Les adresses, les cafés, le volley du dimanche et les events où je vais."
 			},
-			"batir": {
-				"name": "Bâtir",
-				"description": "Projets, études de cas, outils et coulisses de ce site."
+			"tech": {
+				"name": "Tech",
+				"description": "Comment j'utilise l'IA, le code et mes outils, expliqué en testant."
 			}
 		},
 		"experience": {
@@ -82,7 +79,10 @@
 			"signature": "Un peu moins perdu qu'hier.",
 			"radar": "Détail de l'Indice confort",
 			"landmark": "+1 repère",
-			"landmarkNumber": "repère n°"
+			"landmarkNumber": "repère n°",
+			"result": "Résultat",
+			"approved": "approuvé",
+			"failed": "raté"
 		},
 		"conceptual": {
 			"badge": "Projet conceptuel",
@@ -132,7 +132,26 @@
 			"Touriste éclairé",
 			"Presque Bernois",
 			"Bernois d'adoption"
-		]
+		],
+		"home": {
+			"tries": "essais",
+			"approved": "approuvés",
+			"failed": "ratés",
+			"countersLabel": "Compteur d'essais",
+			"pillarsLabel": "Rubriques",
+			"articles": "articles",
+			"journalTitle": "1 pixel = 1 repère",
+			"journalText": "Chaque case est un jour. Plus elle est foncée, plus j'ai publié de choses ce jour-là.",
+			"all": "Tout",
+			"journalTotal": "repères depuis",
+			"less": "Moins",
+			"more": "Plus",
+			"latest": "Derniers articles",
+			"allPosts": "Tout le blog",
+			"dayNone": "rien ce jour-là",
+			"day": "repère(s)",
+			"article": "article"
+		}
 	},
 	"theme": {
 		"home": "Accueil",

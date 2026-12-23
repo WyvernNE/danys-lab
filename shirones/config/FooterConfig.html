@@ -1,5 +1,25 @@
 <!--
-  Injecté au-dessus du copyright (footerConfig.ts : enable: true).
-  Clin d'œil discret : 改善 (kaizen).
+  Injecté au-dessus du copyright sur toutes les pages (footerConfig.ts : enable: true).
+  - Clin d'œil discret : 改善 (kaizen).
+  - Style « labo » global : papier quadrillé très léger et chiffres en police
+    monospace (variable --lab-mono, utilisée par src/components/lab/ et Markdown.astro).
 -->
 <p aria-hidden="true" style="margin:0 0 .4rem;opacity:.45;font-family:serif;letter-spacing:.25em;font-size:.85rem">改善</p>
+<style>
+	:root {
+		--lab-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+		--lab-grid: color-mix(in oklab, var(--primary) 7%, transparent);
+	}
+	html {
+		background-image:
+			linear-gradient(var(--lab-grid) 1px, transparent 1px),
+			linear-gradient(90deg, var(--lab-grid) 1px, transparent 1px);
+		background-size: 24px 24px;
+		background-attachment: fixed;
+	}
+	.lab-mono { font-family: var(--lab-mono); }
+	/* Bannière d'accueil plus basse : on voit le contenu tout de suite. */
+	@media (min-width: 1024px) {
+		html:root { --banner-height-home: 48vh !important; }
+	}
+</style>

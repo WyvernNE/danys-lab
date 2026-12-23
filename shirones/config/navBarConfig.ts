@@ -28,6 +28,7 @@ import {
 	SITE_ORIGIN,
 } from "../i18n/locales.mjs";
 import { messages } from "../i18n/messages.mjs";
+import { labConfig } from "../labConfig";
 
 /**
  * 导航栏配置（统一单一来源）。
@@ -144,6 +145,21 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		// (liste : node_modules/shirones/src/generated/local-icon-collections.ts).
 		icon: "material-symbols:menu-book-rounded",
 	},
+	// Les 3 piliers (Boissons, Berne, Tech) sont des tags : liste filtrée des archives.
+	...Object.fromEntries(
+		labConfig.pillars.map((p) => {
+			const name = (messages.lab.pillars as Record<string, { name: string }>)[p.key].name;
+			return [
+				`pillar-${p.key}`,
+				{
+					name,
+					url: `/archive/?tag=${encodeURIComponent(name)}`,
+					icon: p.icon,
+					pageKey: `lab-pillar-${p.key}`,
+				},
+			];
+		}),
+	),
 	Experiences: {
 		name: messages.nav.experiences,
 		url: "/archive/",
@@ -199,21 +215,18 @@ const languageMenu: NavBarLink | null =
 
 const defaultNavBarConfig: NavBarConfig = {
 	links: [
-		LinkPresets.Home,
-		LinkPresets.Experiences,
-		LinkPresets.Dashboard,
-		LinkPresets.Projects,
-		LinkPresets.Events,
+		// Menu minimaliste : les 3 rubriques, À propos, et le reste sous « Plus ».
+		...labConfig.pillars.map((p) => LinkPresets[`pillar-${p.key}`]),
 		LinkPresets.About,
 		{
 			name: i18n(I18nKey.more),
 			icon: "material-symbols:apps-rounded",
 			children: [
+				LinkPresets.Experiences,
+				LinkPresets.Dashboard,
+				LinkPresets.Events,
+				LinkPresets.Projects,
 				LinkPresets.Collab,
-				LinkPresets.LaboCafe,
-				LinkPresets.Categories,
-				LinkPresets.Tags,
-				LinkPresets.Series,
 				LinkPresets.GitHub,
 			],
 		},

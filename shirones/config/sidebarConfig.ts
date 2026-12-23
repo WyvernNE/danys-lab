@@ -33,11 +33,12 @@ export const sidebarConfig: SidebarConfig = withUserConfig("sidebar", {
 		{ type: "announcement", enable: false, slot: "top", pages: ["home"] },
 		{
 			type: "categories",
-			enable: true,
+			// Les piliers sont des tags : plus de catégories à afficher.
+			enable: false,
 			slot: "sticky",
 			collapseAfter: 5,
+			// Pas sur l'accueil : les tuiles des rubriques les remplacent.
 			pages: [
-				"home",
 				"archive",
 				"projects",
 				"about",
