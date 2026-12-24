@@ -134,10 +134,6 @@
 			"Bernese by adoption"
 		],
 		"home": {
-			"tries": "tries",
-			"approved": "approved",
-			"failed": "failed",
-			"countersLabel": "Tries counter",
 			"pillarsLabel": "Sections",
 			"articles": "posts",
 			"journalTitle": "1 pixel = 1 landmark",
@@ -150,7 +146,17 @@
 			"allPosts": "The whole blog",
 			"dayNone": "nothing that day",
 			"day": "landmark(s)",
-			"article": "post"
+			"article": "post",
+			"statusLabel": "Where I'm at",
+			"level": "Level",
+			"landmark": "landmark",
+			"landmarks": "landmarks",
+			"toNext": "{n} more to",
+			"maxLevel": "Top level",
+			"inProgress": "In progress",
+			"lastVerdict": "Latest verdict",
+			"firstSoon": "First experiment coming soon.",
+			"dayN": "Day"
 		}
 	}
 }
