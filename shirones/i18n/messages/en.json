@@ -2,7 +2,7 @@
 	"site": {
 		"subtitle": "A Romand lost in Bern — I test, I score, I tweak.",
 		"bannerSubtitles": [
-			"Here I write about drinks, Bern and tech: what I test, what works and what fails."
+			"Here I write about food, Bern and tech: what I test, what works and what fails."
 		],
 		"bannerTitle": "Hi, I'm Dany."
 	},
@@ -14,7 +14,7 @@
 		"linkText": "View the repository"
 	},
 	"nav": {
-		"laboCafe": "Drinks lab",
+		"laboCafe": "Food lab",
 		"language": "Language",
 		"experiences": "Experiments",
 		"dashboard": "Numbers",
@@ -24,7 +24,7 @@
 	"projects": {
 		"categories": {
 			"web": "Web",
-			"cafe": "Drinks"
+			"cafe": "Food"
 		},
 		"items": {
 			"danys-lab": {
@@ -32,8 +32,8 @@
 				"coverAlt": "Preview of the Dany's Lab home page"
 			},
 			"labo-cafe": {
-				"title": "Drinks lab",
-				"summary": "Coffee, matcha, cocktails: drinks rated with the Comfort Index, backed by ratios and timings.",
+				"title": "Food lab",
+				"summary": "Coffee, matcha, dishes: recipes rated with the Comfort Index, backed by ratios and timings.",
 				"coverAlt": "Espresso experiment card"
 			}
 		}
@@ -47,21 +47,21 @@
 		"steps": "Steps",
 		"prepTime": "prep",
 		"cookTime": "cook",
-		"defaultTag": "Drinks"
+		"defaultTag": "Food"
 	},
 	"lab": {
 		"pillars": {
-			"boissons": {
-				"name": "Drinks",
-				"description": "My recipes in Cooklang, with their tries, their fails and their taste profile."
+			"food": {
+				"name": "Food",
+				"description": "Is it worth a taste?"
 			},
 			"berne": {
 				"name": "Bern",
-				"description": "The places, the people, and how I find my feet here."
+				"description": "How do you feel at home here?"
 			},
 			"tech": {
 				"name": "Tech",
-				"description": "How I use AI, code and my tools, explained by testing them."
+				"description": "Does it actually help me?"
 			}
 		},
 		"experience": {

@@ -36,7 +36,7 @@ dans `node_modules/shirones` : on ne le modifie pas, on le configure.
   vagues, sélecteurs de couleurs) ; seul décor admis : le papier quadrillé très léger.
   Le côté « riche » est réservé aux données (fiches techniques, graphiques).
 - Tout le site est un blog. Les 3 piliers sont des **tags** (pas des catégories) :
-  Boissons, Berne, Tech (EN : Drinks, Bern, Tech). Un article peut en porter plusieurs ;
+  Food, Berne, Tech (EN : Food, Bern, Tech). Un article peut en porter plusieurs ;
   le premier sert de pilier principal (`getPillarName`). Les recettes reçoivent le tag
   `recipes.defaultTag` automatiquement. Liste et icônes : `shirones/labConfig.ts` ;
   textes : `lab.pillars` des messages. Le menu les lie aux archives filtrées (`/archive/?tag=…`).
