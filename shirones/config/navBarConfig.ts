@@ -160,12 +160,6 @@ export const LinkPresets: Record<string, NavBarLink> = {
 			];
 		}),
 	),
-	Experiences: {
-		name: messages.nav.experiences,
-		url: "/archive/",
-		icon: "material-symbols:edit-note-outline-rounded",
-		pageKey: "archive",
-	},
 	Dashboard: {
 		name: messages.nav.dashboard,
 		url: "/dashboard/",
@@ -222,10 +216,11 @@ const defaultNavBarConfig: NavBarConfig = {
 			name: i18n(I18nKey.more),
 			icon: "material-symbols:apps-rounded",
 			children: [
-				LinkPresets.Experiences,
+				// Archives : tous les articles par date. La page Projets du thème existe
+				// encore (lien dans l'article Bienvenue) mais n'est plus dans le menu.
+				LinkPresets.Archive,
 				LinkPresets.Dashboard,
 				LinkPresets.Events,
-				LinkPresets.Projects,
 				LinkPresets.Collab,
 				LinkPresets.GitHub,
 			],
