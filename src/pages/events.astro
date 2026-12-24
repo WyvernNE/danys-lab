@@ -8,6 +8,7 @@ const t = messages.lab.events;
 const luma = labConfig.links.luma;
 const calendarId = labConfig.links.lumaCalendarId;
 ---
+
 <SpecPage title={t.title} subtitle={t.subtitle} icon="material-symbols:calendar-month-outline-rounded" spec="events">
 	<div slot="before" class="lab-actions">
 		{luma ? (
@@ -19,18 +20,16 @@ const calendarId = labConfig.links.lumaCalendarId;
 			<p class="lab-muted">{t.soon}</p>
 		)}
 	</div>
-	{calendarId && (
-		<iframe
-			slot="before"
-			class="lab-luma"
-			src={`https://luma.com/embed/calendar/${calendarId}/events?compact=true`}
-			title={t.luma}
-			loading="lazy"
-			allowfullscreen
-			aria-hidden="false"
-			tabindex="0"
-		></iframe>
-	)}
+	{calendarId && <iframe
+		slot="before"
+		class="lab-luma"
+		src={`https://luma.com/embed/calendar/${calendarId}/events?compact=true`}
+		title={t.luma}
+		loading="lazy"
+		allowfullscreen
+		aria-hidden="false"
+		tabindex="0"
+	></iframe>}
 </SpecPage>
 
 <style>

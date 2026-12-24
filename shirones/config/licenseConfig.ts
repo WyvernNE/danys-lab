@@ -2,7 +2,8 @@ import type { LicenseConfig } from "@/types/config";
 import { withUserConfig } from "@/utils/config-overlay.ts";
 
 /**
- * 文章版权声明（文章页 License 区块消费）。类型见 src/types/config.ts。
+ * Licence des articles, affichée en bas de chaque article.
+ * Doit rester la même que celle du fichier LICENSE-CONTENT.md à la racine.
  */
 export const licenseConfig: LicenseConfig = withUserConfig("license", {
 	enable: true,

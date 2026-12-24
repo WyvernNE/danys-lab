@@ -13,6 +13,7 @@ pnpm preview   # sert dist/ (toutes les langues, sélecteur compris)
 pnpm translate # traduit avec Claude ce qui a changé (voir « Langues »)
 pnpm images    # régénère les illustrations (scripts/generate-images.mjs)
 pnpm recipes   # convertit les recettes Cooklang sans lancer le site
+pnpm format    # remet le code en forme (Prettier) ; la CI vérifie avec pnpm format:check
 ```
 
 ## Routine de travail
@@ -31,22 +32,22 @@ Après une fusion, remettre `dev` à jour : `git checkout dev && git pull origin
 
 ## Où modifier quoi
 
-| Dossier | Contenu |
-| --- | --- |
-| `shirones/config/` | réglages du site : titre, couleur, menu (`navBarConfig.ts`), barre latérale, profil… |
-| `shirones/config/i18nConfig.ts` | traduction française de l'interface |
-| `shirones/config/data/` | données des pages : projets, compétences, timeline… |
-| `shirones/recipes/fr/*.cook` | **recettes en Cooklang** (+ image du même nom, ex. `espresso.webp`) |
-| `shirones/content/fr/posts/` | articles du blog (Markdown) |
-| `shirones/content/fr/series/` | séries d'articles (ex. `labo-cafe.md`) |
-| `shirones/content/fr/spec/about.md` | page « À propos » |
-| `shirones/i18n/` | langues du site, textes traduits (`messages/`), suivi des traductions |
-| `shirones/content/<langue>/`, `shirones/recipes/<langue>/` | traductions (générées par l'IA, relues par toi) |
-| `public/` | logo, favicons, image de partage (`images/og.jpg`), couvertures de projets (`images/projects/`) |
-| `shirones/assets/` | avatar et bannière (optimisés automatiquement) |
-| `shirones/content/fr/posts/<article>/cover.webp` | couverture d'un article (champ `image: ./cover.webp`) |
-| `scripts/generate-images.mjs` | dessine toutes ces illustrations ; modifie-le puis lance `pnpm images` |
-| `src/components/`, `src/layouts/` | remplacer un composant du thème (même chemin que dans le thème) |
+| Dossier                                                    | Contenu                                                                                         |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `shirones/config/`                                         | réglages du site : titre, couleur, menu (`navBarConfig.ts`), barre latérale, profil…            |
+| `shirones/config/i18nConfig.ts`                            | traduction française de l'interface                                                             |
+| `shirones/config/data/`                                    | données des pages : projets, compétences, timeline…                                             |
+| `shirones/recipes/fr/*.cook`                               | **recettes en Cooklang** (+ image du même nom, ex. `espresso.webp`)                             |
+| `shirones/content/fr/posts/`                               | articles du blog (Markdown)                                                                     |
+| `shirones/content/fr/series/`                              | séries d'articles (ex. `labo-cafe.md`)                                                          |
+| `shirones/content/fr/spec/about.md`                        | page « À propos »                                                                               |
+| `shirones/i18n/`                                           | langues du site, textes traduits (`messages/`), suivi des traductions                           |
+| `shirones/content/<langue>/`, `shirones/recipes/<langue>/` | traductions (générées par l'IA, relues par toi)                                                 |
+| `public/`                                                  | logo, favicons, image de partage (`images/og.jpg`), couvertures de projets (`images/projects/`) |
+| `shirones/assets/`                                         | avatar et bannière (optimisés automatiquement)                                                  |
+| `shirones/content/fr/posts/<article>/cover.webp`           | couverture d'un article (champ `image: ./cover.webp`)                                           |
+| `scripts/generate-images.mjs`                              | dessine toutes ces illustrations ; modifie-le puis lance `pnpm images`                          |
+| `src/components/`, `src/layouts/`                          | remplacer un composant du thème (même chemin que dans le thème)                                 |
 
 Les articles de démonstration du thème restent consultables dans
 `node_modules/shirones/template/` après un `pnpm install`.
@@ -71,14 +72,14 @@ dans son en-tête. Le site affiche alors l'en-tête « Expérience #… » et le
 l'Indice confort, et l'ajoute au [tableau de bord](https://wyvernne.github.io/danys-lab/dashboard/).
 
 ```yaml
-tags: [Food, Cold brew]   # le pilier en premier
+tags: [Food, Cold brew] # le pilier en premier
 experience:
   number: 3
-  result: approved         # approved ou failed ; sans result, l'expérience est « en cours »
+  result: approved # approved ou failed ; sans result, l'expérience est « en cours »
   hypothesis: "Un cold brew de 12 h est plus doux qu'un espresso allongé."
   variable: "Le temps d'infusion"
   duration: "2 semaines"
-  criteria:                # notes sur 10 ; 3 critères minimum pour le radar
+  criteria: # notes sur 10 ; 3 critères minimum pour le radar
     - { name: Goût, score: 8 }
     - { name: Effort, score: 9 }
     - { name: Prix, score: 7 }
@@ -86,8 +87,8 @@ experience:
   keep: "L'infusion de 12 h"
   drop: "Le café moulu trop fin"
   next: "#004 : la même chose avec du thé"
-sponsor: "Nom du partenaire"   # seulement pour un contenu sponsorisé
-conceptual: true               # seulement pour une étude de cas non commandée
+sponsor: "Nom du partenaire" # seulement pour un contenu sponsorisé
+conceptual: true # seulement pour une étude de cas non commandée
 ```
 
 Les liens Luma, Instagram, YouTube et l'email de contact se règlent dans
@@ -95,11 +96,11 @@ Les liens Luma, Instagram, YouTube et l'email de contact se règlent dans
 
 ## Un format par pilier
 
-| Pilier | Format | Comment |
-| --- | --- | --- |
-| **Food** | livre de recettes : le lecteur choisit le nombre de personnes, les quantités suivent | recette Cooklang (ci-dessous) avec `servings` |
-| **Berne** | blog classique + carnet d'adresses Google Maps en fin d'article | champ `places` |
-| **Tech** | présentation d'outil (fiche outil en tête) ou réflexion (article classique) | champ `tool`, ou rien |
+| Pilier    | Format                                                                               | Comment                                       |
+| --------- | ------------------------------------------------------------------------------------ | --------------------------------------------- |
+| **Food**  | livre de recettes : le lecteur choisit le nombre de personnes, les quantités suivent | recette Cooklang (ci-dessous) avec `servings` |
+| **Berne** | blog classique + carnet d'adresses Google Maps en fin d'article                      | champ `places`                                |
+| **Tech**  | présentation d'outil (fiche outil en tête) ou réflexion (article classique)          | champ `tool`, ou rien                         |
 
 Berne : pour chaque lieu, colle le lien du bouton **Partager** de Google Maps.
 L'adresse sert à la petite carte, qui ne se charge qu'au clic (pas de cookies Google avant).
@@ -190,7 +191,7 @@ tu écris en FR sur dev ─▶ GitHub traduit avec Claude ─▶ PR « Traductio
 - **Valider** = fusionner la PR de traductions (tu peux corriger avant, dans la PR ou dans
   Pages CMS sur la branche `i18n/traductions`). **Refuser** = fermer la PR et supprimer la branche.
 - **Mise en route (une fois)** : ajoute le secret `ANTHROPIC_API_KEY` (Settings → Secrets and
-  variables → Actions) et coche *Allow GitHub Actions to create and approve pull requests*
+  variables → Actions) et coche _Allow GitHub Actions to create and approve pull requests_
   (Settings → Actions → General).
 - **En local** : `ANTHROPIC_API_KEY=… pnpm translate` (ou `--dry-run` pour voir ce qui serait traduit).
   Si tu traduis toi-même un texte français modifié : `pnpm translate --accept`
@@ -224,4 +225,3 @@ Les images envoyées vont dans `shirones/assets/uploads/`.
 pnpm update shirones
 npx shirones init            # signale les écarts avec le modèle, ne modifie rien
 ```
-

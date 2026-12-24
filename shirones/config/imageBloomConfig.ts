@@ -12,9 +12,7 @@ export const imageBloomConfig: ImageBloomConfig = withUserConfig("imageBloom", {
 	transitionDuration: 300,
 });
 
-export function resolveImageBloomOptions(
-	config: Partial<ImageBloomConfig> = imageBloomConfig,
-): ImageBloomConfig {
+export function resolveImageBloomOptions(config: Partial<ImageBloomConfig> = imageBloomConfig): ImageBloomConfig {
 	return {
 		enable: config.enable ?? true,
 		blurRadius: config.blurRadius ?? 20,

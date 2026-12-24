@@ -12,13 +12,7 @@
  * - Berne : le « Carnet d'adresses » Google Maps en fin d'article (champ `places`) ;
  * - Food : le script du sélecteur de portions des recettes (voir integrations/cooklang.mjs).
  */
-import {
-	findExperienceByPath,
-	findPostByPath,
-	formatNumber,
-	formatScore,
-	getCriteria,
-} from "../../lab/experiences";
+import { findExperienceByPath, findPostByPath, formatNumber, formatScore, getCriteria } from "../../lab/experiences";
 import { radarSvg } from "../../lab/charts";
 import { currentLocaleCode, DEFAULT_LOCALE, localeBase } from "../../../shirones/i18n/locales.mjs";
 import { messages } from "../../../shirones/i18n/messages.mjs";
@@ -54,9 +48,13 @@ const delta =
 		? `${exp.delta >= 0 ? "+" : "−"}${formatScore(Math.abs(exp.delta), lang)} ${t.experience.versus} ${formatNumber(exp.previous.number)}`
 		: "";
 ---
+
 {originalUrl && (
 	<p class="lab-translated">
-		{t.translated.note} <a href={originalUrl} hreflang={DEFAULT_LOCALE}>{t.translated.original} →</a>
+		{t.translated.note}{" "}
+		<a href={originalUrl} hreflang={DEFAULT_LOCALE}>
+			{t.translated.original} →
+		</a>
 	</p>
 )}
 
@@ -74,49 +72,140 @@ const delta =
 
 {exp && (
 	<section class="lab-exp" lang={lang} aria-label={`${t.experience.label} ${formatNumber(exp.data.number)}`}>
-		<p class="lab-exp__title">━━━ {t.experience.label.toUpperCase()} {formatNumber(exp.data.number)} ━━━</p>
+		<p class="lab-exp__title">
+			━━━ {t.experience.label.toUpperCase()} {formatNumber(exp.data.number)} ━━━
+		</p>
 		<dl class="lab-exp__grid">
-			<dt>{t.experience.hypothesis}</dt><dd>{exp.data.hypothesis}</dd>
-			{exp.data.variable && <><dt>{t.experience.variable}</dt><dd>{exp.data.variable}</dd></>}
-			{exp.data.duration && <><dt>{t.experience.duration}</dt><dd>{exp.data.duration}</dd></>}
-			{exp.data.result && <><dt>{t.experience.result}</dt><dd><span class:list={["lab-exp__result", `lab-exp__result--${exp.data.result}`]}>{t.experience[exp.data.result]}</span></dd></>}
+			<dt>{t.experience.hypothesis}</dt>
+			<dd>{exp.data.hypothesis}</dd>
+			{exp.data.variable && (
+				<>
+					<dt>{t.experience.variable}</dt>
+					<dd>{exp.data.variable}</dd>
+				</>
+			)}
+			{exp.data.duration && (
+				<>
+					<dt>{t.experience.duration}</dt>
+					<dd>{exp.data.duration}</dd>
+				</>
+			)}
+			{exp.data.result && (
+				<>
+					<dt>{t.experience.result}</dt>
+					<dd>
+						<span class:list={["lab-exp__result", `lab-exp__result--${exp.data.result}`]}>
+							{t.experience[exp.data.result]}
+						</span>
+					</dd>
+				</>
+			)}
 		</dl>
 	</section>
 )}
 
 {tool && (
 	<section class="lab-exp lab-tool" lang={lang} aria-label={`${t.tool.label} · ${tool.name}`}>
-		<p class="lab-exp__title">━━━ {t.tool.label.toUpperCase()} · {tool.name.toUpperCase()} ━━━</p>
+		<p class="lab-exp__title">
+			━━━ {t.tool.label.toUpperCase()} · {tool.name.toUpperCase()} ━━━
+		</p>
 		<dl class="lab-exp__grid">
-			{tool.kind && <><dt>{t.tool.kind}</dt><dd>{tool.kind}</dd></>}
-			{tool.price && <><dt>{t.tool.price}</dt><dd>{tool.price}</dd></>}
-			{tool.platforms && <><dt>{t.tool.platforms}</dt><dd>{tool.platforms}</dd></>}
-			{tool.url && <><dt>{t.tool.site}</dt><dd><a href={tool.url} rel="noopener" target="_blank">{tool.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")} ↗</a></dd></>}
-			{tool.pros?.length ? <><dt>{t.tool.pros}</dt><dd><ul class="lab-tool__list lab-tool__list--pros">{tool.pros.map((x) => <li>{x}</li>)}</ul></dd></> : null}
-			{tool.cons?.length ? <><dt>{t.tool.cons}</dt><dd><ul class="lab-tool__list lab-tool__list--cons">{tool.cons.map((x) => <li>{x}</li>)}</ul></dd></> : null}
-			{tool.alternatives?.length ? <><dt>{t.tool.alternatives}</dt><dd>{tool.alternatives.join(" · ")}</dd></> : null}
-			{tool.verdict && <><dt>{t.tool.verdict}</dt><dd><strong>{tool.verdict}</strong></dd></>}
+			{tool.kind && (
+				<>
+					<dt>{t.tool.kind}</dt>
+					<dd>{tool.kind}</dd>
+				</>
+			)}
+			{tool.price && (
+				<>
+					<dt>{t.tool.price}</dt>
+					<dd>{tool.price}</dd>
+				</>
+			)}
+			{tool.platforms && (
+				<>
+					<dt>{t.tool.platforms}</dt>
+					<dd>{tool.platforms}</dd>
+				</>
+			)}
+			{tool.url && (
+				<>
+					<dt>{t.tool.site}</dt>
+					<dd>
+						<a href={tool.url} rel="noopener" target="_blank">
+							{tool.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")} ↗
+						</a>
+					</dd>
+				</>
+			)}
+			{tool.pros?.length ? (
+				<>
+					<dt>{t.tool.pros}</dt>
+					<dd>
+						<ul class="lab-tool__list lab-tool__list--pros">
+							{tool.pros.map((x) => (
+								<li>{x}</li>
+							))}
+						</ul>
+					</dd>
+				</>
+			) : null}
+			{tool.cons?.length ? (
+				<>
+					<dt>{t.tool.cons}</dt>
+					<dd>
+						<ul class="lab-tool__list lab-tool__list--cons">
+							{tool.cons.map((x) => (
+								<li>{x}</li>
+							))}
+						</ul>
+					</dd>
+				</>
+			) : null}
+			{tool.alternatives?.length ? (
+				<>
+					<dt>{t.tool.alternatives}</dt>
+					<dd>{tool.alternatives.join(" · ")}</dd>
+				</>
+			) : null}
+			{tool.verdict && (
+				<>
+					<dt>{t.tool.verdict}</dt>
+					<dd>
+						<strong>{tool.verdict}</strong>
+					</dd>
+				</>
+			)}
 		</dl>
 	</section>
 )}
 
-<div data-pagefind-body class={`prose dark:prose-invert prose-base !max-w-none custom-md markdown-content ${className}`}>
+<div
+	data-pagefind-body
+	class={`prose dark:prose-invert prose-base !max-w-none custom-md markdown-content ${className}`}
+>
 	<slot />
 </div>
 
 {places.length > 0 && (
 	<section class="lab-places" lang={lang} aria-labelledby="lab-places-title">
-		<h2 id="lab-places-title" class="lab-places__title">📍 {t.places.title}</h2>
+		<h2 id="lab-places-title" class="lab-places__title">
+			📍 {t.places.title}
+		</h2>
 		<ol class="lab-places__list">
 			{places.map((p, i) => (
 				<li class="lab-place" data-lab-place>
-					<span class="lab-place__pin" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+					<span class="lab-place__pin" aria-hidden="true">
+						{String(i + 1).padStart(2, "0")}
+					</span>
 					<div class="lab-place__body">
 						<p class="lab-place__name">{p.name}</p>
 						{p.address && <p class="lab-place__address">{p.address}</p>}
 						{p.note && <p class="lab-place__note">{p.note}</p>}
 						<p class="lab-place__actions">
-							<a href={mapsLink(p)} rel="noopener" target="_blank">{t.places.open} ↗</a>
+							<a href={mapsLink(p)} rel="noopener" target="_blank">
+								{t.places.open} ↗
+							</a>
 							<button
 								type="button"
 								class="lab-place__toggle"
@@ -125,7 +214,9 @@ const delta =
 								data-label-show={t.places.showMap}
 								data-label-hide={t.places.hideMap}
 								aria-expanded="false"
-							>{t.places.showMap}</button>
+							>
+								{t.places.showMap}
+							</button>
 						</p>
 						<div class="lab-place__map" hidden></div>
 					</div>
@@ -137,12 +228,16 @@ const delta =
 
 {exp && (
 	<section class="lab-exp lab-exp--verdict" lang={lang} aria-label={t.experience.verdict}>
-		<span class="lab-stamp" aria-hidden="true">改善</span>
+		<span class="lab-stamp" aria-hidden="true">
+			改善
+		</span>
 		<p class="lab-exp__title">━━━ {t.experience.verdict.toUpperCase()} ━━━</p>
 		<p class="lab-exp__score">
 			<span>{t.experience.score}</span>
 			{exp.score !== null ? (
-				<strong>{formatScore(exp.score, lang)} <small>/ 10</small></strong>
+				<strong>
+					{formatScore(exp.score, lang)} <small>/ 10</small>
+				</strong>
 			) : (
 				<strong>{t.experience.inProgress}</strong>
 			)}
@@ -150,13 +245,31 @@ const delta =
 		</p>
 		{radar && <div class="lab-exp__radar" set:html={radar} />}
 		<dl class="lab-exp__grid">
-			{exp.data.keep && <><dt>{t.experience.keep}</dt><dd>{exp.data.keep}</dd></>}
-			{exp.data.drop && <><dt>{t.experience.drop}</dt><dd>{exp.data.drop}</dd></>}
-			{exp.data.next && <><dt>{t.experience.next}</dt><dd>→ {exp.data.next}</dd></>}
+			{exp.data.keep && (
+				<>
+					<dt>{t.experience.keep}</dt>
+					<dd>{exp.data.keep}</dd>
+				</>
+			)}
+			{exp.data.drop && (
+				<>
+					<dt>{t.experience.drop}</dt>
+					<dd>{exp.data.drop}</dd>
+				</>
+			)}
+			{exp.data.next && (
+				<>
+					<dt>{t.experience.next}</dt>
+					<dd>→ {exp.data.next}</dd>
+				</>
+			)}
 		</dl>
 		<p class="lab-exp__landmark">
 			<span class="lab-exp__chip">{t.experience.landmark}</span>
-			<span>{t.experience.landmarkNumber}{exp.landmark}</span>
+			<span>
+				{t.experience.landmarkNumber}
+				{exp.landmark}
+			</span>
 		</p>
 		<p class="lab-exp__signature">{t.experience.signature}</p>
 	</section>

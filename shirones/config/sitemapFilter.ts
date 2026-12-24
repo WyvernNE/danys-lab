@@ -36,11 +36,7 @@ export function getDisabledPages(): string[] {
 export function isSitemapPageAllowed(pageUrl: string): boolean {
 	const disabled = getDisabledPages();
 	for (const p of disabled) {
-		if (
-			pageUrl.endsWith(`/${p}/`) ||
-			pageUrl.endsWith(`/${p}`) ||
-			pageUrl.includes(`/${p}/`)
-		) {
+		if (pageUrl.endsWith(`/${p}/`) || pageUrl.endsWith(`/${p}`) || pageUrl.includes(`/${p}/`)) {
 			return false;
 		}
 	}
