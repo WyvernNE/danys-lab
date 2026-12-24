@@ -1,0 +1,156 @@
+{
+	"site": {
+		"subtitle": "A Romand lost in Bern — I test, I score, I tweak.",
+		"bannerSubtitles": [
+			"Here I write about drinks, Bern and tech: what I test, what works and what fails."
+		],
+		"bannerTitle": "Hi, I'm Dany."
+	},
+	"profile": {
+		"bio": "A Romand lost in Bern. I test, I score, I tweak, until it feels like home."
+	},
+	"announcement": {
+		"content": "Welcome to the lab! The site is under construction, recipes are coming little by little.",
+		"linkText": "View the repository"
+	},
+	"nav": {
+		"laboCafe": "Drinks lab",
+		"language": "Language",
+		"experiences": "Experiments",
+		"dashboard": "Numbers",
+		"events": "Events",
+		"collab": "Work with me"
+	},
+	"projects": {
+		"categories": {
+			"web": "Web",
+			"cafe": "Drinks"
+		},
+		"items": {
+			"danys-lab": {
+				"summary": "This site, and my sandbox: every idea gets tested, scored and tweaked here. Astro, Shirone theme, home-made data.",
+				"coverAlt": "Preview of the Dany's Lab home page"
+			},
+			"labo-cafe": {
+				"title": "Drinks lab",
+				"summary": "Coffee, matcha, cocktails: drinks rated with the Comfort Index, backed by ratios and timings.",
+				"coverAlt": "Espresso experiment card"
+			}
+		}
+	},
+	"recipes": {
+		"servings": "Servings",
+		"time": "Time",
+		"difficulty": "Difficulty",
+		"ingredients": "Ingredients",
+		"cookware": "Equipment",
+		"steps": "Steps",
+		"prepTime": "prep",
+		"cookTime": "cook",
+		"defaultTag": "Drinks"
+	},
+	"lab": {
+		"pillars": {
+			"boissons": {
+				"name": "Drinks",
+				"description": "My recipes in Cooklang, with their tries, their fails and their taste profile."
+			},
+			"berne": {
+				"name": "Bern",
+				"description": "Addresses, cafés, Sunday volleyball and the events I go to."
+			},
+			"tech": {
+				"name": "Tech",
+				"description": "How I use AI, code and my tools, explained by testing them."
+			}
+		},
+		"experience": {
+			"label": "Experiment",
+			"hypothesis": "Hypothesis",
+			"variable": "Variable",
+			"duration": "Duration",
+			"verdict": "Verdict",
+			"score": "Comfort Index",
+			"inProgress": "in progress",
+			"versus": "vs",
+			"keep": "Keep",
+			"drop": "Drop",
+			"next": "Next experiment",
+			"signature": "A little less lost than yesterday.",
+			"radar": "Comfort Index breakdown",
+			"landmark": "+1 landmark",
+			"landmarkNumber": "landmark #",
+			"result": "Result",
+			"approved": "approved",
+			"failed": "failed"
+		},
+		"conceptual": {
+			"badge": "Concept project",
+			"note": "A self-initiated study, not commissioned by or affiliated with the brands or places mentioned."
+		},
+		"sponsor": {
+			"label": "Paid partnership with"
+		},
+		"dashboard": {
+			"title": "Dashboard",
+			"subtitle": "The lab in numbers, recomputed on every publish.",
+			"experiences": "experiments",
+			"posts": "posts",
+			"avgScore": "Average Comfort Index",
+			"words": "words written",
+			"events": "events",
+			"byPillar": "Posts per pillar",
+			"scores": "Comfort Index per experiment",
+			"log": "Experiment log",
+			"colNumber": "#",
+			"colTitle": "Experiment",
+			"colPillar": "Pillar",
+			"colScore": "Index",
+			"colDate": "Date",
+			"download": "Download the data (CSV)",
+			"empty": "No data yet: the first experiment is on its way.",
+			"updated": "Data as of",
+			"landmarks": "landmarks found",
+			"level": "Level",
+			"nextLevel": "to",
+			"maxLevel": "Top level reached. Bern has no secrets left."
+		},
+		"events": {
+			"title": "Events",
+			"subtitle": "Move, drink something good, meet people. In Bern.",
+			"luma": "See the events on Luma",
+			"soon": "Sign-ups open soon on Luma."
+		},
+		"collab": {
+			"title": "Work with me",
+			"subtitle": "Brands, venues and Bern projects: let's work together.",
+			"email": "Send an email",
+			"soon": "The contact address is coming soon."
+		},
+		"levels": [
+			"Fresh off the train",
+			"Curious tourist",
+			"Almost Bernese",
+			"Bernese by adoption"
+		],
+		"home": {
+			"tries": "tries",
+			"approved": "approved",
+			"failed": "failed",
+			"countersLabel": "Tries counter",
+			"pillarsLabel": "Sections",
+			"articles": "posts",
+			"journalTitle": "1 pixel = 1 landmark",
+			"journalText": "Each square is a day. The darker it is, the more I published that day.",
+			"all": "All",
+			"journalTotal": "landmarks since",
+			"less": "Less",
+			"more": "More",
+			"latest": "Latest posts",
+			"allPosts": "The whole blog",
+			"dayNone": "nothing that day",
+			"day": "landmark(s)",
+			"article": "post"
+		}
+	}
+}

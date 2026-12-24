@@ -2,6 +2,16 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { postSchema, momentSchema, specSchema, seriesSchema } from "shirones/collections";
+import { currentLocaleCode } from "../shirones/i18n/locales.mjs";
+import { messages } from "../shirones/i18n/messages.mjs";
+import { labConfig } from "../shirones/labConfig";
+
+const pillarNames: string[] = labConfig.pillars.map(
+	(p) => (messages.lab.pillars as Record<string, { name: string }>)[p.key].name,
+);
+
+// Contenu de la langue en cours de construction : shirones/content/<langue>/.
+const root = `./shirones/content/${currentLocaleCode()}`;
 
 /**
  * Shirone content collections — inline schemas for full type safety and Astro
@@ -12,27 +22,66 @@ import { postSchema, momentSchema, specSchema, seriesSchema } from "shirones/col
  * Generated from the theme's `src/integration/collections.manifest.json`.
  */
 const posts = defineCollection({
-	loader: glob({ base: "./shirones/content/posts", pattern: "**/*.{md,mdx}" }),
+	loader: glob({ base: `${root}/posts`, pattern: "**/*.{md,mdx}" }),
 	// Dates acceptées aussi sous forme de texte ("2026-10-01"), comme les écrit
 	// parfois Pages CMS.
 	schema: postSchema.extend({
 		published: z.coerce.date(),
 		updated: z.coerce.date().optional(),
-	}),
+		// Bloc « Expérience #… / Verdict » affiché en tête et en fin d'article
+		// (src/components/content/Markdown.astro). Clés identiques dans toutes les langues.
+		// Pages CMS peut écrire un bloc vide (champs à null) : on l'ignore alors.
+		experience: z.preprocess(
+			(v) =>
+				v && typeof v === "object" && (v as { number?: unknown }).number != null ? v : undefined,
+			z
+			.object({
+				number: z.number().int().positive(),
+				// Résultat de l'essai : approuvé (je le referais tel quel) ou raté.
+				result: z.enum(["approved", "failed"]).nullish(),
+				hypothesis: z.string(),
+				variable: z.string().nullish(),
+				duration: z.string().nullish(),
+				// Indice confort sur 10. Absent : moyenne des critères.
+				score: z.number().min(0).max(10).nullish(),
+				// Critères notés sur 10 (3 au moins pour dessiner le radar).
+				// Liste [{ name, score }] (format de Pages CMS) ou dictionnaire { Goût: 8 }.
+				criteria: z
+					.union([
+						z.array(z.object({ name: z.string(), score: z.number().min(0).max(10) })),
+						z.record(z.string(), z.number().min(0).max(10)),
+					])
+					.nullish(),
+				keep: z.string().nullish(),
+				drop: z.string().nullish(),
+				next: z.string().nullish(),
+			})
+			.optional(),
+		),
+		// Étude de cas non commandée : affiche le badge « Projet conceptuel ».
+		conceptual: z.boolean().nullish(),
+		// Contenu sponsorisé : nom du partenaire, affiché en tête (mention obligatoire).
+		sponsor: z.string().nullish(),
+	}).transform((data) => ({
+		...data,
+		// Les piliers sont des tags. Le thème, lui, affiche une catégorie : on lui donne
+		// le premier tag de pilier, pour ne jamais voir « Sans catégorie ».
+		category: data.category || (data.tags ?? []).find((tag) => pillarNames.includes(tag)) || data.category,
+	})),
 });
 
 const moments = defineCollection({
-	loader: glob({ base: "./shirones/content/moments", pattern: "**/*.md" }),
+	loader: glob({ base: `${root}/moments`, pattern: "**/*.md" }),
 	schema: momentSchema,
 });
 
 const spec = defineCollection({
-	loader: glob({ base: "./shirones/content/spec", pattern: "**/*.{md,mdx}" }),
+	loader: glob({ base: `${root}/spec`, pattern: "**/*.{md,mdx}" }),
 	schema: specSchema,
 });
 
 const series = defineCollection({
-	loader: glob({ base: "./shirones/content/series", pattern: "**/*.md" }),
+	loader: glob({ base: `${root}/series`, pattern: "**/*.md" }),
 	schema: seriesSchema,
 });
 

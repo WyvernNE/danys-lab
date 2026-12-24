@@ -1,19 +1,23 @@
 # Configuration de Pages CMS (https://pagescms.org)
 # Connecte-toi sur https://app.pagescms.org avec ton compte GitHub, puis
 # choisis le dépôt danys-lab : chaque enregistrement devient un commit.
+#
+# Écris en français (sections sans suffixe), sur la branche dev : les autres
+# langues sont traduites par l'IA dans la branche i18n/traductions. Les sections
+# « (EN) » servent à relire et corriger ces traductions sur cette branche.
 
 media:
   # Images envoyées depuis le CMS (couvertures d'articles et de recettes).
   # Le chemin enregistré est relatif aux articles : c'est ce que le thème attend.
   input: shirones/assets/uploads
-  output: ../../assets/uploads
+  output: ../../../assets/uploads
 
 content:
   # ── Recettes Cooklang ────────────────────────────────────────────────────
   - name: recettes
     label: Recettes
     type: collection
-    path: shirones/recipes
+    path: shirones/recipes/fr
     filename: "{primary}.cook"
     extension: cook
     format: yaml-frontmatter
@@ -24,7 +28,7 @@ content:
       default:
         sort: published
         order: desc
-    fields:
+    fields: &recipe-fields
       - name: title
         label: Titre
         type: string
@@ -44,6 +48,7 @@ content:
         label: Tags
         type: string
         list: true
+        description: "Mets au moins un pilier : Boissons, Berne ou Tech (en anglais : Drinks, Bern, Tech)"
       - name: servings
         label: Portions
         type: number
@@ -53,11 +58,38 @@ content:
         description: "Ex. : 5 min, 1 h 30 min"
       - name: difficulty
         label: Difficulté
-        type: select
-        options:
-          values: [facile, moyen, difficile]
+        type: string
+        description: "Ex. : facile, moyen, difficile"
+      - name: experience
+        label: Expérience (bloc en tête + verdict en fin d'article)
+        type: object
+        fields:
+          - { name: number, label: Numéro, type: number, required: true }
+          - { name: result, label: "Résultat (approved = approuvé, failed = raté)", type: select, options: { values: [approved, failed] } }
+          - { name: hypothesis, label: Hypothèse, type: text, required: true }
+          - { name: variable, label: Variable, type: string }
+          - { name: duration, label: Durée, type: string }
+          - name: criteria
+            label: Critères de l'Indice confort (notes sur 10, 3 minimum pour le radar)
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Critère, type: string }
+              - { name: score, label: Note /10, type: number }
+          - { name: score, label: "Indice confort /10 (vide : moyenne des critères)", type: number }
+          - { name: keep, label: On garde, type: string }
+          - { name: drop, label: On jette, type: string }
+          - { name: next, label: Expérience suivante, type: string }
+      - name: sponsor
+        label: Partenaire (contenu sponsorisé)
+        type: string
+        description: Affiche « Collaboration commerciale avec … » en tête. Obligatoire dès qu'il y a une contrepartie.
+      - name: conceptual
+        label: Projet conceptuel (non commandé)
+        type: boolean
+        default: false
       - name: seriesOrder
-        label: Ordre dans la série Labo café
+        label: Ordre dans la série Labo boissons
         type: number
       - name: draft
         label: Brouillon (non publié)
@@ -72,7 +104,7 @@ content:
   - name: articles
     label: Articles
     type: collection
-    path: shirones/content/posts
+    path: shirones/content/fr/posts
     filename: "{primary}.md"
     format: yaml-frontmatter
     view:
@@ -81,7 +113,7 @@ content:
       default:
         sort: published
         order: desc
-    fields:
+    fields: &article-fields
       - name: title
         label: Titre
         type: string
@@ -96,13 +128,39 @@ content:
       - name: image
         label: Couverture
         type: image
-      - name: category
-        label: Catégorie
+      - name: experience
+        label: Expérience (bloc en tête + verdict en fin d'article)
+        type: object
+        fields:
+          - { name: number, label: Numéro, type: number, required: true }
+          - { name: result, label: "Résultat (approved = approuvé, failed = raté)", type: select, options: { values: [approved, failed] } }
+          - { name: hypothesis, label: Hypothèse, type: text, required: true }
+          - { name: variable, label: Variable, type: string }
+          - { name: duration, label: Durée, type: string }
+          - name: criteria
+            label: Critères de l'Indice confort (notes sur 10, 3 minimum pour le radar)
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Critère, type: string }
+              - { name: score, label: Note /10, type: number }
+          - { name: score, label: "Indice confort /10 (vide : moyenne des critères)", type: number }
+          - { name: keep, label: On garde, type: string }
+          - { name: drop, label: On jette, type: string }
+          - { name: next, label: Expérience suivante, type: string }
+      - name: sponsor
+        label: Partenaire (contenu sponsorisé)
         type: string
+        description: Affiche « Collaboration commerciale avec … » en tête. Obligatoire dès qu'il y a une contrepartie.
+      - name: conceptual
+        label: Projet conceptuel (non commandé)
+        type: boolean
+        default: false
       - name: tags
         label: Tags
         type: string
         list: true
+        description: "Mets au moins un pilier : Boissons, Berne ou Tech (en anglais : Drinks, Bern, Tech)"
       - name: series
         label: Série (identifiant, ex. labo-cafe)
         type: string
@@ -122,9 +180,55 @@ content:
   - name: about
     label: Page À propos
     type: file
-    path: shirones/content/spec/about.md
+    path: shirones/content/fr/spec/about.md
     format: yaml-frontmatter
     fields:
       - name: body
         label: Contenu
         type: rich-text
+
+  - name: events
+    label: Page Events
+    type: file
+    path: shirones/content/fr/spec/events.md
+    format: yaml-frontmatter
+    fields:
+      - name: body
+        label: Contenu
+        type: rich-text
+
+  - name: collab
+    label: Page Collaborer
+    type: file
+    path: shirones/content/fr/spec/collab.md
+    format: yaml-frontmatter
+    fields:
+      - name: body
+        label: Contenu
+        type: rich-text
+
+  # ── Relecture des traductions (anglais) ──────────────────────────────────
+  # À ouvrir sur la branche i18n/traductions pour corriger une traduction avant
+  # de fusionner sa pull request.
+  - name: recettes-en
+    label: Recettes (EN)
+    type: collection
+    path: shirones/recipes/en
+    filename: "{primary}.cook"
+    extension: cook
+    format: yaml-frontmatter
+    view:
+      fields: [title, published]
+      primary: title
+    fields: *recipe-fields
+
+  - name: articles-en
+    label: Articles (EN)
+    type: collection
+    path: shirones/content/en/posts
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    view:
+      fields: [title, published]
+      primary: title
+    fields: *article-fields

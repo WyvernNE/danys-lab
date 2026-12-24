@@ -1,0 +1,340 @@
+---
+/**
+ * Haut de l'accueil de Dany's Lab (page 1 seulement) :
+ * compteur d'essais, les 3 rubriques, journal en pixels, puis le titre
+ * « Derniers articles » au-dessus de la liste du thème.
+ * Tout est calculé au build, sans JavaScript (le filtre du journal est en CSS).
+ */
+import { Icon } from "astro-icon/components";
+import { getSortedPosts } from "@utils/content-utils";
+import { getTagUrl, url } from "@utils/url-utils";
+import { getExperiences, getPillars } from "../../lab/experiences";
+import { currentLocaleCode } from "../../../shirones/i18n/locales.mjs";
+import { messages } from "../../../shirones/i18n/messages.mjs";
+
+const t = messages.lab.home;
+const lang = currentLocaleCode();
+const nf = new Intl.NumberFormat(lang);
+
+const posts = await getSortedPosts();
+const experiences = await getExperiences();
+const approved = experiences.filter((e) => e.data.result === "approved").length;
+const failed = experiences.filter((e) => e.data.result === "failed").length;
+
+const pillars = getPillars().map((p) => ({
+	...p,
+	count: posts.filter((post) => post.data.tags?.includes(p.name)).length,
+	href: getTagUrl(p.name),
+}));
+
+// --- Journal en pixels : un jour = une case, une publication = un repère. ---
+const dayKey = (d: Date) =>
+	new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zurich" }).format(d);
+const perDay = new Map<string, Record<string, number>>();
+for (const post of posts) {
+	const key = dayKey(post.data.published);
+	const counts = perDay.get(key) ?? {};
+	counts.all = (counts.all ?? 0) + 1;
+	for (const pillar of pillars) {
+		if (post.data.tags?.includes(pillar.name)) counts[pillar.key] = (counts[pillar.key] ?? 0) + 1;
+	}
+	perDay.set(key, counts);
+}
+
+const today = new Date(`${dayKey(new Date())}T12:00:00Z`);
+const first = posts.length
+	? new Date(Math.min(...posts.map((p) => p.data.published.getTime())))
+	: today;
+// Du 1er du mois de la première publication (au plus 26 semaines), aligné sur un lundi.
+let start = new Date(`${dayKey(first).slice(0, 8)}01T12:00:00Z`);
+const maxStart = new Date(today.getTime() - 26 * 7 * 86400000);
+if (start < maxStart) start = maxStart;
+start = new Date(start.getTime() - ((start.getUTCDay() + 6) % 7) * 86400000);
+
+const monthFmt = new Intl.DateTimeFormat(lang, { month: "short", timeZone: "UTC" });
+const dateFmt = new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeZone: "UTC" });
+const cells: { style: string; title: string; future: boolean }[] = [];
+const months: { label: string; col: number }[] = [];
+let total = 0;
+let lastMonth = -1;
+for (let d = new Date(start), i = 0; d <= today || i % 7 !== 0; d = new Date(d.getTime() + 86400000), i++) {
+	const future = d > today;
+	const counts = future ? {} : (perDay.get(dayKey(d)) ?? {});
+	total += counts.all ?? 0;
+	const level = (n = 0) => Math.min(n, 4);
+	const vars = [`--all:${level(counts.all)}`, ...pillars.map((p) => `--${p.key}:${level(counts[p.key])}`)];
+	cells.push({
+		style: vars.join(";"),
+		title: `${dateFmt.format(d)} · ${counts.all ? `${counts.all} ${t.day}` : t.dayNone}`,
+		future,
+	});
+	if (i % 7 === 0 && d.getUTCMonth() !== lastMonth && d.getUTCDate() <= 7) {
+		months.push({ label: monthFmt.format(d), col: i / 7 + 1 });
+		lastMonth = d.getUTCMonth();
+	}
+}
+const weeks = Math.ceil(cells.length / 7);
+const filters = [{ key: "all", name: t.all }, ...pillars.map((p) => ({ key: p.key, name: p.name }))];
+const sinceFmt = new Intl.DateTimeFormat(lang, { month: "long", year: "numeric", timeZone: "UTC" });
+---
+<div class="lab-home onload-animation">
+	<a class="lab-counter" href={url("/dashboard/")} aria-label={t.countersLabel}>
+		<span><strong>{nf.format(experiences.length)}</strong> {t.tries}</span>
+		<span aria-hidden="true" class="lab-counter__dot">·</span>
+		<span><strong>{nf.format(approved)}</strong> {t.approved}</span>
+		<span aria-hidden="true" class="lab-counter__dot">·</span>
+		<span class="lab-counter__failed"><strong>{nf.format(failed)}</strong> {t.failed}</span>
+	</a>
+
+	<nav class="lab-pillars" aria-label={t.pillarsLabel}>
+		{pillars.map((p) => (
+			<a class="lab-pillar" href={p.href}>
+				<span class="lab-pillar__top">
+					<span class="lab-pillar__icon"><Icon name={p.icon} /></span>
+					<span class="lab-mono lab-pillar__count">{nf.format(p.count)} {p.count === 1 ? t.article : t.articles}</span>
+				</span>
+				<span class="lab-pillar__name">{p.name}</span>
+				<span class="lab-pillar__desc">{p.description}</span>
+			</a>
+		))}
+	</nav>
+
+	<section class="lab-journal">
+		<div class="lab-journal__intro">
+			<h2>{t.journalTitle}</h2>
+			<p>{t.journalText}</p>
+			<div class="lab-journal__filters" role="radiogroup" aria-label={t.pillarsLabel}>
+				{filters.map((f, i) => (
+					<label class="lab-chip">
+						<input type="radio" name="lab-journal" value={f.key} checked={i === 0} data-filter={f.key} />
+						<span>{f.name}</span>
+					</label>
+				))}
+			</div>
+			<p class="lab-journal__total"><strong class="lab-mono">{nf.format(total)}</strong> {t.journalTotal} {sinceFmt.format(start)}</p>
+		</div>
+		<div class="lab-journal__card">
+			<div class="lab-journal__months" style={`grid-template-columns: repeat(${weeks}, minmax(0, 1fr))`} aria-hidden="true">
+				{months.map((m) => <span style={`grid-column: ${m.col} / span 4`}>{m.label}</span>)}
+			</div>
+			<div class="lab-journal__grid" style={`grid-template-columns: repeat(${weeks}, minmax(0, 1fr))`}>
+				{cells.map((c) => (
+					<span class:list={["lab-cell", { "lab-cell--future": c.future }]} style={c.style} title={c.future ? undefined : c.title}></span>
+				))}
+			</div>
+			<div class="lab-journal__legend" aria-hidden="true">
+				<span>{t.less}</span>
+				{[0, 1, 2, 3, 4].map((l) => <span class="lab-cell" style={`--all:${l}`}></span>)}
+				<span>{t.more}</span>
+			</div>
+		</div>
+	</section>
+
+	<div class="lab-latest">
+		<h2>{t.latest}</h2>
+		<a href={url("/archive/")}>{t.allPosts}</a>
+	</div>
+</div>
+
+<style is:global>
+	.lab-home {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+		margin-bottom: 1rem;
+		color: var(--on-surface);
+	}
+	.lab-home h2 {
+		margin: 0;
+		font-size: 1.6rem;
+		font-weight: 800;
+		line-height: 1.15;
+	}
+	.lab-counter {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: baseline;
+		gap: 0.4rem 1.25rem;
+		padding: 1.1rem 1.5rem;
+		border-radius: var(--shape-corner-xl, 24px);
+		background: var(--surface-container-lowest, var(--surface));
+		color: var(--on-surface);
+		font-size: 1.35rem;
+		font-weight: 700;
+		text-decoration: none;
+		box-shadow: 0 4px 18px color-mix(in oklab, var(--shadow, #000) 10%, transparent);
+	}
+	.lab-counter strong {
+		font-family: var(--lab-mono);
+		font-size: 2rem;
+		font-weight: 700;
+		color: var(--primary);
+	}
+	.lab-counter__failed strong {
+		color: var(--tertiary, var(--primary));
+	}
+	.lab-counter__dot {
+		color: var(--outline);
+	}
+	.lab-pillars {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+		gap: 1rem;
+	}
+	.lab-pillar {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		padding: 1.25rem;
+		border: 1.5px solid var(--outline-variant);
+		border-radius: var(--shape-corner-l, 16px);
+		background: var(--surface-container-lowest, var(--surface));
+		color: var(--on-surface);
+		text-decoration: none;
+		transition: border-color 0.2s, transform 0.2s;
+	}
+	.lab-pillar:hover,
+	.lab-pillar:focus-visible {
+		border-color: var(--primary);
+		transform: translateY(-2px);
+	}
+	.lab-pillar__top {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+	.lab-pillar__icon {
+		display: grid;
+		place-items: center;
+		width: 3rem;
+		height: 3rem;
+		border-radius: 0.9rem;
+		background: var(--primary);
+		color: var(--on-primary);
+		font-size: 1.5rem;
+	}
+	.lab-pillar__count {
+		font-size: 0.85rem;
+		color: var(--on-surface-variant);
+	}
+	.lab-pillar__name {
+		font-size: 1.5rem;
+		font-weight: 800;
+	}
+	.lab-pillar__desc {
+		font-size: 0.95rem;
+		line-height: 1.5;
+		color: var(--on-surface-variant);
+	}
+	.lab-journal {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.5rem 2rem;
+		align-items: flex-start;
+		margin-top: 1rem;
+	}
+	.lab-journal__intro {
+		flex: 1 1 16rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+	.lab-journal__intro p {
+		margin: 0;
+		line-height: 1.6;
+		color: var(--on-surface-variant);
+	}
+	.lab-journal__filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.lab-chip input {
+		position: absolute;
+		opacity: 0;
+		pointer-events: none;
+	}
+	.lab-chip span {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.5rem;
+		padding: 0 1rem;
+		border: 1.5px solid var(--primary);
+		border-radius: 999px;
+		color: var(--primary);
+		font-weight: 600;
+		cursor: pointer;
+	}
+	.lab-chip input:checked + span {
+		background: var(--primary);
+		color: var(--on-primary);
+	}
+	.lab-chip input:focus-visible + span {
+		outline: 2px solid var(--primary);
+		outline-offset: 2px;
+	}
+	.lab-journal__total strong {
+		font-size: 1.3rem;
+		color: var(--on-surface);
+	}
+	.lab-journal__card {
+		flex: 2 1 22rem;
+		padding: 1.25rem;
+		border-radius: var(--shape-corner-l, 16px);
+		background: var(--surface-container-lowest, var(--surface));
+	}
+	.lab-journal__months {
+		display: grid;
+		gap: 4px;
+		margin-bottom: 0.4rem;
+		font-size: 0.8rem;
+		font-weight: 600;
+		color: var(--on-surface-variant);
+		white-space: nowrap;
+	}
+	.lab-journal__grid {
+		display: grid;
+		grid-template-rows: repeat(7, auto);
+		grid-auto-flow: column;
+		gap: 4px;
+	}
+	.lab-cell {
+		--l: var(--all);
+		display: block;
+		aspect-ratio: 1;
+		min-width: 0.6rem;
+		border-radius: 3px;
+		background: color-mix(in oklab, var(--primary) calc(var(--l) * 25%), var(--surface-container-high));
+	}
+	.lab-cell--future {
+		visibility: hidden;
+	}
+	.lab-journal:has(input[data-filter="boissons"]:checked) .lab-journal__grid .lab-cell { --l: var(--boissons); }
+	.lab-journal:has(input[data-filter="berne"]:checked) .lab-journal__grid .lab-cell { --l: var(--berne); }
+	.lab-journal:has(input[data-filter="tech"]:checked) .lab-journal__grid .lab-cell { --l: var(--tech); }
+	.lab-journal__legend {
+		display: flex;
+		justify-content: flex-end;
+		align-items: center;
+		gap: 4px;
+		margin-top: 0.75rem;
+		font-size: 0.8rem;
+		color: var(--on-surface-variant);
+	}
+	.lab-journal__legend .lab-cell {
+		width: 0.9rem;
+		min-width: 0;
+	}
+	.lab-latest {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1rem;
+		margin-top: 1rem;
+	}
+	.lab-latest a {
+		color: var(--primary);
+		font-weight: 600;
+	}
+</style>

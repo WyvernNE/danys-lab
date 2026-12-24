@@ -20,6 +20,15 @@ import type {
 } from "@/types/navBarConfig";
 import { getUserConfig } from "@/utils/config-overlay.ts";
 import { pruneUnavailableNavLinks } from "@/utils/nav-utils.ts";
+import {
+	currentLocaleCode,
+	getLocale,
+	LOCALES,
+	localeBase,
+	SITE_ORIGIN,
+} from "../i18n/locales.mjs";
+import { messages } from "../i18n/messages.mjs";
+import { labConfig } from "../labConfig";
 
 /**
  * 导航栏配置（统一单一来源）。
@@ -129,11 +138,51 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		pageKey: "about",
 	},
 	LaboCafe: {
-		name: "Labo café",
+		name: messages.nav.laboCafe,
 		url: "/series/labo-cafe/",
+		pageKey: "lab-labo-cafe",
 		// Icône choisie parmi celles que le menu mobile sait afficher hors ligne
 		// (liste : node_modules/shirones/src/generated/local-icon-collections.ts).
 		icon: "material-symbols:menu-book-rounded",
+	},
+	// Les 3 piliers (Boissons, Berne, Tech) sont des tags : liste filtrée des archives.
+	...Object.fromEntries(
+		labConfig.pillars.map((p) => {
+			const name = (messages.lab.pillars as Record<string, { name: string }>)[p.key].name;
+			return [
+				`pillar-${p.key}`,
+				{
+					name,
+					url: `/archive/?tag=${encodeURIComponent(name)}`,
+					icon: p.icon,
+					pageKey: `lab-pillar-${p.key}`,
+				},
+			];
+		}),
+	),
+	Experiences: {
+		name: messages.nav.experiences,
+		url: "/archive/",
+		icon: "material-symbols:edit-note-outline-rounded",
+		pageKey: "archive",
+	},
+	Dashboard: {
+		name: messages.nav.dashboard,
+		url: "/dashboard/",
+		pageKey: "lab-dashboard",
+		icon: "material-symbols:widgets-rounded",
+	},
+	Events: {
+		name: messages.nav.events,
+		url: "/events/",
+		pageKey: "lab-events",
+		icon: "material-symbols:calendar-month-outline-rounded",
+	},
+	Collab: {
+		name: messages.nav.collab,
+		url: "/collab/",
+		pageKey: "lab-collab",
+		icon: "material-symbols:handshake-outline-rounded",
 	},
 	GitHub: {
 		name: "GitHub",
@@ -144,23 +193,44 @@ export const LinkPresets: Record<string, NavBarLink> = {
 	},
 };
 
+/**
+ * Sélecteur de langue : un lien par langue vers sa page d'accueil.
+ * Le paramètre `?lang=` est repéré par integrations/i18n.mjs, qui envoie plutôt
+ * vers la même page dans l'autre langue (ou son accueil si elle n'est pas traduite).
+ */
+const current = getLocale(currentLocaleCode());
+const languageMenu: NavBarLink | null =
+	LOCALES.length > 1
+		? {
+				name: `${current.flag} ${current.code.toUpperCase()}`,
+				children: LOCALES.map((l) => ({
+					// pageKey unique : évite que le thème souligne ce lien sur les
+					// pages sans identifiant (articles, pages du labo).
+					pageKey: `lang-${l.code}`,
+					name: `${l.flag} ${l.label}`,
+					url: `${SITE_ORIGIN}${localeBase(l.code)}?lang=${l.code}`,
+				})),
+			}
+		: null;
+
 const defaultNavBarConfig: NavBarConfig = {
 	links: [
-		LinkPresets.Home,
-		LinkPresets.Archive,
-		LinkPresets.LaboCafe,
-		LinkPresets.Projects,
+		// Menu minimaliste : les 3 rubriques, À propos, et le reste sous « Plus ».
+		...labConfig.pillars.map((p) => LinkPresets[`pillar-${p.key}`]),
 		LinkPresets.About,
 		{
 			name: i18n(I18nKey.more),
 			icon: "material-symbols:apps-rounded",
 			children: [
-				LinkPresets.Categories,
-				LinkPresets.Tags,
-				LinkPresets.Series,
+				LinkPresets.Experiences,
+				LinkPresets.Dashboard,
+				LinkPresets.Events,
+				LinkPresets.Projects,
+				LinkPresets.Collab,
 				LinkPresets.GitHub,
 			],
 		},
+		...(languageMenu ? [languageMenu] : []),
 	],
 };
 

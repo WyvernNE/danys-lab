@@ -18,14 +18,65 @@ dans `node_modules/shirones` : on ne le modifie pas, on le configure.
 ## Où se trouve quoi
 
 - `shirones/config/` : configuration du thème (site, menu, profil, i18n française…).
-- `shirones/recipes/*.cook` : recettes Cooklang (en-tête YAML + image du même nom).
+- `shirones/recipes/<code>/*.cook` : recettes Cooklang (en-tête YAML + image du même nom).
   Converties en articles par `integrations/cooklang.mjs` dans
-  `shirones/content/posts/recettes/` (généré, ignoré par Git, ne pas éditer).
-- `shirones/content/` : articles Markdown, séries, page À propos.
+  `shirones/content/<code>/posts/recettes/` (généré, ignoré par Git, ne pas éditer).
+- `shirones/content/<code>/` : articles Markdown, séries, page À propos.
 - `scripts/generate-images.mjs` : génère logo, favicons, bannière, couvertures (`pnpm images`).
 - `.pages.yml` : configuration de Pages CMS.
 - `src/components/`, `src/layouts/` : surcharges de composants du thème (à éviter si une
   option de config suffit).
+
+## Le labo (surcouche Dany's Lab)
+
+- Positionnement : « Un Neuchâtelois perdu à Berne » (EN : « A Romand lost in Bern »).
+  Méthode : je teste, je note, j'ajuste. Signature : « Un peu moins perdu qu'hier. »
+  Gamification : chaque expérience = +1 repère ; niveaux dans `shirones/labConfig.ts`.
+- Règles de design « Cozy · Simple · Opti » (internes, pas un slogan). Charte minimaliste et un peu geek : pas d'effets décoratifs (machine à écrire, carrousel,
+  vagues, sélecteurs de couleurs) ; seul décor admis : le papier quadrillé très léger.
+  Le côté « riche » est réservé aux données (fiches techniques, graphiques).
+- Tout le site est un blog. Les 3 piliers sont des **tags** (pas des catégories) :
+  Boissons, Berne, Tech (EN : Drinks, Bern, Tech). Un article peut en porter plusieurs ;
+  le premier sert de pilier principal (`getPillarName`). Les recettes reçoivent le tag
+  `recipes.defaultTag` automatiquement. Liste et icônes : `shirones/labConfig.ts` ;
+  textes : `lab.pillars` des messages. Le menu les lie aux archives filtrées (`/archive/?tag=…`).
+- Accueil (page 1) : `src/components/organisms/PostPage.astro` ajoute
+  `src/components/lab/LabHome.astro` (compteur essais · approuvés · ratés, tuiles des
+  piliers, journal en pixels filtrable en CSS) avant la liste du thème (3 articles).
+  Un essai compte comme approuvé ou raté selon `experience.result` (`approved` / `failed`).
+- Style « labo » global (papier quadrillé léger, `--lab-mono` pour les chiffres, bannière
+  d'accueil plus basse, barre de catégories cachée sur l'accueil) : bloc `<style>` de
+  `shirones/config/FooterConfig.html`.
+- Cartes d'articles : surcharge `src/components/atoms/blog/PostCard.astro` (copie du thème) :
+  pas de nombre de mots, ligne de fiche technique sous le résumé des expériences.
+- Liens (Luma, Instagram, YouTube, email) : `shirones/labConfig.ts`. Vide = masqué.
+- Champs d'en-tête ajoutés aux articles et recettes (`src/content.config.ts`) :
+  `experience` (bloc « Expérience #… » + « Verdict » avec Indice confort et radar),
+  `sponsor` (mention « Collaboration commerciale », obligatoire pour tout contenu
+  sponsorisé), `conceptual` (badge « Projet conceptuel »).
+- Rendu de ces blocs : surcharge `src/components/content/Markdown.astro` (retrouve
+  l'article par son URL). Calculs : `src/lab/experiences.ts` ; graphiques SVG : `src/lab/charts.ts`.
+- Pages ajoutées : `src/pages/dashboard.astro`, `events.astro`, `collab.astro`,
+  `experiences.csv.ts`. Textes des pages Events et Collaborer :
+  `shirones/content/<code>/spec/events.md` et `collab.md`.
+- Modèle d'étude de cas (brouillon) : `shirones/content/<code>/posts/modele-etude-de-cas/`.
+- Liens de menu personnalisés : toujours leur donner un `pageKey` unique, sinon le
+  thème les souligne sur les pages sans identifiant (articles, pages du labo).
+
+## Multilingue
+
+- Langues : `shirones/i18n/locales.mjs` (français = source, à la racine ; autres langues sous
+  `/danys-lab/<code>/`). Une construction Astro par langue (`PUBLIC_SITE_LOCALE`),
+  assemblées par `scripts/site.mjs` dans `dist/`.
+- Contenu par langue : `shirones/content/<code>/`, `shirones/recipes/<code>/`,
+  `shirones/i18n/messages/<code>.json`. Ne jamais écrire de texte visible en dur dans
+  `shirones/config/` : passer par `messages`.
+- Les traductions sont générées par `scripts/translate.mjs` (Claude) via
+  `.github/workflows/translate.yml`, puis validées par Dany dans une PR. Corriger une
+  traduction à la main est libre ; si on traduit soi-même une source française modifiée,
+  lancer `pnpm translate --accept` pour que la CI ne la retraduise pas.
+- Les slugs (noms de fichiers) sont identiques dans toutes les langues : le sélecteur
+  de langue s'appuie dessus.
 
 ## Points d'attention
 
