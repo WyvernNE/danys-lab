@@ -233,7 +233,10 @@ function coverProjectSite(w = 1600, h = 900) {
 // ── Couverture projet : Labo café (fiche recette) ─────────────────────────
 function coverProjectRecipes(w = 1600, h = 900) {
 	const lines = (x, y, n) =>
-		Array.from({ length: n }, (_, i) => `<rect x="${x}" y="${y + i * 42}" width="${300 - (i % 3) * 50}" height="14" rx="7" fill="${C.latte}"/>`).join("");
+		Array.from(
+			{ length: n },
+			(_, i) => `<rect x="${x}" y="${y + i * 42}" width="${300 - (i % 3) * 50}" height="14" rx="7" fill="${C.latte}"/>`,
+		).join("");
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
 		${gradientBg(w, h, "#1d110b", C.espresso, C.brown)}
 		${beans(w, h, 26, 47)}

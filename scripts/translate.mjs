@@ -114,7 +114,10 @@ function writeLock(lock) {
 	const sorted = Object.fromEntries(
 		Object.entries(lock)
 			.sort(([a], [b]) => a.localeCompare(b))
-			.map(([code, entries]) => [code, Object.fromEntries(Object.entries(entries).sort(([a], [b]) => a.localeCompare(b)))]),
+			.map(([code, entries]) => [
+				code,
+				Object.fromEntries(Object.entries(entries).sort(([a], [b]) => a.localeCompare(b))),
+			]),
 	);
 	writeFileSync(LOCK_FILE, `${JSON.stringify(sorted, null, "\t")}\n`);
 }
@@ -182,7 +185,10 @@ function parseCook(text) {
 function jsonShape(value) {
 	if (Array.isArray(value)) return `[${value.map(jsonShape).join(",")}]`;
 	if (value && typeof value === "object") {
-		return `{${Object.keys(value).sort().map((k) => `${k}:${jsonShape(value[k])}`).join(",")}}`;
+		return `{${Object.keys(value)
+			.sort()
+			.map((k) => `${k}:${jsonShape(value[k])}`)
+			.join(",")}}`;
 	}
 	return typeof value;
 }
@@ -239,7 +245,8 @@ function validate(type, source, translated) {
 		]) {
 			if (!sameLength(k)) problems.push(`nombre de ${label} différent`);
 		}
-		const amounts = (r) => [...r.ingredients, ...r.timers].map((i) => JSON.stringify(i.quantity?.value ?? null)).join("|");
+		const amounts = (r) =>
+			[...r.ingredients, ...r.timers].map((i) => JSON.stringify(i.quantity?.value ?? null)).join("|");
 		if (sameLength("ingredients") && sameLength("timers") && amounts(a.recipe) !== amounts(b.recipe)) {
 			problems.push("quantités ou durées modifiées");
 		}
@@ -320,7 +327,9 @@ if (!args["dry-run"] && !args.accept && !args.check) {
 	try {
 		client = new Anthropic();
 	} catch (error) {
-		console.error(`Impossible de joindre l'API Claude : ${error.message}\nDéfinis ANTHROPIC_API_KEY (secret du dépôt en CI).`);
+		console.error(
+			`Impossible de joindre l'API Claude : ${error.message}\nDéfinis ANTHROPIC_API_KEY (secret du dépôt en CI).`,
+		);
 		process.exit(1);
 	}
 }
@@ -383,7 +392,8 @@ for (const { code } of targets) {
 				console.error("Clé API refusée (401) : vérifie le secret ANTHROPIC_API_KEY.");
 				process.exit(1);
 			}
-			const reason = error instanceof Anthropic.APIError ? `erreur API ${error.status} : ${error.message}` : error.message;
+			const reason =
+				error instanceof Anthropic.APIError ? `erreur API ${error.status} : ${error.message}` : error.message;
 			console.error(`  ✗ ${target} : ${reason}`);
 			report.failed.push(`${code}: ${target} — ${reason}`);
 		}
@@ -417,6 +427,7 @@ if (args.report) {
 }
 
 const total = report.translated.length + report.copied.length + report.removed.length;
-console.log(`\n${args.accept ? "Empreintes enregistrées." : `${total} changement(s), ${report.failed.length} échec(s).`}`);
+console.log(
+	`\n${args.accept ? "Empreintes enregistrées." : `${total} changement(s), ${report.failed.length} échec(s).`}`,
+);
 if (report.failed.length) process.exitCode = 1;
-

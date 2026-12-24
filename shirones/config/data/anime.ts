@@ -12,12 +12,7 @@
 import type { AnimeIdentity } from "@/types/animeConfig.ts";
 
 /** 收藏状态（Bangumi 领域通行五态） */
-export type AnimeStatus =
-	| "watching"
-	| "completed"
-	| "planned"
-	| "onHold"
-	| "dropped";
+export type AnimeStatus = "watching" | "completed" | "planned" | "onHold" | "dropped";
 
 export interface AnimeItem {
 	title: string;

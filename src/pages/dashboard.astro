@@ -17,11 +17,14 @@ const lang = currentLocaleCode();
 const posts = await getSortedPosts();
 const experiences = await getExperiences();
 const scored = experiences.filter((e) => e.score !== null);
-const avg = scored.length
-	? scored.reduce((a, e) => a + (e.score ?? 0), 0) / scored.length
-	: null;
+const avg = scored.length ? scored.reduce((a, e) => a + (e.score ?? 0), 0) / scored.length : null;
 const words = posts.reduce(
-	(sum, p) => sum + (p.body ?? "").replace(/<!--[\s\S]*?-->/g, "").split(/\s+/).filter(Boolean).length,
+	(sum, p) =>
+		sum +
+		(p.body ?? "")
+			.replace(/<!--[\s\S]*?-->/g, "")
+			.split(/\s+/)
+			.filter(Boolean).length,
 	0,
 );
 const pillars = getPillars();
@@ -48,6 +51,7 @@ const stats = [
 	{ value: numberFmt.format(words), label: t.words },
 ];
 ---
+
 <SpecPage title={t.title} subtitle={t.subtitle} icon="material-symbols:dashboard-outline-rounded">
 	<div class="lab-dash">
 		<div class="lab-dash__stats">
@@ -60,14 +64,26 @@ const stats = [
 		</div>
 
 		<div class="lab-dash__level">
-			<p><span>{t.level}</span> <strong>{level.name}</strong></p>
-			<div class="lab-dash__progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={Math.round(level.progress * 100)}>
+			<p>
+				<span>{t.level}</span> <strong>{level.name}</strong>
+			</p>
+			<div
+				class="lab-dash__progress"
+				role="progressbar"
+				aria-valuemin="0"
+				aria-valuemax="100"
+				aria-valuenow={Math.round(level.progress * 100)}
+			>
 				<span style={`width:${Math.max(level.progress * 100, 3)}%`}></span>
 			</div>
 			<p class="lab-muted mono">
 				{level.nextName ? (
-					<>{level.remaining} {t.landmarks.split(" ")[0]} {t.nextLevel} <strong>{level.nextName}</strong></>
-				) : t.maxLevel}
+					<>
+						{level.remaining} {t.landmarks.split(" ")[0]} {t.nextLevel} <strong>{level.nextName}</strong>
+					</>
+				) : (
+					t.maxLevel
+				)}
 			</p>
 		</div>
 
@@ -88,15 +104,20 @@ const stats = [
 					<table class="lab-dash__table">
 						<thead>
 							<tr>
-								<th>{t.colNumber}</th><th>{t.colTitle}</th><th>{t.colPillar}</th>
-								<th class="num">{t.colScore}</th><th>{t.colDate}</th>
+								<th>{t.colNumber}</th>
+								<th>{t.colTitle}</th>
+								<th>{t.colPillar}</th>
+								<th class="num">{t.colScore}</th>
+								<th>{t.colDate}</th>
 							</tr>
 						</thead>
 						<tbody>
 							{[...experiences].reverse().map((e) => (
 								<tr>
 									<td class="mono">{formatNumber(e.data.number)}</td>
-									<td><a href={e.url}>{e.post.data.title}</a></td>
+									<td>
+										<a href={e.url}>{e.post.data.title}</a>
+									</td>
 									<td>{getPillarName(e.post) ?? ""}</td>
 									<td class="num mono">{e.score !== null ? formatScore(e.score, lang) : "–"}</td>
 									<td class="mono">{dateFmt.format(e.post.data.published)}</td>
@@ -113,7 +134,9 @@ const stats = [
 					<Icon name="material-symbols:download-rounded" /> {t.download}
 				</a>
 			</div>
-			<p class="lab-muted mono">{t.updated} {today} · 改善</p>
+			<p class="lab-muted mono">
+				{t.updated} {today} · 改善
+			</p>
 		</section>
 	</div>
 </SpecPage>

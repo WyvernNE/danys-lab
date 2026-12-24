@@ -119,14 +119,7 @@ export const fontConfig: FontConfig = withUserConfig("font", {
 					style: "italic",
 				},
 			],
-			fallback: [
-				"ui-monospace",
-				"SFMono-Regular",
-				"Menlo",
-				"Monaco",
-				"Consolas",
-				"monospace",
-			],
+			fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
 			display: "swap",
 			preload: false,
 		},
@@ -159,5 +152,4 @@ export const fontConfig: FontConfig = withUserConfig("font", {
 export const resolvedFontOptions: ResolvedFontOptions = resolve(fontConfig);
 
 /** 字体配置解析与校验函数 */
-export const resolveFontOptions: (config: FontConfig) => ResolvedFontOptions =
-	resolve;
+export const resolveFontOptions: (config: FontConfig) => ResolvedFontOptions = resolve;

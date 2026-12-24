@@ -86,31 +86,17 @@ const spec = exp
 const pinnedLabel = i18n(I18nKey.pinned);
 const encryptedLabel = i18n(I18nKey.postEncryptedBadge);
 /* 置顶 + 加密并存时合入可访问名称，避免屏幕阅读器丢失任一状态 */
-const stateLabels = [
-	pinned ? pinnedLabel : "",
-	encrypted ? encryptedLabel : "",
-].filter(Boolean);
-const titleLabel =
-	stateLabels.length > 0 ? `${title}, ${stateLabels.join(", ")}` : title;
+const stateLabels = [pinned ? pinnedLabel : "", encrypted ? encryptedLabel : ""].filter(Boolean);
+const titleLabel = stateLabels.length > 0 ? `${title}, ${stateLabels.join(", ")}` : title;
 ---
 
-<article
-	class:list={["m3-blog-postcard", { "m3-blog-postcard--cover": hasCover }, className]}
-	style={style}
->
+<article class:list={["m3-blog-postcard", { "m3-blog-postcard--cover": hasCover }, className]} style={style}>
 	<div class="m3-blog-postcard__body">
-		<a
-			class="m3-blog-postcard__title"
-			href={href}
-			aria-label={titleLabel}
-		>
+		<a class="m3-blog-postcard__title" href={href} aria-label={titleLabel}>
 			<AccentBar size="medium" />
 			{pinned && (
 				<span
-					class:list={[
-						"m3-blog-postcard__pin",
-						{ "m3-blog-postcard__pin--locked": encrypted },
-					]}
+					class:list={["m3-blog-postcard__pin", { "m3-blog-postcard__pin--locked": encrypted }]}
 					aria-hidden="true"
 					title={encrypted ? `${pinnedLabel}, ${encryptedLabel}` : pinnedLabel}
 				>

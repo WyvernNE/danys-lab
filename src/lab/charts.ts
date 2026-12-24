@@ -3,8 +3,7 @@
  * Les couleurs suivent le thème via les variables CSS de Material 3.
  */
 
-const esc = (s: string) =>
-	s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** Radar des critères de l'Indice confort (3 critères minimum). */
 export function radarSvg(criteria: Record<string, number>, label: string): string {

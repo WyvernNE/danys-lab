@@ -1,0 +1,17 @@
+# Généré ou installé
+dist/
+.build/
+.astro/
+.shirones/
+node_modules/
+pnpm-lock.yaml
+
+# Contenu écrit à la main ou via Pages CMS : on n'y touche pas.
+# (Le reformater changerait aussi les empreintes de traduction et relancerait la traduction IA.)
+shirones/content/
+shirones/recipes/
+shirones/i18n/
+
+# HTML injecté tel quel par le thème
+shirones/config/FooterConfig.html
+public/
