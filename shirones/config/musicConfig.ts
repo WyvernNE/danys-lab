@@ -94,10 +94,7 @@ function normalizeMediaSource(value: string): string | null {
 	return `/${source.replace(/^\.\//, "")}`;
 }
 
-function normalizeTrack(
-	track: TrackDescriptor,
-	usedIds: Set<string>,
-): TrackDescriptor | null {
+function normalizeTrack(track: TrackDescriptor, usedIds: Set<string>): TrackDescriptor | null {
 	const id = track.id.trim();
 	const title = track.title.trim();
 	const source = normalizeMediaSource(track.source);
@@ -105,13 +102,9 @@ function normalizeTrack(
 
 	usedIds.add(id);
 	const artist = track.artist?.trim() || undefined;
-	const cover = track.cover
-		? (normalizeMediaSource(track.cover) ?? undefined)
-		: undefined;
+	const cover = track.cover ? (normalizeMediaSource(track.cover) ?? undefined) : undefined;
 	const duration =
-		typeof track.duration === "number" &&
-		Number.isFinite(track.duration) &&
-		track.duration > 0
+		typeof track.duration === "number" && Number.isFinite(track.duration) && track.duration > 0
 			? track.duration
 			: undefined;
 
@@ -124,16 +117,12 @@ export function clampMusicVolume(value: number, fallback = 0.7): number {
 }
 
 /** 补齐 meting 配置的默认值（如 preload 默认 "none"），让 ResolvedMusicOptions 自包含。 */
-function resolveMetingConfig(
-	meting: MetingMusicConfig | undefined,
-): MetingMusicConfig | undefined {
+function resolveMetingConfig(meting: MetingMusicConfig | undefined): MetingMusicConfig | undefined {
 	if (!meting) return meting;
 	return Object.freeze({ ...meting, preload: meting.preload ?? "none" });
 }
 
-export function resolveMusicOptions(
-	config: MusicConfig,
-): ResolvedMusicOptions | null {
+export function resolveMusicOptions(config: MusicConfig): ResolvedMusicOptions | null {
 	if (!config.enable) return null;
 
 	const provider: MusicProvider = config.provider ?? "local";

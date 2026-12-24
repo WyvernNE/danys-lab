@@ -8,15 +8,7 @@
 // recherche, RSS, couverture…).
 //
 // Syntaxe : https://cooklang.org/docs/spec/
-import {
-	copyFileSync,
-	existsSync,
-	mkdirSync,
-	readdirSync,
-	readFileSync,
-	rmSync,
-	writeFileSync,
-} from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Parser, quantity_display } from "@cooklang/cooklang";
@@ -85,7 +77,10 @@ function scalableQuantity(q) {
 	if (!text || !q.scalable) return text;
 	const unit = q.unit ? ` data-unit="${escapeAttr(q.unit)}"` : "";
 	if (q.value.type === "range") {
-		const [a, b] = [numeric({ type: "number", value: q.value.value.start }), numeric({ type: "number", value: q.value.value.end })];
+		const [a, b] = [
+			numeric({ type: "number", value: q.value.value.start }),
+			numeric({ type: "number", value: q.value.value.end }),
+		];
 		if (a === null || b === null) return text;
 		return `<span class="lab-qty" data-qty="${a}" data-qty-max="${b}"${unit}>${text}</span>`;
 	}
@@ -213,9 +208,7 @@ function renderBody(recipe, metadata, t) {
 	}
 
 	// Ingrédients (une ligne par ingrédient défini, pas par référence)
-	const ingredients = recipe.ingredients.filter(
-		(i) => i.relation?.relation?.type !== "reference",
-	);
+	const ingredients = recipe.ingredients.filter((i) => i.relation?.relation?.type !== "reference");
 	if (ingredients.length) {
 		out.push(`## ${t.ingredients}`, "");
 		if (base) out.push(servingsControl(base, t), "");

@@ -1,15 +1,7 @@
 import type { SiteConfig } from "@/types/config";
-import type {
-	ResolvedTextureOptions,
-	TextureConfig,
-} from "@/types/textureConfig";
+import type { ResolvedTextureOptions, TextureConfig } from "@/types/textureConfig";
 import { withUserConfig } from "@/utils/config-overlay.ts";
-import {
-	currentLocaleCode,
-	getLocale,
-	localeBase,
-	SITE_ORIGIN,
-} from "../i18n/locales.mjs";
+import { currentLocaleCode, getLocale, localeBase, SITE_ORIGIN } from "../i18n/locales.mjs";
 import { messages } from "../i18n/messages.mjs";
 
 // Langue en cours de construction (voir shirones/i18n/locales.mjs).
@@ -173,8 +165,7 @@ export function resolveTextureOptions(
 	// 性能短路优化：
 	// 如果配置 enable: false，或者 defaultPreset: "none" 且显示设置面板未允许切换（访客也无法开启），
 	// 则自动视为完全关闭以达成零 DOM、零 CSS、零运行时代价。
-	const effectiveEnable =
-		enable && (defaultPreset !== "none" || displaySettingsTexture);
+	const effectiveEnable = enable && (defaultPreset !== "none" || displaySettingsTexture);
 
 	return {
 		enable: effectiveEnable,
@@ -204,10 +195,7 @@ export function resolveDisplaySettings(): {
 	texture: boolean;
 } {
 	const cfg = siteConfig.displaySettings;
-	const textureOpts = resolveTextureOptions(
-		siteConfig.texture,
-		cfg?.texture ?? true,
-	);
+	const textureOpts = resolveTextureOptions(siteConfig.texture, cfg?.texture ?? true);
 	return {
 		colorStyle: cfg?.colorStyle ?? true,
 		colorSpec: cfg?.colorSpec ?? true,

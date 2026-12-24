@@ -38,8 +38,7 @@ const pillars = getPillars().map((p) => ({
 }));
 
 // --- Journal en pixels : un jour = une case, une publication = un repère. ---
-const dayKey = (d: Date) =>
-	new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zurich" }).format(d);
+const dayKey = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zurich" }).format(d);
 const perDay = new Map<string, Record<string, number>>();
 for (const post of posts) {
 	const key = dayKey(post.data.published);
@@ -52,16 +51,12 @@ for (const post of posts) {
 }
 
 const today = new Date(`${dayKey(new Date())}T12:00:00Z`);
-const first = posts.length
-	? new Date(Math.min(...posts.map((p) => p.data.published.getTime())))
-	: today;
+const first = posts.length ? new Date(Math.min(...posts.map((p) => p.data.published.getTime()))) : today;
 // Du 1er du mois de la première publication, au plus les JOURNAL_MONTHS derniers mois
 // (mois en cours compris), aligné sur un lundi.
 const JOURNAL_MONTHS = 3;
 let start = new Date(`${dayKey(first).slice(0, 8)}01T12:00:00Z`);
-const maxStart = new Date(
-	Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - (JOURNAL_MONTHS - 1), 1, 12),
-);
+const maxStart = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - (JOURNAL_MONTHS - 1), 1, 12));
 if (start < maxStart) start = maxStart;
 start = new Date(start.getTime() - ((start.getUTCDay() + 6) % 7) * 86400000);
 
@@ -91,23 +86,37 @@ const weeks = Math.ceil(cells.length / 7);
 const filters = [{ key: "all", name: t.all }, ...pillars.map((p) => ({ key: p.key, name: p.name }))];
 const sinceFmt = new Intl.DateTimeFormat(lang, { month: "long", year: "numeric", timeZone: "UTC" });
 ---
+
 <div class="lab-home onload-animation">
 	<section class="lab-status" aria-label={t.statusLabel}>
 		<a class="lab-status__card lab-status__level" href={url("/dashboard/")}>
 			<span class="lab-status__label">{t.level}</span>
 			<strong class="lab-status__title">{level.name}</strong>
-			<span class="lab-status__bar" aria-hidden="true"><span style={`width:${Math.max(level.progress * 100, 4)}%`}></span></span>
+			<span class="lab-status__bar" aria-hidden="true">
+				<span style={`width:${Math.max(level.progress * 100, 4)}%`}></span>
+			</span>
 			<span class="lab-mono lab-status__meta">
 				{nf.format(experiences.length)} {experiences.length === 1 ? t.landmark : t.landmarks}
-				{level.nextName ? ` · ${t.toNext.replace("{n}", nf.format(level.remaining))} ${level.nextName}` : ` · ${t.maxLevel}`}
+				{level.nextName
+					? ` · ${t.toNext.replace("{n}", nf.format(level.remaining))} ${level.nextName}`
+					: ` · ${t.maxLevel}`}
 			</span>
 		</a>
 		{focus ? (
 			<a class="lab-status__card lab-status__exp" href={focus.url}>
 				<span class="lab-status__label">
-					{current ? <><span class="lab-status__pulse" aria-hidden="true"></span>{t.inProgress}</> : t.lastVerdict}
+					{current ? (
+						<>
+							<span class="lab-status__pulse" aria-hidden="true"></span>
+							{t.inProgress}
+						</>
+					) : (
+						t.lastVerdict
+					)}
 				</span>
-				<strong class="lab-status__title"><span class="lab-mono">{formatNumber(focus.data.number)}</span> {focus.post.data.title}</strong>
+				<strong class="lab-status__title">
+					<span class="lab-mono">{formatNumber(focus.data.number)}</span> {focus.post.data.title}
+				</strong>
 				{focus.data.hypothesis && <span class="lab-status__hyp">{focus.data.hypothesis}</span>}
 				<span class="lab-mono lab-status__meta">
 					{current
@@ -127,8 +136,12 @@ const sinceFmt = new Intl.DateTimeFormat(lang, { month: "long", year: "numeric",
 		{pillars.map((p) => (
 			<a class="lab-pillar" href={p.href}>
 				<span class="lab-pillar__top">
-					<span class="lab-pillar__icon"><Icon name={p.icon} /></span>
-					<span class="lab-mono lab-pillar__count">{nf.format(p.count)} {p.count === 1 ? t.article : t.articles}</span>
+					<span class="lab-pillar__icon">
+						<Icon name={p.icon} />
+					</span>
+					<span class="lab-mono lab-pillar__count">
+						{nf.format(p.count)} {p.count === 1 ? t.article : t.articles}
+					</span>
 				</span>
 				<span class="lab-pillar__name">{p.name}</span>
 				<span class="lab-pillar__desc">{p.description}</span>
@@ -148,20 +161,34 @@ const sinceFmt = new Intl.DateTimeFormat(lang, { month: "long", year: "numeric",
 					</label>
 				))}
 			</div>
-			<p class="lab-journal__total"><strong class="lab-mono">{nf.format(total)}</strong> {t.journalTotal} {sinceFmt.format(start)}</p>
+			<p class="lab-journal__total">
+				<strong class="lab-mono">{nf.format(total)}</strong> {t.journalTotal} {sinceFmt.format(start)}
+			</p>
 		</div>
 		<div class="lab-journal__card">
-			<div class="lab-journal__months" style={`grid-template-columns: repeat(${weeks}, minmax(0, 1fr))`} aria-hidden="true">
-				{months.map((m) => <span style={`grid-column: ${m.col} / span 4`}>{m.label}</span>)}
+			<div
+				class="lab-journal__months"
+				style={`grid-template-columns: repeat(${weeks}, minmax(0, 1fr))`}
+				aria-hidden="true"
+			>
+				{months.map((m) => (
+					<span style={`grid-column: ${m.col} / span 4`}>{m.label}</span>
+				))}
 			</div>
 			<div class="lab-journal__grid" style={`grid-template-columns: repeat(${weeks}, minmax(0, 1fr))`}>
 				{cells.map((c) => (
-					<span class:list={["lab-cell", { "lab-cell--future": c.future }]} style={c.style} title={c.future ? undefined : c.title}></span>
+					<span
+						class:list={["lab-cell", { "lab-cell--future": c.future }]}
+						style={c.style}
+						title={c.future ? undefined : c.title}
+					></span>
 				))}
 			</div>
 			<div class="lab-journal__legend" aria-hidden="true">
 				<span>{t.less}</span>
-				{[0, 1, 2, 3, 4].map((l) => <span class="lab-cell" style={`--all:${l}`}></span>)}
+				{[0, 1, 2, 3, 4].map((l) => (
+					<span class="lab-cell" style={`--all:${l}`}></span>
+				))}
 				<span>{t.more}</span>
 			</div>
 		</div>
@@ -275,7 +302,9 @@ const sinceFmt = new Intl.DateTimeFormat(lang, { month: "long", year: "numeric",
 		background: var(--surface-container-lowest, var(--surface));
 		color: var(--on-surface);
 		text-decoration: none;
-		transition: border-color 0.2s, transform 0.2s;
+		transition:
+			border-color 0.2s,
+			transform 0.2s;
 	}
 	.lab-pillar:hover,
 	.lab-pillar:focus-visible {
@@ -393,9 +422,15 @@ const sinceFmt = new Intl.DateTimeFormat(lang, { month: "long", year: "numeric",
 	.lab-cell--future {
 		visibility: hidden;
 	}
-	.lab-journal:has(input[data-filter="food"]:checked) .lab-journal__grid .lab-cell { --l: var(--food); }
-	.lab-journal:has(input[data-filter="berne"]:checked) .lab-journal__grid .lab-cell { --l: var(--berne); }
-	.lab-journal:has(input[data-filter="tech"]:checked) .lab-journal__grid .lab-cell { --l: var(--tech); }
+	.lab-journal:has(input[data-filter="food"]:checked) .lab-journal__grid .lab-cell {
+		--l: var(--food);
+	}
+	.lab-journal:has(input[data-filter="berne"]:checked) .lab-journal__grid .lab-cell {
+		--l: var(--berne);
+	}
+	.lab-journal:has(input[data-filter="tech"]:checked) .lab-journal__grid .lab-cell {
+		--l: var(--tech);
+	}
 	.lab-journal__legend {
 		display: flex;
 		justify-content: flex-end;

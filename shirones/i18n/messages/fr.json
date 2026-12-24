@@ -16,7 +16,6 @@
 	"nav": {
 		"laboCafe": "Food lab",
 		"language": "Langue",
-		"experiences": "Expériences",
 		"dashboard": "Chiffres",
 		"events": "Events",
 		"collab": "Collaborer"
@@ -93,6 +92,10 @@
 		"conceptual": {
 			"badge": "Projet conceptuel",
 			"note": "Étude réalisée de ma propre initiative, sans commande ni lien avec les marques ou lieux cités."
+		},
+		"translated": {
+			"note": "Traduit du français par IA.",
+			"original": "Lire l'original en français"
 		},
 		"sponsor": {
 			"label": "Collaboration commerciale avec"

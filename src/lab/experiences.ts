@@ -45,26 +45,21 @@ export function computeScore(data: ExperienceData): number | null {
 /** Toutes les expériences publiées, triées par numéro. */
 export async function getExperiences(): Promise<Experience[]> {
 	const posts = (await getSortedPosts()).filter((p) => p.data.experience);
-	const sorted = posts.sort(
-		(a, b) => a.data.experience!.number - b.data.experience!.number,
-	);
+	const sorted = posts.sort((a, b) => a.data.experience!.number - b.data.experience!.number);
 	const lastByPillar = new Map<string, { number: number; score: number }>();
 	return sorted.map((post, index) => {
 		const data = post.data.experience!;
 		const score = computeScore(data);
 		const pillar = getPillarName(post) ?? "";
 		const previous = lastByPillar.get(pillar) ?? null;
-		const delta =
-			previous && score !== null ? round1(score - previous.score) : null;
+		const delta = previous && score !== null ? round1(score - previous.score) : null;
 		if (score !== null) lastByPillar.set(pillar, { number: data.number, score });
 		return { post, url: getPostUrl(post), data, score, previous, delta, landmark: index + 1 };
 	});
 }
 
 /** Expérience correspondant à une adresse de page (ou null). */
-export async function findExperienceByPath(
-	pathname: string,
-): Promise<Experience | null> {
+export async function findExperienceByPath(pathname: string): Promise<Experience | null> {
 	const clean = (p: string) => decodeURI(p).replace(/\/+$/, "");
 	const target = clean(pathname);
 	const all = await getExperiences();
@@ -98,10 +93,7 @@ export function getPillarName(post: Post): string | null {
 
 /** Les 3 piliers (Food, Berne, Tech) avec leurs textes traduits. */
 export function getPillars() {
-	const texts = messages.lab.pillars as Record<
-		string,
-		{ name: string; description: string }
-	>;
+	const texts = messages.lab.pillars as Record<string, { name: string; description: string }>;
 	return labConfig.pillars.map((p) => ({ ...p, ...texts[p.key] }));
 }
 

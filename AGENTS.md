@@ -9,7 +9,8 @@ dans `node_modules/shirones` : on ne le modifie pas, on le configure.
 - **Toujours travailler sur `dev`** (ou une branche partant de `dev`), jamais directement sur `main`.
 - `main` = site en ligne : chaque push sur `main` déploie sur GitHub Pages.
 - Pour publier : ouvrir une pull request **`dev` → `main`**. Dany la relit et la fusionne lui-même.
-- Avant de pousser : `pnpm build` et `pnpm astro check` doivent passer (0 erreur).
+- Avant de pousser : `pnpm format`, puis `pnpm build` et `pnpm astro check` doivent passer (0 erreur).
+  Prettier ne touche pas au contenu (`shirones/content/`, `recipes/`, `i18n/`) : voir `.prettierignore`.
   Le workflow `.github/workflows/check.yml` refait ces vérifications sur `dev` et sur les PR.
 - Si `dev` est en retard sur `main` (par ex. après des commits faits depuis Pages CMS),
   fusionner `main` dans `dev` avant de commencer.

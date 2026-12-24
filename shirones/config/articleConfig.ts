@@ -45,9 +45,7 @@ export interface ArticleShareOptions {
 }
 
 export function normalizeDiscoveryCount(value: number): number {
-	return Number.isFinite(value)
-		? Math.min(MAX_DISCOVERY_COUNT, Math.max(0, Math.floor(value)))
-		: 0;
+	return Number.isFinite(value) ? Math.min(MAX_DISCOVERY_COUNT, Math.max(0, Math.floor(value))) : 0;
 }
 
 export function resolveArticleDiscoveryOptions(
@@ -55,21 +53,13 @@ export function resolveArticleDiscoveryOptions(
 ): ArticleDiscoveryOptions | null {
 	if (!config.discovery.enable) return null;
 
-	const relatedCount = config.discovery.related.enable
-		? normalizeDiscoveryCount(config.discovery.related.count)
-		: 0;
-	const randomCount = config.discovery.random.enable
-		? normalizeDiscoveryCount(config.discovery.random.count)
-		: 0;
+	const relatedCount = config.discovery.related.enable ? normalizeDiscoveryCount(config.discovery.related.count) : 0;
+	const randomCount = config.discovery.random.enable ? normalizeDiscoveryCount(config.discovery.random.count) : 0;
 
-	return relatedCount > 0 || randomCount > 0
-		? { relatedCount, randomCount }
-		: null;
+	return relatedCount > 0 || randomCount > 0 ? { relatedCount, randomCount } : null;
 }
 
-export function resolveArticleShareOptions(
-	config: Pick<ArticleConfig, "share">,
-): ArticleShareOptions | null {
+export function resolveArticleShareOptions(config: Pick<ArticleConfig, "share">): ArticleShareOptions | null {
 	if (!config.share.enable) return null;
 	return { includeCover: config.share.includeCover };
 }

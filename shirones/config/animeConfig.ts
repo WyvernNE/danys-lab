@@ -99,8 +99,7 @@ const SAFE_FILENAME_PATTERN = /^[a-zA-Z0-9_-]+\.json$/;
  */
 export function resolveAnimeOptions(config: AnimeConfig): ResolvedAnimeOptions {
 	const enable = Boolean(config.enable);
-	const fallback: AnimeFallbackKind =
-		config.fallback?.kind === "empty" ? "empty" : "local";
+	const fallback: AnimeFallbackKind = config.fallback?.kind === "empty" ? "empty" : "local";
 
 	const directory =
 		typeof config.snapshot?.directory === "string" &&
@@ -182,5 +181,4 @@ export function resolveAnimeOptions(config: AnimeConfig): ResolvedAnimeOptions {
 	});
 }
 
-export const resolvedAnimeOptions: ResolvedAnimeOptions =
-	resolveAnimeOptions(animeConfig);
+export const resolvedAnimeOptions: ResolvedAnimeOptions = resolveAnimeOptions(animeConfig);
