@@ -264,7 +264,7 @@ export function convertRecipes(code = currentLocaleCode(), logger = {}) {
 		data.title ??= slug;
 		data.published = published ?? new Date().toISOString().slice(0, 10);
 		if (Array.isArray(metadata.tags) && metadata.tags.length) data.tags = metadata.tags;
-		// Toute recette porte le tag du pilier « Boissons » (recipes.defaultTag).
+		// Toute recette porte le tag du pilier « Cuisine » (recipes.defaultTag).
 		data.tags = Array.isArray(data.tags) ? data.tags : [];
 		if (!data.tags.includes(t.defaultTag)) data.tags.unshift(t.defaultTag);
 

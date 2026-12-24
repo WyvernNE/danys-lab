@@ -1,5 +1,5 @@
 ---
-title: Labo boissons
+title: Labo cuisine
 status: ongoing
 ---
 

@@ -2,7 +2,7 @@
 	"site": {
 		"subtitle": "Un Neuchâtelois perdu à Berne — je teste, je note, j'ajuste.",
 		"bannerSubtitles": [
-			"Ici, je parle de boissons, de Berne et de tech : ce que je teste, ce qui marche et ce qui rate."
+			"Ici, je parle de cuisine, de Berne et de tech : ce que je teste, ce qui marche et ce qui rate."
 		],
 		"bannerTitle": "Salut, moi c'est Dany."
 	},
@@ -14,7 +14,7 @@
 		"linkText": "Voir le dépôt"
 	},
 	"nav": {
-		"laboCafe": "Labo boissons",
+		"laboCafe": "Labo cuisine",
 		"language": "Langue",
 		"experiences": "Expériences",
 		"dashboard": "Chiffres",
@@ -24,7 +24,7 @@
 	"projects": {
 		"categories": {
 			"web": "Web",
-			"cafe": "Boissons"
+			"cafe": "Cuisine"
 		},
 		"items": {
 			"danys-lab": {
@@ -32,8 +32,8 @@
 				"coverAlt": "Aperçu de la page d'accueil de Dany's Lab"
 			},
 			"labo-cafe": {
-				"title": "Labo boissons",
-				"summary": "Café, matcha, cocktails : des boissons notées avec l'Indice confort, ratios et temps à l'appui.",
+				"title": "Labo cuisine",
+				"summary": "Café, matcha, plats : des recettes notées avec l'Indice confort, ratios et temps à l'appui.",
 				"coverAlt": "Fiche de l'expérience espresso"
 			}
 		}
@@ -47,21 +47,21 @@
 		"steps": "Étapes",
 		"prepTime": "préparation",
 		"cookTime": "cuisson",
-		"defaultTag": "Boissons"
+		"defaultTag": "Cuisine"
 	},
 	"lab": {
 		"pillars": {
-			"boissons": {
-				"name": "Boissons",
-				"description": "Mes recettes en Cooklang, avec leurs essais, leurs ratés et leur profil de goût."
+			"cuisine": {
+				"name": "Cuisine",
+				"description": "Est-ce que ça vaut la peine d'être goûté ?"
 			},
 			"berne": {
 				"name": "Berne",
-				"description": "Les adresses, les gens, et comment je trouve ma place ici."
+				"description": "Comment on se sent chez soi ici ?"
 			},
 			"tech": {
 				"name": "Tech",
-				"description": "Comment j'utilise l'IA, le code et mes outils, expliqué en testant."
+				"description": "Est-ce que ça m'aide vraiment ?"
 			}
 		},
 		"experience": {

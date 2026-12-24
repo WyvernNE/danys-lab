@@ -145,7 +145,7 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		// (liste : node_modules/shirones/src/generated/local-icon-collections.ts).
 		icon: "material-symbols:menu-book-rounded",
 	},
-	// Les 3 piliers (Boissons, Berne, Tech) sont des tags : liste filtrée des archives.
+	// Les 3 piliers (Cuisine, Berne, Tech) sont des tags : liste filtrée des archives.
 	...Object.fromEntries(
 		labConfig.pillars.map((p) => {
 			const name = (messages.lab.pillars as Record<string, { name: string }>)[p.key].name;

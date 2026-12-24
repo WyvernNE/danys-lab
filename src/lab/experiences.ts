@@ -96,7 +96,7 @@ export function getPillarName(post: Post): string | null {
 	return (post.data.tags ?? []).find((tag) => names.includes(tag)) ?? null;
 }
 
-/** Les 3 piliers (Boissons, Berne, Tech) avec leurs textes traduits. */
+/** Les 3 piliers (Cuisine, Berne, Tech) avec leurs textes traduits. */
 export function getPillars() {
 	const texts = messages.lab.pillars as Record<
 		string,
