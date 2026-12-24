@@ -1,6 +1,7 @@
 # Dany's Lab
 
-Mon laboratoire personnel : portfolio, blog et carnet de recettes café.
+Mon laboratoire personnel, sous forme de blog : boissons, Berne et tech.
+Je teste, je note, j'ajuste, et le site affiche aussi les ratés.
 
 🌐 **En ligne :** <https://wyvernne.github.io/danys-lab/>
 
@@ -53,6 +54,19 @@ Après une fusion, remettre `dev` à jour : `git checkout dev && git pull origin
 Les articles de démonstration du thème restent consultables dans
 `node_modules/shirones/template/` après un `pnpm install`.
 
+## Les 3 piliers (des tags)
+
+Tout le site est un blog. Chaque article porte au moins un **tag de pilier**, en premier :
+**Boissons**, **Berne** ou **Tech** (en anglais : Drinks, Bern, Tech), puis 1 ou 2 tags de
+sujet au maximum, par exemple `tags: [Boissons, Matcha]`. Un article peut appartenir à deux
+piliers. Le menu et les tuiles de l'accueil mènent aux archives filtrées par ce tag.
+Les recettes reçoivent le tag Boissons automatiquement.
+
+L'accueil affiche, dans l'ordre : le compteur essais · approuvés · ratés, les tuiles des
+piliers, le journal en pixels (1 case = 1 jour, recalculé à chaque publication) et les
+3 derniers articles. Noms, icônes et textes des piliers : `shirones/labConfig.ts` et
+`lab.pillars` dans `shirones/i18n/messages/`.
+
 ## Écrire une expérience
 
 Chaque article (ou recette) peut devenir une expérience numérotée : ajoute ce bloc
@@ -60,9 +74,10 @@ dans son en-tête. Le site affiche alors l'en-tête « Expérience #… » et le
 l'Indice confort, et l'ajoute au [tableau de bord](https://wyvernne.github.io/danys-lab/dashboard/).
 
 ```yaml
-category: Boire            # un des 4 piliers : Boire, Bouger, Berne, Bâtir
+tags: [Boissons, Cold brew]   # le pilier en premier
 experience:
   number: 3
+  result: approved         # approved (approuvé) ou failed (raté) : alimente le compteur
   hypothesis: "Un cold brew de 12 h est plus doux qu'un espresso allongé."
   variable: "Le temps d'infusion"
   duration: "2 semaines"
@@ -90,7 +105,7 @@ Crée `shirones/recipes/fr/ma-recette.cook` :
 title: Cappuccino
 published: 2026-10-05
 description: Espresso et lait microbullé.
-tags: [Café, Recette]
+tags: [Café, Recette]   # le tag Boissons est ajouté tout seul
 servings: 1
 time: 5 min
 difficulty: facile
@@ -107,7 +122,7 @@ Mousser @lait{120%ml} jusqu'à 60 °C.
 - `@ingrédient{quantité%unité}`, `#ustensile{}`, `~{durée%unité}` (unités de temps : `s`, `min`, `h`).
 - `== Section ==` pour découper les étapes.
 - Couverture : une image `ma-recette.webp` à côté du fichier, ou le champ `image`.
-- Par défaut, la recette rejoint la catégorie et la série « Labo café ».
+- Par défaut, la recette reçoit le tag Boissons et rejoint la série « Labo boissons ».
 
 À chaque `pnpm dev` ou `pnpm build`, les recettes sont converties en articles dans
 `shirones/content/<langue>/posts/recettes/` (dossier généré, ignoré par Git : on ne le
