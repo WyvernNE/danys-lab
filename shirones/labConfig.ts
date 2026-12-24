@@ -28,8 +28,8 @@ export const labConfig = {
 	 * la catégorie d'un article doit porter le nom traduit du pilier.
 	 */
 	pillars: [
-		{ key: "food", icon: "material-symbols:restaurant-rounded" },
-		{ key: "berne", icon: "material-symbols:map-outline-rounded" },
+		{ key: "food", icon: "material-symbols:coffee-outline-rounded" },
+		{ key: "berne", icon: "lab-berne" },
 		{ key: "tech", icon: "material-symbols:code-rounded" },
 	],
 	/**
