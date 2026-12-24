@@ -41,9 +41,10 @@ dans `node_modules/shirones` : on ne le modifie pas, on le configure.
   `recipes.defaultTag` automatiquement. Liste et icônes : `shirones/labConfig.ts` ;
   textes : `lab.pillars` des messages. Le menu les lie aux archives filtrées (`/archive/?tag=…`).
 - Accueil (page 1) : `src/components/organisms/PostPage.astro` ajoute
-  `src/components/lab/LabHome.astro` (compteur essais · approuvés · ratés, tuiles des
+  `src/components/lab/LabHome.astro` (carte Niveau de repères + carte « En cours », tuiles des
   piliers, journal en pixels filtrable en CSS) avant la liste du thème (3 articles).
-  Un essai compte comme approuvé ou raté selon `experience.result` (`approved` / `failed`).
+  « En cours » = l'expérience publiée la plus récente sans `experience.result`, sinon le
+  dernier verdict (`approved` / `failed`). Le journal couvre au plus `JOURNAL_MONTHS` (3) mois.
 - Style « labo » global (papier quadrillé léger, `--lab-mono` pour les chiffres, bannière
   d'accueil plus basse, barre de catégories cachée sur l'accueil) : bloc `<style>` de
   `shirones/config/FooterConfig.html`.
