@@ -4,6 +4,7 @@
  * (node_modules/shirones/src/components/content/Markdown.astro).
  *
  * Même rendu que l'original, plus, sur les articles concernés :
+ * - hors français : la mention « Traduit par IA », avec un lien vers l'original ;
  * - la mention « Collaboration commerciale » (champ `sponsor`) ;
  * - le badge « Projet conceptuel » (champ `conceptual`) ;
  * - les blocs « Expérience #… » (en tête) et « Verdict » (en fin), champ `experience` ;
@@ -13,7 +14,7 @@
  */
 import { findExperienceByPath, findPostByPath, formatNumber, formatScore, getCriteria } from "../../lab/experiences";
 import { radarSvg } from "../../lab/charts";
-import { currentLocaleCode } from "../../../shirones/i18n/locales.mjs";
+import { currentLocaleCode, DEFAULT_LOCALE, localeBase } from "../../../shirones/i18n/locales.mjs";
 import { messages } from "../../../shirones/i18n/messages.mjs";
 
 interface Props {
@@ -35,11 +36,27 @@ const mapsLink = (p: { name: string; maps?: string | null; address?: string | nu
 // Carte intégrée sans clé d'API ; chargée seulement au clic (pas de cookies Google avant).
 const mapsEmbed = (p: { name: string; address?: string | null }) =>
 	`https://maps.google.com/maps?q=${encodeURIComponent(placeQuery(p))}&output=embed`;
+// Les articles hors français sont traduits par IA (scripts/translate.mjs) : on le dit,
+// avec un lien vers l'original (même slug). `?lang=` laisse le script du multilingue
+// (integrations/i18n.mjs) ouvrir la page en rechargement complet.
+const originalUrl =
+	post && lang !== DEFAULT_LOCALE && Astro.url.pathname.startsWith(localeBase(lang))
+		? `${localeBase(DEFAULT_LOCALE)}${Astro.url.pathname.slice(localeBase(lang).length)}?lang=${DEFAULT_LOCALE}`
+		: "";
 const delta =
 	exp?.delta !== null && exp?.delta !== undefined && exp.previous
 		? `${exp.delta >= 0 ? "+" : "−"}${formatScore(Math.abs(exp.delta), lang)} ${t.experience.versus} ${formatNumber(exp.previous.number)}`
 		: "";
 ---
+
+{originalUrl && (
+	<p class="lab-translated">
+		{t.translated.note}{" "}
+		<a href={originalUrl} hreflang={DEFAULT_LOCALE}>
+			{t.translated.original} →
+		</a>
+	</p>
+)}
 
 {post?.data.sponsor && (
 	<p class="lab-notice lab-notice--sponsor">
@@ -270,6 +287,17 @@ const delta =
 		font-size: 0.875rem;
 		color: var(--on-surface-variant);
 		background: var(--surface-container-high);
+	}
+	/* Mention « traduit par IA » : une ligne discrète, sans encadré. */
+	.lab-translated {
+		margin: 0 0 1rem;
+		font-size: 0.8rem;
+		color: var(--on-surface-variant);
+	}
+	.lab-translated a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 2px;
 	}
 	.lab-notice--sponsor {
 		border-left: 3px solid var(--primary);
