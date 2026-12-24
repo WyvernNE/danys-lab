@@ -222,7 +222,7 @@ const defaultNavBarConfig: NavBarConfig = {
 				LinkPresets.Dashboard,
 				LinkPresets.Events,
 				LinkPresets.Collab,
-				LinkPresets.GitHub,
+				// Le dépôt GitHub du blog est présenté dans l'article sur sa construction.
 			],
 		},
 		...(languageMenu ? [languageMenu] : []),
