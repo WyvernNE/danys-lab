@@ -1,0 +1,31 @@
+# Dependabot propose chaque semaine une pull request (vers dev) quand une
+# dépendance a une mise à jour. Rien n'est fusionné sans ta relecture.
+version: 2
+updates:
+  # Paquets du site (pnpm). Les mises à jour mineures sont regroupées en une PR.
+  - package-ecosystem: npm
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Zurich
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      mineures:
+        update-types: [minor, patch]
+    ignore:
+      # Figé exprès en 0.18.7 : la 0.19.0 publiée est incomplète (voir AGENTS.md).
+      - dependency-name: "@cooklang/cooklang"
+
+  # Actions utilisées par les workflows GitHub.
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Zurich
+    commit-message:
+      prefix: chore(ci)
