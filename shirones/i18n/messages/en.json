@@ -93,6 +93,10 @@
 			"badge": "Concept project",
 			"note": "A self-initiated study, not commissioned by or affiliated with the brands or places mentioned."
 		},
+		"translated": {
+			"note": "Translated from French with AI.",
+			"original": "Read the French original"
+		},
 		"sponsor": {
 			"label": "Paid partnership with"
 		},
