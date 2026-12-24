@@ -7,7 +7,13 @@
 export const labConfig = {
 	links: {
 		/** Page Luma des events, ex. "https://lu.ma/dany" */
-		luma: "",
+		luma: "https://luma.com/Kindysportypeople-bern",
+		/**
+		 * Identifiant du calendrier Luma pour l'intégrer sur la page Events (commence par
+		 * « cal- »). Dans Luma : calendrier → Paramètres → Intégrer, il est dans le code
+		 * fourni (…/embed/calendar/cal-XXXX/events). Vide = simple bouton vers Luma.
+		 */
+		lumaCalendarId: "",
 		/** ex. "https://www.instagram.com/ton-compte" */
 		instagram: "",
 		/** ex. "https://www.youtube.com/@ton-compte" */
