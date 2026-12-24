@@ -86,6 +86,9 @@ dans `node_modules/shirones` : on ne le modifie pas, on le configure.
   tester avec `pnpm build && pnpm preview`.
 - Le thème n'affiche côté navigateur que les icônes listées dans
   `node_modules/shirones/src/generated/local-icon-collections.ts`.
+  Pour en ajouter (menu latéral sur téléphone) : `src/lab/icons.ts`, enregistré par la
+  surcharge `src/components/atoms/display/Icon.svelte`. Icônes maison : `src/icons/lab-<nom>.svg`
+  (nom `lab-<nom>`, lu aussi par astro-icon), ex. le blason bernois `lab-berne`.
 - Les pages désactivées dans `shirones/config/` doivent aussi figurer dans `excludeRoutes`
   (`astro.config.mjs`).
 - `@cooklang/cooklang` est figé en 0.18.7 (la 0.19.0 publiée est incomplète).
