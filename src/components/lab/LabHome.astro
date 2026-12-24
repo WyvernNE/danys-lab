@@ -1,14 +1,14 @@
 ---
 /**
  * Haut de l'accueil de Dany's Lab (page 1 seulement) :
- * compteur d'essais, les 3 rubriques, journal en pixels, puis le titre
+ * niveau de repères et expérience en cours, les 3 rubriques, journal en pixels, puis le titre
  * « Derniers articles » au-dessus de la liste du thème.
  * Tout est calculé au build, sans JavaScript (le filtre du journal est en CSS).
  */
 import { Icon } from "astro-icon/components";
 import { getSortedPosts } from "@utils/content-utils";
 import { getTagUrl, url } from "@utils/url-utils";
-import { getExperiences, getPillars } from "../../lab/experiences";
+import { formatNumber, getExperiences, getLevel, getPillars } from "../../lab/experiences";
 import { currentLocaleCode } from "../../../shirones/i18n/locales.mjs";
 import { messages } from "../../../shirones/i18n/messages.mjs";
 
@@ -18,8 +18,18 @@ const nf = new Intl.NumberFormat(lang);
 
 const posts = await getSortedPosts();
 const experiences = await getExperiences();
-const approved = experiences.filter((e) => e.data.result === "approved").length;
-const failed = experiences.filter((e) => e.data.result === "failed").length;
+// Niveau : chaque expérience publiée = +1 repère (comme le tableau de bord).
+const level = getLevel(experiences.length);
+// Expérience en cours = la plus récente sans résultat ; sinon, le dernier verdict.
+const latest = [...experiences].reverse();
+const current = latest.find((e) => !e.data.result) ?? null;
+const lastDone = current ? null : (latest.find((e) => e.data.result) ?? null);
+const focus = current ?? lastDone;
+const dayOf = current
+	? Math.max(1, Math.floor((Date.now() - current.post.data.published.getTime()) / 86400000) + 1)
+	: 0;
+const resultText = (r?: string | null) =>
+	r === "approved" ? messages.lab.experience.approved : r === "failed" ? messages.lab.experience.failed : "";
 
 const pillars = getPillars().map((p) => ({
 	...p,
@@ -45,9 +55,13 @@ const today = new Date(`${dayKey(new Date())}T12:00:00Z`);
 const first = posts.length
 	? new Date(Math.min(...posts.map((p) => p.data.published.getTime())))
 	: today;
-// Du 1er du mois de la première publication (au plus 26 semaines), aligné sur un lundi.
+// Du 1er du mois de la première publication, au plus les JOURNAL_MONTHS derniers mois
+// (mois en cours compris), aligné sur un lundi.
+const JOURNAL_MONTHS = 3;
 let start = new Date(`${dayKey(first).slice(0, 8)}01T12:00:00Z`);
-const maxStart = new Date(today.getTime() - 26 * 7 * 86400000);
+const maxStart = new Date(
+	Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - (JOURNAL_MONTHS - 1), 1, 12),
+);
 if (start < maxStart) start = maxStart;
 start = new Date(start.getTime() - ((start.getUTCDay() + 6) % 7) * 86400000);
 
@@ -78,13 +92,36 @@ const filters = [{ key: "all", name: t.all }, ...pillars.map((p) => ({ key: p.ke
 const sinceFmt = new Intl.DateTimeFormat(lang, { month: "long", year: "numeric", timeZone: "UTC" });
 ---
 <div class="lab-home onload-animation">
-	<a class="lab-counter" href={url("/dashboard/")} aria-label={t.countersLabel}>
-		<span><strong>{nf.format(experiences.length)}</strong> {t.tries}</span>
-		<span aria-hidden="true" class="lab-counter__dot">·</span>
-		<span><strong>{nf.format(approved)}</strong> {t.approved}</span>
-		<span aria-hidden="true" class="lab-counter__dot">·</span>
-		<span class="lab-counter__failed"><strong>{nf.format(failed)}</strong> {t.failed}</span>
-	</a>
+	<section class="lab-status" aria-label={t.statusLabel}>
+		<a class="lab-status__card lab-status__level" href={url("/dashboard/")}>
+			<span class="lab-status__label">{t.level}</span>
+			<strong class="lab-status__title">{level.name}</strong>
+			<span class="lab-status__bar" aria-hidden="true"><span style={`width:${Math.max(level.progress * 100, 4)}%`}></span></span>
+			<span class="lab-mono lab-status__meta">
+				{nf.format(experiences.length)} {experiences.length === 1 ? t.landmark : t.landmarks}
+				{level.nextName ? ` · ${t.toNext.replace("{n}", nf.format(level.remaining))} ${level.nextName}` : ` · ${t.maxLevel}`}
+			</span>
+		</a>
+		{focus ? (
+			<a class="lab-status__card lab-status__exp" href={focus.url}>
+				<span class="lab-status__label">
+					{current ? <><span class="lab-status__pulse" aria-hidden="true"></span>{t.inProgress}</> : t.lastVerdict}
+				</span>
+				<strong class="lab-status__title"><span class="lab-mono">{formatNumber(focus.data.number)}</span> {focus.post.data.title}</strong>
+				{focus.data.hypothesis && <span class="lab-status__hyp">{focus.data.hypothesis}</span>}
+				<span class="lab-mono lab-status__meta">
+					{current
+						? `${t.dayN} ${nf.format(dayOf)}${focus.data.duration ? ` · ${focus.data.duration}` : ""}`
+						: resultText(focus.data.result)}
+				</span>
+			</a>
+		) : (
+			<div class="lab-status__card lab-status__exp">
+				<span class="lab-status__label">{t.inProgress}</span>
+				<span class="lab-status__hyp">{t.firstSoon}</span>
+			</div>
+		)}
+	</section>
 
 	<nav class="lab-pillars" aria-label={t.pillarsLabel}>
 		{pillars.map((p) => (
@@ -150,32 +187,78 @@ const sinceFmt = new Intl.DateTimeFormat(lang, { month: "long", year: "numeric",
 		font-weight: 800;
 		line-height: 1.15;
 	}
-	.lab-counter {
+	.lab-status {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+		gap: 1rem;
+	}
+	.lab-status__card {
 		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		align-items: baseline;
-		gap: 0.4rem 1.25rem;
-		padding: 1.1rem 1.5rem;
+		flex-direction: column;
+		gap: 0.45rem;
+		min-width: 0;
+		padding: 1.15rem 1.35rem;
 		border-radius: var(--shape-corner-xl, 24px);
 		background: var(--surface-container-lowest, var(--surface));
 		color: var(--on-surface);
-		font-size: 1.35rem;
-		font-weight: 700;
 		text-decoration: none;
 		box-shadow: 0 4px 18px color-mix(in oklab, var(--shadow, #000) 10%, transparent);
+		transition: transform 0.2s;
 	}
-	.lab-counter strong {
+	a.lab-status__card:hover,
+	a.lab-status__card:focus-visible {
+		transform: translateY(-2px);
+	}
+	.lab-status__label {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
 		font-family: var(--lab-mono);
-		font-size: 2rem;
-		font-weight: 700;
+		font-size: 0.75rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--on-surface-variant);
+	}
+	.lab-status__pulse {
+		width: 0.55rem;
+		height: 0.55rem;
+		border-radius: 50%;
+		background: var(--primary);
+		box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 25%, transparent);
+	}
+	.lab-status__title {
+		font-size: 1.35rem;
+		font-weight: 800;
+		line-height: 1.2;
+	}
+	.lab-status__title .lab-mono {
 		color: var(--primary);
 	}
-	.lab-counter__failed strong {
-		color: var(--tertiary, var(--primary));
+	.lab-status__bar {
+		display: block;
+		height: 0.5rem;
+		border-radius: 999px;
+		background: var(--surface-container-high);
+		overflow: hidden;
 	}
-	.lab-counter__dot {
-		color: var(--outline);
+	.lab-status__bar span {
+		display: block;
+		height: 100%;
+		border-radius: inherit;
+		background: var(--primary);
+	}
+	.lab-status__hyp {
+		font-size: 0.95rem;
+		color: var(--on-surface-variant);
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+	.lab-status__meta {
+		margin-top: auto;
+		font-size: 0.85rem;
+		color: var(--on-surface-variant);
 	}
 	.lab-pillars {
 		display: grid;

@@ -57,7 +57,7 @@
 			},
 			"berne": {
 				"name": "Berne",
-				"description": "Les adresses, les cafés, le volley du dimanche et les events où je vais."
+				"description": "Les adresses, les gens, et comment je trouve ma place ici."
 			},
 			"tech": {
 				"name": "Tech",
@@ -134,10 +134,6 @@
 			"Bernois d'adoption"
 		],
 		"home": {
-			"tries": "essais",
-			"approved": "approuvés",
-			"failed": "ratés",
-			"countersLabel": "Compteur d'essais",
 			"pillarsLabel": "Rubriques",
 			"articles": "articles",
 			"journalTitle": "1 pixel = 1 repère",
@@ -150,7 +146,17 @@
 			"allPosts": "Tout le blog",
 			"dayNone": "rien ce jour-là",
 			"day": "repère(s)",
-			"article": "article"
+			"article": "article",
+			"statusLabel": "Où j'en suis",
+			"level": "Niveau",
+			"landmark": "repère",
+			"landmarks": "repères",
+			"toNext": "encore {n} avant",
+			"maxLevel": "Niveau maximum",
+			"inProgress": "En cours",
+			"lastVerdict": "Dernier verdict",
+			"firstSoon": "Première expérience bientôt.",
+			"dayN": "Jour"
 		}
 	},
 	"theme": {
