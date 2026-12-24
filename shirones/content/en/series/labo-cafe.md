@@ -1,5 +1,5 @@
 ---
-title: Drinks lab
+title: Food lab
 status: ongoing
 ---
 

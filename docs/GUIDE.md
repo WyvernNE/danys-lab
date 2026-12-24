@@ -54,10 +54,10 @@ Les articles de démonstration du thème restent consultables dans
 ## Les 3 piliers (des tags)
 
 Tout le site est un blog. Chaque article porte au moins un **tag de pilier**, en premier :
-**Boissons**, **Berne** ou **Tech** (en anglais : Drinks, Bern, Tech), puis 1 ou 2 tags de
-sujet au maximum, par exemple `tags: [Boissons, Matcha]`. Un article peut appartenir à deux
+**Food**, **Berne** ou **Tech** (en anglais : Food, Bern, Tech), puis 1 ou 2 tags de
+sujet au maximum, par exemple `tags: [Food, Matcha]`. Un article peut appartenir à deux
 piliers. Le menu et les tuiles de l'accueil mènent aux archives filtrées par ce tag.
-Les recettes reçoivent le tag Boissons automatiquement.
+Les recettes reçoivent le tag Food automatiquement.
 
 L'accueil affiche, dans l'ordre : ton niveau de repères et l'expérience en cours, les tuiles des
 piliers, le journal en pixels (1 case = 1 jour, recalculé à chaque publication) et les
@@ -71,7 +71,7 @@ dans son en-tête. Le site affiche alors l'en-tête « Expérience #… » et le
 l'Indice confort, et l'ajoute au [tableau de bord](https://wyvernne.github.io/danys-lab/dashboard/).
 
 ```yaml
-tags: [Boissons, Cold brew]   # le pilier en premier
+tags: [Food, Cold brew]   # le pilier en premier
 experience:
   number: 3
   result: approved         # approved ou failed ; sans result, l'expérience est « en cours »
@@ -102,7 +102,7 @@ Crée `shirones/recipes/fr/ma-recette.cook` :
 title: Cappuccino
 published: 2026-10-05
 description: Espresso et lait microbullé.
-tags: [Café, Recette]   # le tag Boissons est ajouté tout seul
+tags: [Café, Recette]   # le tag Food est ajouté tout seul
 servings: 1
 time: 5 min
 difficulty: facile
@@ -119,7 +119,7 @@ Mousser @lait{120%ml} jusqu'à 60 °C.
 - `@ingrédient{quantité%unité}`, `#ustensile{}`, `~{durée%unité}` (unités de temps : `s`, `min`, `h`).
 - `== Section ==` pour découper les étapes.
 - Couverture : une image `ma-recette.webp` à côté du fichier, ou le champ `image`.
-- Par défaut, la recette reçoit le tag Boissons et rejoint la série « Labo boissons ».
+- Par défaut, la recette reçoit le tag Food et rejoint la série « Food lab ».
 
 À chaque `pnpm dev` ou `pnpm build`, les recettes sont converties en articles dans
 `shirones/content/<langue>/posts/recettes/` (dossier généré, ignoré par Git : on ne le
