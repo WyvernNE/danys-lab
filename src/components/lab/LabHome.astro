@@ -45,9 +45,13 @@ const today = new Date(`${dayKey(new Date())}T12:00:00Z`);
 const first = posts.length
 	? new Date(Math.min(...posts.map((p) => p.data.published.getTime())))
 	: today;
-// Du 1er du mois de la première publication (au plus 26 semaines), aligné sur un lundi.
+// Du 1er du mois de la première publication, au plus les JOURNAL_MONTHS derniers mois
+// (mois en cours compris), aligné sur un lundi.
+const JOURNAL_MONTHS = 3;
 let start = new Date(`${dayKey(first).slice(0, 8)}01T12:00:00Z`);
-const maxStart = new Date(today.getTime() - 26 * 7 * 86400000);
+const maxStart = new Date(
+	Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - (JOURNAL_MONTHS - 1), 1, 12),
+);
 if (start < maxStart) start = maxStart;
 start = new Date(start.getTime() - ((start.getUTCDay() + 6) % 7) * 86400000);
 
