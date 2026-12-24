@@ -52,6 +52,7 @@ content:
       - name: servings
         label: Portions
         type: number
+        description: Nombre de personnes de base. Le lecteur peut l'ajuster, les quantités suivent (sauf celles fixées avec =, ex. @sel{=1%pincée}).
       - name: time
         label: Temps
         type: string
@@ -98,7 +99,7 @@ content:
       - name: body
         label: Recette (Cooklang)
         type: code
-        description: "@ingrédient{quantité%unité} · #ustensile{} · ~{durée%min} (unités de temps : s, min, h) · > note"
+        description: "@ingrédient{quantité%unité} · @sel{=1%pincée} (= : ne change pas avec les portions) · #ustensile{} · ~{durée%min} (unités de temps : s, min, h) · > note"
 
   # ── Articles de blog ─────────────────────────────────────────────────────
   - name: articles
@@ -161,6 +162,30 @@ content:
         type: string
         list: true
         description: "Mets au moins un pilier : Food, Berne ou Tech (en anglais : Food, Bern, Tech)"
+      - name: places
+        label: "Berne : carnet d'adresses (Google Maps)"
+        type: object
+        list: true
+        description: "Affiché en fin d'article, avec une carte qui s'ouvre au clic."
+        fields:
+          - { name: name, label: Nom du lieu, type: string, required: true }
+          - { name: maps, label: "Lien Google Maps (bouton « Partager »)", type: string }
+          - { name: address, label: "Adresse (pour la carte, ex. Kramgasse 49, 3011 Bern)", type: string }
+          - { name: note, label: Mon avis en une phrase, type: string }
+      - name: tool
+        label: "Tech : fiche outil (présentation d'un outil)"
+        type: object
+        description: "Laisse vide pour une réflexion : c'est alors un article classique."
+        fields:
+          - { name: name, label: Nom de l'outil, type: string, required: true }
+          - { name: url, label: Site, type: string }
+          - { name: kind, label: "Type (ex. appli de notes, IA, extension)", type: string }
+          - { name: price, label: "Prix (ex. gratuit, 8 CHF/mois)", type: string }
+          - { name: platforms, label: "Plateformes (ex. Web, iOS, Mac)", type: string }
+          - { name: pros, label: Points forts, type: string, list: true }
+          - { name: cons, label: Points faibles, type: string, list: true }
+          - { name: alternatives, label: Alternatives, type: string, list: true }
+          - { name: verdict, label: Verdict en une phrase, type: string }
       - name: series
         label: Série (identifiant, ex. labo-cafe)
         type: string

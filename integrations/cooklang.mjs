@@ -63,6 +63,37 @@ function quantity(q) {
 	}
 }
 
+// Valeur numérique d'une quantité Cooklang (nombre ou fraction), sinon null.
+function numeric(value) {
+	if (!value || value.type !== "number") return null;
+	const v = value.value;
+	if (v.type === "regular") return v.value;
+	if (v.type === "fraction") return v.value.whole + v.value.num / v.value.den;
+	return null;
+}
+
+const escapeAttr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+/**
+ * Quantité d'ingrédient, adaptable au nombre de portions : les quantités
+ * numériques « scalables » (pas celles fixées avec `=`, ex. `@sel{=1%pincée}`)
+ * sont entourées d'un <span data-qty> que le script de l'article recalcule
+ * (src/components/content/Markdown.astro).
+ */
+function scalableQuantity(q) {
+	const text = quantity(q);
+	if (!text || !q.scalable) return text;
+	const unit = q.unit ? ` data-unit="${escapeAttr(q.unit)}"` : "";
+	if (q.value.type === "range") {
+		const [a, b] = [numeric({ type: "number", value: q.value.value.start }), numeric({ type: "number", value: q.value.value.end })];
+		if (a === null || b === null) return text;
+		return `<span class="lab-qty" data-qty="${a}" data-qty-max="${b}"${unit}>${text}</span>`;
+	}
+	const n = numeric(q.value);
+	if (n === null) return text;
+	return `<span class="lab-qty" data-qty="${n}"${unit}>${text}</span>`;
+}
+
 function formatMinutes(total) {
 	if (typeof total !== "number" || !Number.isFinite(total)) return "";
 	const h = Math.floor(total / 60);
@@ -117,7 +148,7 @@ function renderItem(item, recipe) {
 		case "ingredient": {
 			const ing = recipe.ingredients[item.index];
 			const name = ing.alias ?? ing.name;
-			const qty = quantity(ing.quantity);
+			const qty = scalableQuantity(ing.quantity);
 			return qty ? `**${name}** (${qty})` : `**${name}**`;
 		}
 		case "cookware": {
@@ -136,6 +167,28 @@ function renderItem(item, recipe) {
 	}
 }
 
+// Nombre de portions de base (premier nombre si plusieurs, ex. [2, 4]).
+function baseServings(servings) {
+	const first = Array.isArray(servings) ? servings[0] : servings;
+	const n = typeof first === "number" ? first : Number.parseFloat(String(first ?? ""));
+	return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+// Sélecteur de portions (livre de recettes) : − 2 personnes + ; le script de
+// l'article recalcule les quantités. Sans JavaScript, la recette reste lisible.
+function servingsControl(base, t) {
+	return [
+		`<div class="lab-servings" data-lab-servings data-base="${base}">`,
+		`<span class="lab-servings__label">${t.servingsFor}</span>`,
+		`<button type="button" class="lab-servings__btn" data-servings-step="-1" aria-label="${escapeAttr(t.servingsLess)}"${base <= 1 ? " disabled" : ""}>−</button>`,
+		`<output class="lab-servings__value" aria-live="polite">${base}</output>`,
+		`<button type="button" class="lab-servings__btn" data-servings-step="1" aria-label="${escapeAttr(t.servingsMore)}">+</button>`,
+		`<span class="lab-servings__unit" data-one="${escapeAttr(t.person)}" data-many="${escapeAttr(t.people)}">${base > 1 ? t.people : t.person}</span>`,
+		`<button type="button" class="lab-servings__reset" data-servings-reset hidden>${t.servingsReset}</button>`,
+		`</div>`,
+	].join("");
+}
+
 function renderBody(recipe, metadata, t) {
 	const out = [];
 
@@ -146,8 +199,10 @@ function renderBody(recipe, metadata, t) {
 	}
 
 	// Fiche récapitulative
+	const base = baseServings(metadata.servings);
 	const facts = [
-		[t.servings, formatServings(metadata.servings)],
+		// Avec un nombre de portions, c'est le sélecteur qui l'affiche.
+		[t.servings, base ? "" : formatServings(metadata.servings)],
 		[t.time, formatTime(metadata.time, t)],
 		[t.difficulty, metadata.difficulty ?? ""],
 	].filter(([, v]) => v);
@@ -163,8 +218,9 @@ function renderBody(recipe, metadata, t) {
 	);
 	if (ingredients.length) {
 		out.push(`## ${t.ingredients}`, "");
+		if (base) out.push(servingsControl(base, t), "");
 		for (const i of ingredients) {
-			const qty = quantity(i.quantity);
+			const qty = scalableQuantity(i.quantity);
 			const note = i.note ? ` — ${i.note}` : "";
 			out.push(`- ${qty ? `**${qty}** ` : ""}${i.alias ?? i.name}${note}`);
 		}

@@ -47,6 +47,12 @@
 		"steps": "Étapes",
 		"prepTime": "préparation",
 		"cookTime": "cuisson",
+		"servingsFor": "Pour",
+		"person": "personne",
+		"people": "personnes",
+		"servingsLess": "Une personne de moins",
+		"servingsMore": "Une personne de plus",
+		"servingsReset": "Revenir à la recette",
 		"defaultTag": "Food"
 	},
 	"lab": {
@@ -90,6 +96,24 @@
 		},
 		"sponsor": {
 			"label": "Collaboration commerciale avec"
+		},
+		"places": {
+			"title": "Carnet d'adresses",
+			"open": "Ouvrir dans Google Maps",
+			"showMap": "Voir sur la carte",
+			"hideMap": "Masquer la carte",
+			"mapTitle": "Carte :"
+		},
+		"tool": {
+			"label": "Fiche outil",
+			"kind": "Type",
+			"price": "Prix",
+			"platforms": "Plateformes",
+			"site": "Site",
+			"pros": "Points forts",
+			"cons": "Points faibles",
+			"alternatives": "Alternatives",
+			"verdict": "En une phrase"
 		},
 		"dashboard": {
 			"title": "Tableau de bord",
