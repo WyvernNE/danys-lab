@@ -119,7 +119,7 @@ Mousser @lait{120%ml} jusqu'à 60 °C.
 - `@ingrédient{quantité%unité}`, `#ustensile{}`, `~{durée%unité}` (unités de temps : `s`, `min`, `h`).
 - `== Section ==` pour découper les étapes.
 - Couverture : une image `ma-recette.webp` à côté du fichier, ou le champ `image`.
-- Par défaut, la recette reçoit le tag Food et rejoint la série « Labo food ».
+- Par défaut, la recette reçoit le tag Food et rejoint la série « Food lab ».
 
 À chaque `pnpm dev` ou `pnpm build`, les recettes sont converties en articles dans
 `shirones/content/<langue>/posts/recettes/` (dossier généré, ignoré par Git : on ne le

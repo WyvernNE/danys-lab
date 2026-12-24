@@ -14,7 +14,7 @@
 		"linkText": "Voir le dépôt"
 	},
 	"nav": {
-		"laboCafe": "Labo food",
+		"laboCafe": "Food lab",
 		"language": "Langue",
 		"experiences": "Expériences",
 		"dashboard": "Chiffres",
@@ -32,7 +32,7 @@
 				"coverAlt": "Aperçu de la page d'accueil de Dany's Lab"
 			},
 			"labo-cafe": {
-				"title": "Labo food",
+				"title": "Food lab",
 				"summary": "Café, matcha, plats : des recettes notées avec l'Indice confort, ratios et temps à l'appui.",
 				"coverAlt": "Fiche de l'expérience espresso"
 			}

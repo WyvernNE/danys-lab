@@ -89,7 +89,7 @@ content:
         type: boolean
         default: false
       - name: seriesOrder
-        label: Ordre dans la série Labo food
+        label: Ordre dans la série Food lab
         type: number
       - name: draft
         label: Brouillon (non publié)
