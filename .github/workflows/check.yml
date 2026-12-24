@@ -28,6 +28,9 @@ jobs:
       - name: Installer les dépendances
         run: pnpm install --frozen-lockfile
 
+      - name: Vérifier le formatage (Prettier)
+        run: pnpm format:check
+
       - name: Vérifier les types (astro check)
         run: pnpm astro check
 

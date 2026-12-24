@@ -12,7 +12,9 @@
     "translate": "node --env-file-if-exists=.env scripts/translate.mjs",
     "astro": "astro",
     "images": "node scripts/generate-images.mjs",
-    "recipes": "node integrations/cooklang.mjs"
+    "recipes": "node integrations/cooklang.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.131.0",
@@ -33,5 +35,10 @@
   },
   "engines": {
     "node": ">=22.23.4"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "prettier-plugin-svelte": "^4.2.0"
   }
 }

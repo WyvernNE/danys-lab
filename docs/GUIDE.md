@@ -13,6 +13,7 @@ pnpm preview   # sert dist/ (toutes les langues, sélecteur compris)
 pnpm translate # traduit avec Claude ce qui a changé (voir « Langues »)
 pnpm images    # régénère les illustrations (scripts/generate-images.mjs)
 pnpm recipes   # convertit les recettes Cooklang sans lancer le site
+pnpm format    # remet le code en forme (Prettier) ; la CI vérifie avec pnpm format:check
 ```
 
 ## Routine de travail
