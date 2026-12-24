@@ -18,6 +18,10 @@
 		background-attachment: fixed;
 	}
 	.lab-mono { font-family: var(--lab-mono); }
+	/* Accueil : pas de barre de catégories, les tuiles des piliers la remplacent. */
+	#main-content-column:has(#swup-container[data-current-page="home"]) #category-bar-region {
+		display: none;
+	}
 	/* Bannière d'accueil plus basse : on voit le contenu tout de suite. */
 	@media (min-width: 1024px) {
 		html:root { --banner-height-home: 48vh !important; }

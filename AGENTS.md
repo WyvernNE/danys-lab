@@ -45,7 +45,10 @@ dans `node_modules/shirones` : on ne le modifie pas, on le configure.
   piliers, journal en pixels filtrable en CSS) avant la liste du thème (3 articles).
   Un essai compte comme approuvé ou raté selon `experience.result` (`approved` / `failed`).
 - Style « labo » global (papier quadrillé léger, `--lab-mono` pour les chiffres, bannière
-  d'accueil plus basse) : bloc `<style>` de `shirones/config/FooterConfig.html`.
+  d'accueil plus basse, barre de catégories cachée sur l'accueil) : bloc `<style>` de
+  `shirones/config/FooterConfig.html`.
+- Cartes d'articles : surcharge `src/components/atoms/blog/PostCard.astro` (copie du thème) :
+  pas de nombre de mots, ligne de fiche technique sous le résumé des expériences.
 - Liens (Luma, Instagram, YouTube, email) : `shirones/labConfig.ts`. Vide = masqué.
 - Champs d'en-tête ajoutés aux articles et recettes (`src/content.config.ts`) :
   `experience` (bloc « Expérience #… » + « Verdict » avec Indice confort et radar),
