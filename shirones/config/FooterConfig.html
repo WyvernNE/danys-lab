@@ -3,6 +3,10 @@
   - Clin d'œil discret : 改善 (kaizen).
   - Style « labo » global : papier quadrillé très léger et chiffres en police
     monospace (variable --lab-mono, utilisée par src/components/lab/ et Markdown.astro).
+  - Statistiques de visite GoatCounter (sans cookies) : https://danys-lab.goatcounter.com
+    Le pied de page est rendu deux fois (ordinateur + téléphone) : le script ne charge
+    count.js qu'une fois. Le thème change de page sans rechargement (swup) : chaque
+    « swup:page:view » est compté à la main. GoatCounter ignore localhost.
 -->
 <p aria-hidden="true" style="margin:0 0 .4rem;opacity:.45;font-family:serif;letter-spacing:.25em;font-size:.85rem">改善</p>
 <style>
@@ -27,3 +31,19 @@
 		html:root { --banner-height-home: 48vh !important; }
 	}
 </style>
+<script>
+	(function () {
+		if (window.__labGoatCounter) return;
+		window.__labGoatCounter = true;
+		var s = document.createElement("script");
+		s.async = true;
+		s.src = "https://gc.zgo.at/count.js";
+		s.dataset.goatcounter = "https://danys-lab.goatcounter.com/count";
+		document.head.appendChild(s);
+		document.addEventListener("swup:page:view", function () {
+			if (window.goatcounter && window.goatcounter.count) {
+				window.goatcounter.count({ path: location.pathname + location.search });
+			}
+		});
+	})();
+</script>
