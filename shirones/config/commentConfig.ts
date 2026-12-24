@@ -1,8 +1,4 @@
-import type {
-	CommentConfig,
-	GiscusConfig,
-	TwikooConfig,
-} from "@/types/commentConfig";
+import type { CommentConfig, GiscusConfig, TwikooConfig } from "@/types/commentConfig";
 import { withUserConfig } from "@/utils/config-overlay.ts";
 
 /**
@@ -92,9 +88,7 @@ export type ResolvedCommentOptions =
  * 解析并校验评论配置。未启用、提供商为 none 或关键参数缺失时返回 null。
  * 校验收敛在此纯函数中，消费组件只消费解析结果并短路。
  */
-export function resolveCommentOptions(
-	config: CommentConfig,
-): ResolvedCommentOptions {
+export function resolveCommentOptions(config: CommentConfig): ResolvedCommentOptions {
 	if (!config.enable || config.provider === "none") {
 		return null;
 	}

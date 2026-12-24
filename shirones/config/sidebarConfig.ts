@@ -38,38 +38,21 @@ export const sidebarConfig: SidebarConfig = withUserConfig("sidebar", {
 			slot: "sticky",
 			collapseAfter: 5,
 			// Pas sur l'accueil : les tuiles des rubriques les remplacent.
-			pages: [
-				"archive",
-				"projects",
-				"about",
-				"post",
-			],
+			pages: ["archive", "projects", "about", "post"],
 		},
 		{
 			type: "series",
 			enable: false,
 			slot: "sticky",
 			collapseAfter: 5,
-			pages: [
-				"home",
-				"archive",
-				"projects",
-				"about",
-				"post",
-			],
+			pages: ["home", "archive", "projects", "about", "post"],
 		},
 		{
 			type: "tags",
 			enable: false,
 			slot: "sticky",
 			collapseAfter: 6,
-			pages: [
-				"home",
-				"archive",
-				"projects",
-				"about",
-				"post",
-			],
+			pages: ["home", "archive", "projects", "about", "post"],
 		},
 		{
 			type: "stats",

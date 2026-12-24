@@ -12,21 +12,10 @@ import { projectsConfig } from "@/config/projectsConfig";
 import { seriesConfig } from "@/config/seriesConfig";
 import { skillsConfig } from "@/config/skillsConfig";
 import { timelineConfig } from "@/config/timelineConfig";
-import type {
-	NavBarConfig,
-	NavBarConfigOverride,
-	NavBarLink,
-	NavBarLinkOverride,
-} from "@/types/navBarConfig";
+import type { NavBarConfig, NavBarConfigOverride, NavBarLink, NavBarLinkOverride } from "@/types/navBarConfig";
 import { getUserConfig } from "@/utils/config-overlay.ts";
 import { pruneUnavailableNavLinks } from "@/utils/nav-utils.ts";
-import {
-	currentLocaleCode,
-	getLocale,
-	LOCALES,
-	localeBase,
-	SITE_ORIGIN,
-} from "../i18n/locales.mjs";
+import { currentLocaleCode, getLocale, LOCALES, localeBase, SITE_ORIGIN } from "../i18n/locales.mjs";
 import { messages } from "../i18n/messages.mjs";
 import { labConfig } from "../labConfig";
 
@@ -275,14 +264,11 @@ export function resolveNavBarLinks(
 		if (entry.preset !== undefined) {
 			base = presets[entry.preset] ?? null;
 			if (!base) {
-				fail(
-					`未知的预设 "${entry.preset}"。可用预设：${Object.keys(presets).join("、")}。`,
-				);
+				fail(`未知的预设 "${entry.preset}"。可用预设：${Object.keys(presets).join("、")}。`);
 			}
 		}
 
-		const name =
-			entry.name !== undefined ? resolveName(entry.name) : base?.name;
+		const name = entry.name !== undefined ? resolveName(entry.name) : base?.name;
 		if (name === undefined) {
 			fail("每个条目都需要 name，或用 preset 引用一个内置预设。");
 		}
@@ -295,9 +281,7 @@ export function resolveNavBarLinks(
 			...(entry.icon !== undefined ? { icon: entry.icon } : {}),
 			...(entry.pageKey !== undefined ? { pageKey: entry.pageKey } : {}),
 			...(entry.external !== undefined ? { external: entry.external } : {}),
-			...(entry.children
-				? { children: resolveNavBarLinks(entry.children, presets) }
-				: {}),
+			...(entry.children ? { children: resolveNavBarLinks(entry.children, presets) } : {}),
 		};
 	});
 }
@@ -313,9 +297,7 @@ const userNavBar = getUserConfig("navBar") as NavBarConfigOverride | undefined;
  */
 export const navBarConfig: NavBarConfig = {
 	links: pruneUnavailableNavLinks(
-		resolveNavBarLinks(
-			userNavBar ? userNavBar.links : defaultNavBarConfig.links,
-		),
+		resolveNavBarLinks(userNavBar ? userNavBar.links : defaultNavBarConfig.links),
 		unavailableFeatureRoutes,
 	),
 };
