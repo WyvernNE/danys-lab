@@ -6,6 +6,7 @@ import { messages } from "../../shirones/i18n/messages.mjs";
 
 const t = messages.lab.events;
 const luma = labConfig.links.luma;
+const calendarId = labConfig.links.lumaCalendarId;
 ---
 <SpecPage title={t.title} subtitle={t.subtitle} icon="material-symbols:calendar-month-outline-rounded" spec="events">
 	<div slot="before" class="lab-actions">
@@ -18,4 +19,27 @@ const luma = labConfig.links.luma;
 			<p class="lab-muted">{t.soon}</p>
 		)}
 	</div>
+	{calendarId && (
+		<iframe
+			slot="before"
+			class="lab-luma"
+			src={`https://luma.com/embed/calendar/${calendarId}/events?compact=true`}
+			title={t.luma}
+			loading="lazy"
+			allowfullscreen
+			aria-hidden="false"
+			tabindex="0"
+		></iframe>
+	)}
 </SpecPage>
+
+<style>
+	.lab-luma {
+		width: 100%;
+		height: 32rem;
+		margin-top: 1rem;
+		border: 1.5px solid var(--outline-variant);
+		border-radius: var(--shape-corner-l, 16px);
+		background: var(--surface-container-lowest, var(--surface));
+	}
+</style>
