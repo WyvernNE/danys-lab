@@ -9,7 +9,7 @@
     "dev:en": "node scripts/site.mjs dev en",
     "build": "node scripts/site.mjs build",
     "preview": "node scripts/site.mjs preview",
-    "translate": "node scripts/translate.mjs",
+    "translate": "node --env-file-if-exists=.env scripts/translate.mjs",
     "astro": "astro",
     "images": "node scripts/generate-images.mjs",
     "recipes": "node integrations/cooklang.mjs"
@@ -30,5 +30,8 @@
     "shirones": "^0.1.5",
     "svelte": "^5.57.1",
     "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=22.23.4"
   }
 }

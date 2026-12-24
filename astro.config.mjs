@@ -8,7 +8,7 @@ import i18n from "./integrations/i18n.mjs";
 // content. This file only wires the theme in.
 // Une construction = une langue (variable PUBLIC_SITE_LOCALE, voir
 // shirones/i18n/locales.mjs). `pnpm build` les construit toutes et les assemble
-// dans dist/ (scripts/build.mjs).
+// dans dist/ (scripts/site.mjs).
 export default defineConfig({
   outDir: process.env.ASTRO_OUT_DIR ?? "dist",
   integrations: [
