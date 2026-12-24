@@ -6,7 +6,10 @@
  * Même rendu que l'original, plus, sur les articles concernés :
  * - la mention « Collaboration commerciale » (champ `sponsor`) ;
  * - le badge « Projet conceptuel » (champ `conceptual`) ;
- * - les blocs « Expérience #… » (en tête) et « Verdict » (en fin), champ `experience`.
+ * - les blocs « Expérience #… » (en tête) et « Verdict » (en fin), champ `experience` ;
+ * - Tech : la « Fiche outil » en tête (champ `tool`) ;
+ * - Berne : le « Carnet d'adresses » Google Maps en fin d'article (champ `places`) ;
+ * - Food : le script du sélecteur de portions des recettes (voir integrations/cooklang.mjs).
  */
 import {
 	findExperienceByPath,
@@ -29,6 +32,15 @@ const t = messages.lab;
 const post = await findPostByPath(Astro.url.pathname);
 const exp = post?.data.experience ? await findExperienceByPath(Astro.url.pathname) : null;
 const radar = exp ? radarSvg(getCriteria(exp.data), t.experience.radar) : "";
+const tool = post?.data.tool;
+const places = post?.data.places ?? [];
+const placeQuery = (p: { name: string; address?: string | null }) => p.address || p.name;
+// Lien officiel « recherche » de Google Maps quand aucun lien de partage n'est donné.
+const mapsLink = (p: { name: string; maps?: string | null; address?: string | null }) =>
+	p.maps || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(placeQuery(p))}`;
+// Carte intégrée sans clé d'API ; chargée seulement au clic (pas de cookies Google avant).
+const mapsEmbed = (p: { name: string; address?: string | null }) =>
+	`https://maps.google.com/maps?q=${encodeURIComponent(placeQuery(p))}&output=embed`;
 const delta =
 	exp?.delta !== null && exp?.delta !== undefined && exp.previous
 		? `${exp.delta >= 0 ? "+" : "−"}${formatScore(Math.abs(exp.delta), lang)} ${t.experience.versus} ${formatNumber(exp.previous.number)}`
@@ -58,9 +70,56 @@ const delta =
 	</section>
 )}
 
+{tool && (
+	<section class="lab-exp lab-tool" lang={lang} aria-label={`${t.tool.label} · ${tool.name}`}>
+		<p class="lab-exp__title">━━━ {t.tool.label.toUpperCase()} · {tool.name.toUpperCase()} ━━━</p>
+		<dl class="lab-exp__grid">
+			{tool.kind && <><dt>{t.tool.kind}</dt><dd>{tool.kind}</dd></>}
+			{tool.price && <><dt>{t.tool.price}</dt><dd>{tool.price}</dd></>}
+			{tool.platforms && <><dt>{t.tool.platforms}</dt><dd>{tool.platforms}</dd></>}
+			{tool.url && <><dt>{t.tool.site}</dt><dd><a href={tool.url} rel="noopener" target="_blank">{tool.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")} ↗</a></dd></>}
+			{tool.pros?.length ? <><dt>{t.tool.pros}</dt><dd><ul class="lab-tool__list lab-tool__list--pros">{tool.pros.map((x) => <li>{x}</li>)}</ul></dd></> : null}
+			{tool.cons?.length ? <><dt>{t.tool.cons}</dt><dd><ul class="lab-tool__list lab-tool__list--cons">{tool.cons.map((x) => <li>{x}</li>)}</ul></dd></> : null}
+			{tool.alternatives?.length ? <><dt>{t.tool.alternatives}</dt><dd>{tool.alternatives.join(" · ")}</dd></> : null}
+			{tool.verdict && <><dt>{t.tool.verdict}</dt><dd><strong>{tool.verdict}</strong></dd></>}
+		</dl>
+	</section>
+)}
+
 <div data-pagefind-body class={`prose dark:prose-invert prose-base !max-w-none custom-md markdown-content ${className}`}>
 	<slot />
 </div>
+
+{places.length > 0 && (
+	<section class="lab-places" lang={lang} aria-labelledby="lab-places-title">
+		<h2 id="lab-places-title" class="lab-places__title">📍 {t.places.title}</h2>
+		<ol class="lab-places__list">
+			{places.map((p, i) => (
+				<li class="lab-place" data-lab-place>
+					<span class="lab-place__pin" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+					<div class="lab-place__body">
+						<p class="lab-place__name">{p.name}</p>
+						{p.address && <p class="lab-place__address">{p.address}</p>}
+						{p.note && <p class="lab-place__note">{p.note}</p>}
+						<p class="lab-place__actions">
+							<a href={mapsLink(p)} rel="noopener" target="_blank">{t.places.open} ↗</a>
+							<button
+								type="button"
+								class="lab-place__toggle"
+								data-map-src={mapsEmbed(p)}
+								data-map-title={`${t.places.mapTitle} ${p.name}`}
+								data-label-show={t.places.showMap}
+								data-label-hide={t.places.hideMap}
+								aria-expanded="false"
+							>{t.places.showMap}</button>
+						</p>
+						<div class="lab-place__map" hidden></div>
+					</div>
+				</li>
+			))}
+		</ol>
+	</section>
+)}
 
 {exp && (
 	<section class="lab-exp lab-exp--verdict" lang={lang} aria-label={t.experience.verdict}>
@@ -244,6 +303,156 @@ const delta =
 		transform: rotate(-6deg);
 		user-select: none;
 	}
+	/* ── Food : sélecteur de portions des recettes ── */
+	.lab-servings {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		margin: 0 0 1rem;
+		padding: 0.5rem 0.75rem;
+		border-radius: var(--shape-corner-m, 12px);
+		background: var(--surface-container);
+		width: fit-content;
+	}
+	.lab-servings__btn {
+		width: 2rem;
+		height: 2rem;
+		border-radius: 999px;
+		border: 1.5px solid var(--outline);
+		background: transparent;
+		color: var(--on-surface);
+		font-size: 1.1rem;
+		line-height: 1;
+		cursor: pointer;
+	}
+	.lab-servings__btn:hover:not(:disabled) {
+		background: var(--primary);
+		border-color: var(--primary);
+		color: var(--on-primary);
+	}
+	.lab-servings__btn:disabled {
+		opacity: 0.35;
+		cursor: default;
+	}
+	.lab-servings__value {
+		min-width: 1.5ch;
+		text-align: center;
+		font-family: var(--lab-mono, ui-monospace, monospace);
+		font-weight: 700;
+		font-size: 1.15rem;
+		color: var(--primary);
+	}
+	.lab-servings__reset {
+		border: 0;
+		background: none;
+		padding: 0;
+		color: var(--on-surface-variant);
+		font-size: 0.85rem;
+		text-decoration: underline;
+		cursor: pointer;
+	}
+	.lab-qty {
+		font-family: var(--lab-mono, ui-monospace, monospace);
+		font-variant-numeric: tabular-nums;
+	}
+	.lab-qty.is-scaled {
+		color: var(--primary);
+	}
+
+	/* ── Tech : fiche outil ── */
+	.lab-tool__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.lab-tool__list li::before {
+		content: "+ ";
+		color: var(--inverse-primary, #e0b98f);
+	}
+	.lab-tool__list--cons li::before {
+		content: "− ";
+	}
+	.lab-tool a {
+		color: var(--inverse-primary, #e0b98f);
+	}
+
+	/* ── Berne : carnet d'adresses ── */
+	.lab-places {
+		margin: 2rem 0 1.5rem;
+		padding: 1.1rem 1.25rem;
+		border-radius: var(--shape-corner-l, 16px);
+		background: var(--surface-container);
+	}
+	.lab-places__title {
+		margin: 0 0 0.75rem;
+		font-size: 1.1rem;
+		font-weight: 700;
+		color: var(--on-surface);
+	}
+	.lab-places__list {
+		display: grid;
+		gap: 0.9rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.lab-place {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 0.75rem;
+	}
+	.lab-place + .lab-place {
+		padding-top: 0.9rem;
+		border-top: 1px dashed var(--outline-variant, var(--outline));
+	}
+	.lab-place__pin {
+		font-family: var(--lab-mono, ui-monospace, monospace);
+		font-weight: 700;
+		color: var(--primary);
+	}
+	.lab-place__body p {
+		margin: 0;
+	}
+	.lab-place__name {
+		font-weight: 700;
+		color: var(--on-surface);
+	}
+	.lab-place__address {
+		font-size: 0.875rem;
+		color: var(--on-surface-variant);
+	}
+	.lab-place__note {
+		margin-top: 0.25rem !important;
+		color: var(--on-surface);
+	}
+	.lab-place__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 1rem;
+		margin-top: 0.4rem !important;
+		font-size: 0.875rem;
+	}
+	.lab-place__actions a {
+		color: var(--primary);
+	}
+	.lab-place__toggle {
+		border: 0;
+		background: none;
+		padding: 0;
+		color: var(--on-surface-variant);
+		text-decoration: underline;
+		cursor: pointer;
+	}
+	.lab-place__map iframe {
+		display: block;
+		width: 100%;
+		height: 280px;
+		margin-top: 0.6rem;
+		border: 0;
+		border-radius: var(--shape-corner-m, 12px);
+	}
+
 	@media (max-width: 640px) {
 		.lab-exp__grid {
 			grid-template-columns: 1fr;
@@ -262,4 +471,73 @@ const delta =
 	import { bindMarkdownRuntime } from "@utils/markdown-runtime";
 
 	bindMarkdownRuntime();
+
+	// Délégation sur le document : marche aussi après une navigation Swup,
+	// sans réinitialiser quoi que ce soit.
+	const BOUND = "labArticleBound";
+	if (!document.documentElement.dataset[BOUND]) {
+		document.documentElement.dataset[BOUND] = "1";
+		document.addEventListener("click", (event) => {
+			const target = event.target as Element | null;
+			const step = target?.closest<HTMLButtonElement>("[data-servings-step], [data-servings-reset]");
+			if (step) return updateServings(step);
+			const toggle = target?.closest<HTMLButtonElement>(".lab-place__toggle");
+			if (toggle) toggleMap(toggle);
+		});
+	}
+
+	// ── Food : portions ──
+	const lang = document.documentElement.lang || "fr";
+
+	function formatQty(n: number): string {
+		// Arrondi « de cuisine » : 2 décimales sous 1, 1 sous 10, entier au-delà.
+		const digits = n < 1 ? 2 : n < 10 ? 1 : 0;
+		return new Intl.NumberFormat(lang, { maximumFractionDigits: digits }).format(n);
+	}
+
+	function updateServings(button: HTMLButtonElement) {
+		const control = button.closest<HTMLElement>("[data-lab-servings]");
+		const output = control?.querySelector("output");
+		if (!control || !output) return;
+		const base = Number(control.dataset.base) || 1;
+		const current = Number(output.textContent) || base;
+		const next = button.hasAttribute("data-servings-reset")
+			? base
+			: Math.min(99, Math.max(1, current + Number(button.dataset.servingsStep)));
+		const ratio = next / base;
+		output.textContent = String(next);
+		const unit = control.querySelector<HTMLElement>(".lab-servings__unit");
+		if (unit) unit.textContent = (next > 1 ? unit.dataset.many : unit.dataset.one) ?? "";
+		const less = control.querySelector<HTMLButtonElement>('[data-servings-step="-1"]');
+		if (less) less.disabled = next <= 1;
+		const reset = control.querySelector<HTMLButtonElement>("[data-servings-reset]");
+		if (reset) reset.hidden = next === base;
+
+		const article = control.closest(".markdown-content") ?? document;
+		for (const el of article.querySelectorAll<HTMLElement>(".lab-qty")) {
+			const min = Number(el.dataset.qty) * ratio;
+			const max = el.dataset.qtyMax ? Number(el.dataset.qtyMax) * ratio : null;
+			const unitText = el.dataset.unit ? ` ${el.dataset.unit}` : "";
+			el.textContent = `${formatQty(min)}${max !== null ? `–${formatQty(max)}` : ""}${unitText}`;
+			el.classList.toggle("is-scaled", ratio !== 1);
+		}
+	}
+
+	// ── Berne : carte Google Maps chargée au clic ──
+	function toggleMap(button: HTMLButtonElement) {
+		const map = button.closest("[data-lab-place]")?.querySelector<HTMLElement>(".lab-place__map");
+		if (!map) return;
+		const open = button.getAttribute("aria-expanded") === "true";
+		if (!open && !map.firstElementChild) {
+			const iframe = document.createElement("iframe");
+			iframe.src = button.dataset.mapSrc ?? "";
+			iframe.title = button.dataset.mapTitle ?? "";
+			iframe.loading = "lazy";
+			iframe.referrerPolicy = "no-referrer-when-downgrade";
+			map.append(iframe);
+		}
+		map.hidden = open;
+		button.setAttribute("aria-expanded", String(!open));
+		button.textContent = (open ? button.dataset.labelShow : button.dataset.labelHide) ?? "";
+	}
 </script>

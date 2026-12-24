@@ -47,6 +47,12 @@
 		"steps": "Steps",
 		"prepTime": "prep",
 		"cookTime": "cook",
+		"servingsFor": "For",
+		"person": "person",
+		"people": "people",
+		"servingsLess": "One person less",
+		"servingsMore": "One person more",
+		"servingsReset": "Back to the original",
 		"defaultTag": "Food"
 	},
 	"lab": {
@@ -90,6 +96,24 @@
 		},
 		"sponsor": {
 			"label": "Paid partnership with"
+		},
+		"places": {
+			"title": "Address book",
+			"open": "Open in Google Maps",
+			"showMap": "Show on the map",
+			"hideMap": "Hide the map",
+			"mapTitle": "Map:"
+		},
+		"tool": {
+			"label": "Tool sheet",
+			"kind": "Type",
+			"price": "Price",
+			"platforms": "Platforms",
+			"site": "Website",
+			"pros": "Strengths",
+			"cons": "Weaknesses",
+			"alternatives": "Alternatives",
+			"verdict": "In one sentence"
 		},
 		"dashboard": {
 			"title": "Dashboard",

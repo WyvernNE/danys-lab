@@ -58,6 +58,43 @@ const posts = defineCollection({
 			})
 			.optional(),
 		),
+		// Berne (blog) : adresses partagées depuis Google Maps, en « carnet d'adresses »
+		// en fin d'article. Pages CMS peut écrire des entrées vides : on les retire.
+		places: z.preprocess(
+			(v) =>
+				Array.isArray(v)
+					? v.filter((p) => p && typeof p === "object" && (p as { name?: unknown }).name)
+					: undefined,
+			z
+				.array(
+					z.object({
+						name: z.string(),
+						// Lien « Partager » de Google Maps (maps.app.goo.gl/… ou google.com/maps/…).
+						maps: z.string().nullish(),
+						// Adresse (ou nom + ville) : sert à afficher la carte intégrée.
+						address: z.string().nullish(),
+						note: z.string().nullish(),
+					}),
+				)
+				.optional(),
+		),
+		// Tech : fiche outil (présentation d'un outil), en tête d'article.
+		tool: z.preprocess(
+			(v) => (v && typeof v === "object" && (v as { name?: unknown }).name ? v : undefined),
+			z
+				.object({
+					name: z.string(),
+					url: z.string().nullish(),
+					kind: z.string().nullish(),
+					price: z.string().nullish(),
+					platforms: z.string().nullish(),
+					pros: z.array(z.string()).nullish(),
+					cons: z.array(z.string()).nullish(),
+					alternatives: z.array(z.string()).nullish(),
+					verdict: z.string().nullish(),
+				})
+				.optional(),
+		),
 		// Étude de cas non commandée : affiche le badge « Projet conceptuel ».
 		conceptual: z.boolean().nullish(),
 		// Contenu sponsorisé : nom du partenaire, affiché en tête (mention obligatoire).

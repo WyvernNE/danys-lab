@@ -93,6 +93,44 @@ conceptual: true               # seulement pour une étude de cas non commandée
 Les liens Luma, Instagram, YouTube et l'email de contact se règlent dans
 `shirones/labConfig.ts`.
 
+## Un format par pilier
+
+| Pilier | Format | Comment |
+| --- | --- | --- |
+| **Food** | livre de recettes : le lecteur choisit le nombre de personnes, les quantités suivent | recette Cooklang (ci-dessous) avec `servings` |
+| **Berne** | blog classique + carnet d'adresses Google Maps en fin d'article | champ `places` |
+| **Tech** | présentation d'outil (fiche outil en tête) ou réflexion (article classique) | champ `tool`, ou rien |
+
+Berne : pour chaque lieu, colle le lien du bouton **Partager** de Google Maps.
+L'adresse sert à la petite carte, qui ne se charge qu'au clic (pas de cookies Google avant).
+
+```yaml
+tags: [Berne]
+places:
+  - name: Zytglogge
+    maps: https://maps.app.goo.gl/…
+    address: Bim Zytglogge 1, 3011 Bern
+    note: Le point de rendez-vous de toute la vieille ville.
+```
+
+Tech, présentation d'un outil (tous les champs sauf `name` sont facultatifs) :
+
+```yaml
+tags: [Tech, Outils]
+tool:
+  name: Obsidian
+  url: https://obsidian.md
+  kind: Notes en Markdown
+  price: Gratuit (synchro 4 $/mois)
+  platforms: Mac, Windows, iOS, Android
+  pros: [Fichiers locaux, Plugins]
+  cons: [Synchro payante]
+  alternatives: [Notion, Logseq]
+  verdict: Mon deuxième cerveau, hors ligne.
+```
+
+Modèles en brouillon : `posts/modele-berne/` et `posts/modele-tech/`.
+
 ## Écrire une recette (Cooklang)
 
 Crée `shirones/recipes/fr/ma-recette.cook` :
@@ -116,6 +154,10 @@ Extraire @café moulu{18%g} dans la #machine à espresso{} pendant ~{28%s}.
 Mousser @lait{120%ml} jusqu'à 60 °C.
 ```
 
+- `servings` : nombre de personnes de base. Sur le site, un sélecteur « Pour − 2 + personnes »
+  recalcule toutes les quantités (liste et étapes).
+- `@ingrédient{=quantité%unité}` (avec `=`) : quantité fixe, qui ne suit pas les portions
+  (une pincée de sel, un œuf pour la dorure…).
 - `@ingrédient{quantité%unité}`, `#ustensile{}`, `~{durée%unité}` (unités de temps : `s`, `min`, `h`).
 - `== Section ==` pour découper les étapes.
 - Couverture : une image `ma-recette.webp` à côté du fichier, ou le champ `image`.
