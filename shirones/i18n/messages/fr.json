@@ -2,7 +2,7 @@
 	"site": {
 		"subtitle": "Un Neuchâtelois perdu à Berne — je teste, je note, j'ajuste.",
 		"bannerSubtitles": [
-			"Ici, je parle de cuisine, de Berne et de tech : ce que je teste, ce qui marche et ce qui rate."
+			"Ici, je parle de food, de Berne et de tech : ce que je teste, ce qui marche et ce qui rate."
 		],
 		"bannerTitle": "Salut, moi c'est Dany."
 	},
@@ -14,7 +14,7 @@
 		"linkText": "Voir le dépôt"
 	},
 	"nav": {
-		"laboCafe": "Labo cuisine",
+		"laboCafe": "Labo food",
 		"language": "Langue",
 		"experiences": "Expériences",
 		"dashboard": "Chiffres",
@@ -24,7 +24,7 @@
 	"projects": {
 		"categories": {
 			"web": "Web",
-			"cafe": "Cuisine"
+			"cafe": "Food"
 		},
 		"items": {
 			"danys-lab": {
@@ -32,7 +32,7 @@
 				"coverAlt": "Aperçu de la page d'accueil de Dany's Lab"
 			},
 			"labo-cafe": {
-				"title": "Labo cuisine",
+				"title": "Labo food",
 				"summary": "Café, matcha, plats : des recettes notées avec l'Indice confort, ratios et temps à l'appui.",
 				"coverAlt": "Fiche de l'expérience espresso"
 			}
@@ -47,12 +47,12 @@
 		"steps": "Étapes",
 		"prepTime": "préparation",
 		"cookTime": "cuisson",
-		"defaultTag": "Cuisine"
+		"defaultTag": "Food"
 	},
 	"lab": {
 		"pillars": {
-			"cuisine": {
-				"name": "Cuisine",
+			"food": {
+				"name": "Food",
 				"description": "Est-ce que ça vaut la peine d'être goûté ?"
 			},
 			"berne": {

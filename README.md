@@ -1,6 +1,6 @@
 # Dany's Lab
 
-Mon labo perso, sous forme de blog : cuisine, Berne et tech.
+Mon labo perso, sous forme de blog : food, Berne et tech.
 
 🌐 <https://wyvernne.github.io/danys-lab/>
 

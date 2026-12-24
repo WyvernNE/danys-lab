@@ -14,7 +14,7 @@
 		"linkText": "View the repository"
 	},
 	"nav": {
-		"laboCafe": "Kitchen lab",
+		"laboCafe": "Food lab",
 		"language": "Language",
 		"experiences": "Experiments",
 		"dashboard": "Numbers",
@@ -32,7 +32,7 @@
 				"coverAlt": "Preview of the Dany's Lab home page"
 			},
 			"labo-cafe": {
-				"title": "Kitchen lab",
+				"title": "Food lab",
 				"summary": "Coffee, matcha, dishes: recipes rated with the Comfort Index, backed by ratios and timings.",
 				"coverAlt": "Espresso experiment card"
 			}
@@ -51,7 +51,7 @@
 	},
 	"lab": {
 		"pillars": {
-			"cuisine": {
+			"food": {
 				"name": "Food",
 				"description": "Is it worth a taste?"
 			},

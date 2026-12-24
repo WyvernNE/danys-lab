@@ -48,7 +48,7 @@ content:
         label: Tags
         type: string
         list: true
-        description: "Mets au moins un pilier : Cuisine, Berne ou Tech (en anglais : Food, Bern, Tech)"
+        description: "Mets au moins un pilier : Food, Berne ou Tech (en anglais : Food, Bern, Tech)"
       - name: servings
         label: Portions
         type: number
@@ -89,7 +89,7 @@ content:
         type: boolean
         default: false
       - name: seriesOrder
-        label: Ordre dans la série Labo cuisine
+        label: Ordre dans la série Labo food
         type: number
       - name: draft
         label: Brouillon (non publié)
@@ -160,7 +160,7 @@ content:
         label: Tags
         type: string
         list: true
-        description: "Mets au moins un pilier : Cuisine, Berne ou Tech (en anglais : Food, Bern, Tech)"
+        description: "Mets au moins un pilier : Food, Berne ou Tech (en anglais : Food, Bern, Tech)"
       - name: series
         label: Série (identifiant, ex. labo-cafe)
         type: string

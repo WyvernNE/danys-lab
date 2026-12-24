@@ -1,5 +1,5 @@
 ---
-title: Kitchen lab
+title: Food lab
 status: ongoing
 ---
 

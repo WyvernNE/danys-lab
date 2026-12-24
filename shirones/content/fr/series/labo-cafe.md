@@ -1,5 +1,5 @@
 ---
-title: Labo cuisine
+title: Labo food
 status: ongoing
 ---
 
