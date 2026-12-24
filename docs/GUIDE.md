@@ -59,7 +59,7 @@ sujet au maximum, par exemple `tags: [Boissons, Matcha]`. Un article peut appart
 piliers. Le menu et les tuiles de l'accueil mènent aux archives filtrées par ce tag.
 Les recettes reçoivent le tag Boissons automatiquement.
 
-L'accueil affiche, dans l'ordre : le compteur essais · approuvés · ratés, les tuiles des
+L'accueil affiche, dans l'ordre : ton niveau de repères et l'expérience en cours, les tuiles des
 piliers, le journal en pixels (1 case = 1 jour, recalculé à chaque publication) et les
 3 derniers articles. Noms, icônes et textes des piliers : `shirones/labConfig.ts` et
 `lab.pillars` dans `shirones/i18n/messages/`.
@@ -74,7 +74,7 @@ l'Indice confort, et l'ajoute au [tableau de bord](https://wyvernne.github.io/da
 tags: [Boissons, Cold brew]   # le pilier en premier
 experience:
   number: 3
-  result: approved         # approved (approuvé) ou failed (raté) : alimente le compteur
+  result: approved         # approved ou failed ; sans result, l'expérience est « en cours »
   hypothesis: "Un cold brew de 12 h est plus doux qu'un espresso allongé."
   variable: "Le temps d'infusion"
   duration: "2 semaines"
