@@ -98,11 +98,20 @@
 			"levelUp": "Niveau supérieur"
 		},
 		"stats": {
-			"gout": "Goût",
-			"orientation": "Orientation",
-			"technique": "Technique",
-			"lien": "Lien",
-			"audace": "Audace"
+			"force": "Force",
+			"perception": "Perception",
+			"exploration": "Exploration",
+			"savoir": "Savoir",
+			"aisance": "Aisance"
+		},
+		"statTags": {
+			"force": [
+				"Sport"
+			],
+			"aisance": [
+				"Rencontre",
+				"Rencontres"
+			]
 		},
 		"radar": "Caractéristiques",
 		"conceptual": {

@@ -32,8 +32,9 @@ dans `node_modules/shirones` : on ne le modifie pas, on le configure.
 
 - Positionnement : « Un Neuchâtelois égaré à Berne » (EN : « A Romand astray in Bern »).
   Méthode : je teste, je note, j'ajuste. Signature : « +1. »
-  Gamification : un article publié = +1 pas et 1 à 3 points de
-  caractéristiques (champ `stats`, sinon +1 dans celle du pilier) ; seuils dans
+  Gamification : un article publié = +1 pas et jusqu'à 3 points de
+  caractéristiques, donnés par les tags (Sport : Force, Food : Perception, Berne : Exploration,
+  Tech : Savoir, Rencontre : Aisance ; `lab.statTags`) ou par le champ `stats` ; seuils dans
   `shirones/labConfig.ts`, titres et descriptions dans `lab.levels` / `lab.levelNotes`.
   Vocabulaire : article = quête ; piliers = quêtes principales ; sans tag de pilier = quête
   annexe (automatique). Deux voix : les articles sont écrits par Dany, en « je » ; tout le

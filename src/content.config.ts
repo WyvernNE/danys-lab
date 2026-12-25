@@ -58,7 +58,8 @@ const posts = defineCollection({
 					})
 					.optional(),
 			),
-			// Caractéristiques gagnées : { orientation: 1, lien: 1 }, 3 points au maximum.
+			// Caractéristiques gagnées : { exploration: 1, aisance: 1 }, 3 points au maximum.
+			// Facultatif : sans ce champ, les points viennent des tags (getGains).
 			// Pages CMS peut laisser des champs vides : on les retire.
 			stats: z.preprocess(
 				(v) => {

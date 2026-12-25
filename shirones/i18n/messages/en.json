@@ -98,11 +98,21 @@
 			"levelUp": "Level up"
 		},
 		"stats": {
-			"gout": "Taste",
-			"orientation": "Orientation",
-			"technique": "Technique",
-			"lien": "Bond",
-			"audace": "Nerve"
+			"force": "Strength",
+			"perception": "Perception",
+			"exploration": "Exploration",
+			"savoir": "Knowledge",
+			"aisance": "Ease"
+		},
+		"statTags": {
+			"force": [
+				"Sport",
+				"Sports"
+			],
+			"aisance": [
+				"Encounter",
+				"Encounters"
+			]
 		},
 		"radar": "Stats",
 		"conceptual": {
