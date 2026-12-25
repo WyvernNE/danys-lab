@@ -93,7 +93,7 @@ content:
           - { name: force, label: Force, type: number }
           - { name: artisanat, label: Artisanat, type: number }
           - { name: exploration, label: Exploration, type: number }
-          - { name: savoir, label: Savoir, type: number }
+          - { name: competences, label: Compétences, type: number }
           - { name: aisance, label: Aisance, type: number }
       - name: sponsor
         label: Partenaire (contenu sponsorisé)
@@ -175,7 +175,7 @@ content:
           - { name: force, label: Force, type: number }
           - { name: artisanat, label: Artisanat, type: number }
           - { name: exploration, label: Exploration, type: number }
-          - { name: savoir, label: Savoir, type: number }
+          - { name: competences, label: Compétences, type: number }
           - { name: aisance, label: Aisance, type: number }
       - name: sponsor
         label: Partenaire (contenu sponsorisé)

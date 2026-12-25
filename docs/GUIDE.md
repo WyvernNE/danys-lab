@@ -102,7 +102,7 @@ Les tags donnent les caractéristiques, +1 chacun et 3 au maximum :
 | Sport     | Force           |
 | Food      | Artisanat       |
 | Berne     | Exploration     |
-| Tech      | Savoir          |
+| Tech      | Compétences     |
 | Rencontre | Aisance         |
 
 Un article sans tag Food, Berne ou Tech devient une quête annexe ; il gagne quand même les

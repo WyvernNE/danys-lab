@@ -30,14 +30,15 @@ export const labConfig = {
 	pillars: [
 		{ key: "food", icon: "lab-cafe", stat: "artisanat" },
 		{ key: "berne", icon: "lab-berne", stat: "exploration" },
-		{ key: "tech", icon: "material-symbols:code-rounded", stat: "savoir" },
+		{ key: "tech", icon: "material-symbols:code-rounded", stat: "competences" },
 	],
 	/**
-	 * Caractéristiques du personnage, dans l'ordre du radar. Les tags donnent
+	 * Caractéristiques du personnage, dans l'ordre du radar : la première en haut, puis dans
+	 * le sens des aiguilles d'une montre (force et aisance en bas). Les tags donnent
 	 * les points : +1 par pilier, et +1 par tag de `lab.statTags` (Sport : force, Rencontre :
 	 * aisance). Le champ `stats` d'un article remplace ce calcul. 3 points au maximum.
 	 */
-	stats: ["force", "artisanat", "exploration", "savoir", "aisance"],
+	stats: ["exploration", "competences", "aisance", "force", "artisanat"],
 	/**
 	 * Gamification : chaque article publié = +1 pas (1000 = dernier seuil).
 	 * Seuils (en pas) des niveaux ; leurs noms et descriptions sont dans `lab.levels`
