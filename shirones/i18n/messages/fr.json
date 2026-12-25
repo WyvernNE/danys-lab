@@ -58,7 +58,7 @@
 		"pillars": {
 			"food": {
 				"name": "Food",
-				"description": "Mettre au point les recettes du quotidien."
+				"description": "Tester des recettes. Seules les plus simples entrent dans la liste."
 			},
 			"berne": {
 				"name": "Berne",
