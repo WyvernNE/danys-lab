@@ -87,14 +87,14 @@ content:
           - { name: drop, label: On jette, type: string }
           - { name: next, label: Expérience suivante, type: string }
       - name: stats
-        label: "Caractéristiques gagnées (3 points au maximum ; vide : +1 dans celle du pilier)"
+        label: "Caractéristiques gagnées (facultatif, 3 points au maximum ; vide : calculées avec les tags)"
         type: object
         fields:
-          - { name: gout, label: Goût, type: number }
-          - { name: orientation, label: Orientation, type: number }
-          - { name: technique, label: Technique, type: number }
-          - { name: lien, label: Lien, type: number }
-          - { name: audace, label: Audace, type: number }
+          - { name: force, label: Force, type: number }
+          - { name: artisanat, label: Artisanat, type: number }
+          - { name: exploration, label: Exploration, type: number }
+          - { name: savoir, label: Savoir, type: number }
+          - { name: aisance, label: Aisance, type: number }
       - name: sponsor
         label: Partenaire (contenu sponsorisé)
         type: string
@@ -169,14 +169,14 @@ content:
           - { name: drop, label: On jette, type: string }
           - { name: next, label: Expérience suivante, type: string }
       - name: stats
-        label: "Caractéristiques gagnées (3 points au maximum ; vide : +1 dans celle du pilier)"
+        label: "Caractéristiques gagnées (facultatif, 3 points au maximum ; vide : calculées avec les tags)"
         type: object
         fields:
-          - { name: gout, label: Goût, type: number }
-          - { name: orientation, label: Orientation, type: number }
-          - { name: technique, label: Technique, type: number }
-          - { name: lien, label: Lien, type: number }
-          - { name: audace, label: Audace, type: number }
+          - { name: force, label: Force, type: number }
+          - { name: artisanat, label: Artisanat, type: number }
+          - { name: exploration, label: Exploration, type: number }
+          - { name: savoir, label: Savoir, type: number }
+          - { name: aisance, label: Aisance, type: number }
       - name: sponsor
         label: Partenaire (contenu sponsorisé)
         type: string
