@@ -103,6 +103,15 @@ export async function getStep(post: Post): Promise<number> {
 	return sorted.findIndex((p) => p.id === post.id) + 1;
 }
 
+/**
+ * Ce que l'article teste, selon son pilier : une recette (Food), un lieu (Berne), un outil
+ * (Tech) ; sinon une quête. Textes : `lab.kinds` des messages.
+ */
+export function getKind(post: Post) {
+	const pillar = getPillars().find((p) => p.name === getPillarName(post));
+	return messages.lab.kinds[pillar?.key ?? "quest"];
+}
+
 /** Nombre maximum de points par article (aussi vérifié pour le champ `stats`). */
 const MAX_GAINS = 3;
 

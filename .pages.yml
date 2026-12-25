@@ -62,7 +62,7 @@ content:
         type: string
         description: "Ex. : facile, moyen, difficile"
       - name: experience
-        label: Expérience (bloc en tête + verdict en fin d'article)
+        label: Test (bloc en tête + verdict en fin d'article)
         type: object
         fields:
           - { name: number, label: Numéro, type: number, required: true }
@@ -85,7 +85,7 @@ content:
           - { name: score, label: "Indice confort /10 (vide : moyenne des critères)", type: number }
           - { name: keep, label: On garde, type: string }
           - { name: drop, label: On jette, type: string }
-          - { name: next, label: Expérience suivante, type: string }
+          - { name: next, label: Test suivant, type: string }
       - name: stats
         label: "Caractéristiques gagnées (facultatif, 3 points au maximum ; vide : calculées avec les tags)"
         type: object
@@ -144,7 +144,7 @@ content:
         label: Couverture
         type: image
       - name: experience
-        label: Expérience (bloc en tête + verdict en fin d'article)
+        label: Test (bloc en tête + verdict en fin d'article)
         type: object
         fields:
           - { name: number, label: Numéro, type: number, required: true }
@@ -167,7 +167,7 @@ content:
           - { name: score, label: "Indice confort /10 (vide : moyenne des critères)", type: number }
           - { name: keep, label: On garde, type: string }
           - { name: drop, label: On jette, type: string }
-          - { name: next, label: Expérience suivante, type: string }
+          - { name: next, label: Test suivant, type: string }
       - name: stats
         label: "Caractéristiques gagnées (facultatif, 3 points au maximum ; vide : calculées avec les tags)"
         type: object

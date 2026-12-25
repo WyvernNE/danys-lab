@@ -13,7 +13,7 @@ everything. This site records the results.
 ## Protocol
 
 - **One published post = one step.** It covers something actually tried.
-- **Every quest follows the same protocol**: hypothesis, test, verdict, Comfort Index
+- **Every test follows the same protocol**: hypothesis, test, verdict, Comfort Index
   out of 10.
 - **A failure is a result.** It is published like the others, sometimes with more
   interest.
@@ -25,11 +25,11 @@ data is still missing.
 
 ## Main quests
 
-- **Food**: coffee, matcha, cocktails and recipes;
-- **Bern**: walks, spots and addresses;
+- **Food**: recipes, approved or not depending on how simple they are;
+- **Bern**: places, walks and good addresses;
 - **Tech**: tools, projects and the backstage of this site.
 
-Events outside the protocol are filed under **side quests**.
+Sport, encounters and the subject's other challenges are **side quests**.
 
 ## Two voices
 

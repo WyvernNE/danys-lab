@@ -13,7 +13,7 @@ habitude. Il a choisi de tout tester. Ce site consigne les résultats.
 ## Protocole
 
 - **Un article publié = un pas.** Il porte sur une chose réellement essayée.
-- **Chaque quête suit le même protocole** : hypothèse, test, verdict, Indice confort
+- **Chaque test suit le même protocole** : hypothèse, test, verdict, Indice confort
   sur 10.
 - **Un échec est un résultat.** Il est publié comme les autres, parfois avec plus
   d'intérêt.
@@ -25,11 +25,11 @@ données manquent encore.
 
 ## Quêtes principales
 
-- **Food** : café, matcha, cocktails et recettes ;
-- **Berne** : balades, spots et adresses ;
-- **Tech** : outils, projets et coulisses de ce site.
+- **Food** : des recettes, validées ou non selon leur simplicité ;
+- **Berne** : des lieux, des balades et de bonnes adresses ;
+- **Tech** : des outils, des projets et les coulisses de ce site.
 
-Les événements hors protocole sont classés en **quêtes annexes**.
+Le sport, les rencontres et les autres défis du sujet sont des **quêtes annexes**.
 
 ## Deux voix
 
