@@ -36,8 +36,9 @@ dans `node_modules/shirones` : on ne le modifie pas, on le configure.
   caractéristiques, donnés par les tags (Sport : Force, Food : Artisanat, Berne : Exploration,
   Tech : Savoir, Rencontre : Aisance ; `lab.statTags`) ou par le champ `stats` ; seuils dans
   `shirones/labConfig.ts`, titres et descriptions dans `lab.levels` / `lab.levelNotes`.
-  Vocabulaire : article = quête ; piliers = quêtes principales ; sans tag de pilier = quête
-  annexe (automatique). Deux voix : les articles sont écrits par Dany, en « je » ; tout le
+  Vocabulaire (`lab.kinds`, `getKind`) : Food teste une recette, Berne un lieu, Tech un outil,
+  « validé » ou « non validé ». Sans tag de pilier = quête annexe (automatique : sport,
+  rencontres, défis), « terminée » ou « échouée ». Ne pas parler de quête pour un pilier. Deux voix : les articles sont écrits par Dany, en « je » ; tout le
   reste (interface, pages À propos, Events, Collaborer, Statut) est rédigé par le « Système » :
   neutre et scientifique, un laborantin qui observe « le sujet ». Phrases complètes,
   troisième personne, sans « je », sans point d'exclamation ni emoji. Une pointe d'humour
@@ -56,7 +57,7 @@ dans `node_modules/shirones` : on ne le modifie pas, on le configure.
   `recipes.defaultTag` automatiquement. Liste et icônes : `shirones/labConfig.ts` ;
   textes : `lab.pillars` des messages. Le menu les lie aux archives filtrées (`/archive/?tag=…`).
 - Accueil (page 1) : `src/components/organisms/PostPage.astro` ajoute
-  `src/components/lab/LabHome.astro` (fiche de personnage avec radar + carte « Quête en cours », tuiles des
+  `src/components/lab/LabHome.astro` (fiche de personnage avec radar + carte « … en test », tuiles des
   piliers) avant la liste du thème (3 articles).
   « En cours » = l'expérience publiée la plus récente sans `experience.result`, sinon le
   dernier verdict (`approved` / `failed`). Le journal en pixels
@@ -70,7 +71,7 @@ dans `node_modules/shirones` : on ne le modifie pas, on le configure.
   quêtes annexes (toujours affichés, même vides), archives à droite.
 - Liens (Luma, Instagram, YouTube, email) : `shirones/labConfig.ts`. Vide = masqué.
 - Champs d'en-tête ajoutés aux articles et recettes (`src/content.config.ts`) :
-  `experience` (bloc « Expérience #… » + « Verdict » avec Indice confort et barres),
+  `experience` (bloc « Recette / Lieu / Outil / Quête #… » + « Verdict » avec Indice confort et barres),
   `sponsor` (mention « Collaboration commerciale », obligatoire pour tout contenu
   sponsorisé), `conceptual` (badge « Projet conceptuel »).
 - Rendu de ces blocs : surcharge `src/components/content/Markdown.astro` (retrouve

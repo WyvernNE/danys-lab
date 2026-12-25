@@ -33,7 +33,7 @@
 			"labo-cafe": {
 				"title": "Food lab",
 				"summary": "Café, matcha, plats. Recettes notées avec l'Indice confort. Ratios et temps fournis.",
-				"coverAlt": "Fiche de la quête espresso"
+				"coverAlt": "Fiche de la recette espresso"
 			}
 		}
 	},
@@ -69,8 +69,33 @@
 				"description": "Construire des outils réellement utilisés."
 			}
 		},
+		"kinds": {
+			"food": {
+				"label": "Recette",
+				"active": "Recette en test",
+				"approved": "Recette validée",
+				"failed": "Recette non validée"
+			},
+			"berne": {
+				"label": "Lieu",
+				"active": "Lieu en test",
+				"approved": "Lieu validé",
+				"failed": "Lieu non validé"
+			},
+			"tech": {
+				"label": "Outil",
+				"active": "Outil en test",
+				"approved": "Outil validé",
+				"failed": "Outil non validé"
+			},
+			"quest": {
+				"label": "Quête",
+				"active": "Quête en cours",
+				"approved": "Quête terminée",
+				"failed": "Quête échouée"
+			}
+		},
 		"experience": {
-			"label": "Quête",
 			"hypothesis": "Hypothèse",
 			"variable": "Variable",
 			"duration": "Durée",
@@ -78,24 +103,20 @@
 			"score": "Indice confort",
 			"inProgress": "en cours",
 			"versus": "vs",
-			"keep": "Butin",
+			"keep": "Conservé",
 			"drop": "Rejeté",
-			"next": "Quête suivante",
-			"result": "Résultat",
-			"approved": "quête terminée",
-			"failed": "quête échouée"
+			"next": "Test suivant",
+			"result": "Résultat"
 		},
 		"quest": {
 			"system": "Système",
-			"main": "Quête principale",
 			"side": "Quête annexe",
 			"sides": "Quêtes annexes",
-			"sideText": "Événements observés hors protocole.",
-			"cleared": "Quête terminée",
-			"failed": "Quête échouée, données exploitables",
-			"active": "Quête en cours",
+			"sideText": "Sport, rencontres et autres défis du sujet.",
 			"step": "pas n°",
-			"levelUp": "Niveau supérieur"
+			"levelUp": "Niveau supérieur",
+			"published": "Article publié",
+			"usable": "Les données restent exploitables."
 		},
 		"stats": {
 			"force": "Force",
@@ -146,17 +167,17 @@
 		"dashboard": {
 			"title": "Statut",
 			"subtitle": "Mesures relevées sur le sujet, recalculées à chaque publication.",
-			"experiences": "quêtes notées",
+			"experiences": "tests notés",
 			"posts": "articles",
 			"avgScore": "Indice confort moyen",
 			"words": "mots écrits",
 			"events": "events",
-			"byPillar": "Articles par quête principale",
-			"scores": "Indice confort par quête",
-			"log": "Journal des quêtes",
+			"byPillar": "Articles par rubrique",
+			"scores": "Indice confort par test",
+			"log": "Journal des tests",
 			"colNumber": "#",
-			"colTitle": "Quête",
-			"colPillar": "Quête principale",
+			"colTitle": "Test",
+			"colPillar": "Rubrique",
 			"colScore": "Indice",
 			"colDate": "Date",
 			"download": "Télécharger les données (CSV)",
@@ -209,7 +230,7 @@
 		],
 		"levelShort": "niv.",
 		"home": {
-			"pillarsLabel": "Quêtes principales",
+			"pillarsLabel": "Rubriques",
 			"articles": "articles",
 			"journalTitle": "1 pixel = 1 pas",
 			"journalText": "Une case correspond à un jour. Plus elle est foncée, plus le sujet a publié.",
@@ -227,9 +248,9 @@
 			"landmarks": "pas",
 			"toNext": "encore {n} avant",
 			"maxLevel": "Niveau maximum atteint",
-			"inProgress": "Quête en cours",
+			"inProgress": "Test en cours",
 			"lastVerdict": "Dernier verdict",
-			"firstSoon": "Aucune quête en cours. Le sujet se repose.",
+			"firstSoon": "Aucun test en cours. Le sujet se repose.",
 			"dayN": "Jour"
 		}
 	},

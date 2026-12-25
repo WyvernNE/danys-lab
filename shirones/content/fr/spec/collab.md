@@ -3,10 +3,10 @@
 Le labo teste, mesure et publie les résultats. Une collaboration suit le même
 protocole : **honnête, mesurée, utile**.
 
-- **Quête sponsorisée** : un produit ou un lieu testé dans une quête, avec son Indice
+- **Test sponsorisé** : un produit ou un lieu testé dans un article, avec son Indice
   confort ;
 - **Event** : un event accueilli ou soutenu par une marque ;
-- **Spot du mois** : une adresse mise en avant dans la quête principale Berne ;
+- **Spot du mois** : une adresse mise en avant dans la rubrique Berne ;
 - **Projet marketing** : visibilité, contenu ou communauté pour un commerce.
 
 ## Règles

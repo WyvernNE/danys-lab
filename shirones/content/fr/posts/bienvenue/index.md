@@ -16,16 +16,16 @@ L'idée : faire **mille pas**, jusqu'à ce que Berne devienne chez moi.
 
 **Un article, c'est un pas** : une chose que j'ai vraiment essayée. En haut,
 l'hypothèse. En bas, le **verdict**, avec un **Indice confort** sur 10, puis ce que
-la quête m'a rapporté.
+le test m'a rapporté.
 
-Trois quêtes principales :
+Trois rubriques :
 
-- **Food** : café, matcha, cocktails, dans le [labo boissons](/danys-lab/series/labo-cafe/) ;
-- **Berne** : balades, spots et adresses ;
+- **Food** : des recettes que je valide ou non, à commencer par le
+  [labo boissons](/danys-lab/series/labo-cafe/) ;
+- **Berne** : des lieux, des balades et de bonnes adresses ;
 - **Tech** : outils, projets et coulisses de ce site.
 
-Et quand il m'arrive un truc qui n'entre dans aucune des trois, c'est une **quête
-annexe**.
+Le sport, les rencontres et mes autres défis, ce sont des **quêtes annexes**.
 
 À chaque palier, je change de titre. Pour l'instant : **L'Égaré**. La suite
 se passe sur ma page [Statut](/danys-lab/dashboard/).

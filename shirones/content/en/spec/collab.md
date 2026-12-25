@@ -3,9 +3,9 @@
 The lab tests, measures and publishes the results. A partnership follows the same
 protocol: **honest, measured, useful**.
 
-- **Sponsored quest**: a product or venue tested in a quest, with its Comfort Index;
+- **Sponsored test**: a product or venue tested in a post, with its Comfort Index;
 - **Event**: an event hosted or supported by a brand;
-- **Spot of the month**: an address featured in the Bern main quest;
+- **Spot of the month**: an address featured in the Bern section;
 - **Marketing project**: visibility, content or community for a business.
 
 ## Rules
