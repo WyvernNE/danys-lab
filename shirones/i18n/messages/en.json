@@ -103,10 +103,10 @@
 			"score": "Comfort Index",
 			"inProgress": "in progress",
 			"versus": "vs",
-			"keep": "Kept",
+			"keep": "Results",
 			"drop": "Discarded",
 			"next": "Next test",
-			"result": "Result"
+			"result": "Conclusion"
 		},
 		"quest": {
 			"system": "System",
