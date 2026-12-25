@@ -58,11 +58,11 @@
 		"pillars": {
 			"food": {
 				"name": "Food",
-				"description": "Objectif : identifier les adresses et les recettes du quotidien."
+				"description": "Objectif : mettre au point les recettes du quotidien."
 			},
 			"berne": {
 				"name": "Berne",
-				"description": "Objectif : se sentir chez soi. Durée estimée : inconnue."
+				"description": "Objectif : repérer les bonnes adresses et se sentir chez soi. Durée estimée : inconnue."
 			},
 			"tech": {
 				"name": "Tech",
