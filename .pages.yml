@@ -91,7 +91,7 @@ content:
         type: object
         fields:
           - { name: force, label: Force, type: number }
-          - { name: perception, label: Perception, type: number }
+          - { name: artisanat, label: Artisanat, type: number }
           - { name: exploration, label: Exploration, type: number }
           - { name: savoir, label: Savoir, type: number }
           - { name: aisance, label: Aisance, type: number }
@@ -173,7 +173,7 @@ content:
         type: object
         fields:
           - { name: force, label: Force, type: number }
-          - { name: perception, label: Perception, type: number }
+          - { name: artisanat, label: Artisanat, type: number }
           - { name: exploration, label: Exploration, type: number }
           - { name: savoir, label: Savoir, type: number }
           - { name: aisance, label: Aisance, type: number }

@@ -99,7 +99,7 @@
 		},
 		"stats": {
 			"force": "Strength",
-			"perception": "Perception",
+			"artisanat": "Crafting",
 			"exploration": "Exploration",
 			"savoir": "Knowledge",
 			"aisance": "Ease"

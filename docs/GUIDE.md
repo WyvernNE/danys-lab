@@ -87,7 +87,7 @@ experience:
   keep: "L'infusion de 12 h"
   drop: "Le café moulu trop fin"
   next: "#004 : la même chose avec du thé"
-stats: { perception: 1, aisance: 1 } # facultatif, 3 points au maximum ; sinon calculé avec les tags
+stats: { artisanat: 1, aisance: 1 } # facultatif, 3 points au maximum ; sinon calculé avec les tags
 sponsor: "Nom du partenaire" # seulement pour un contenu sponsorisé
 conceptual: true # seulement pour une étude de cas non commandée
 ```
@@ -100,7 +100,7 @@ Les tags donnent les caractéristiques, +1 chacun et 3 au maximum :
 | Tag       | Caractéristique |
 | --------- | --------------- |
 | Sport     | Force           |
-| Food      | Perception      |
+| Food      | Artisanat       |
 | Berne     | Exploration     |
 | Tech      | Savoir          |
 | Rencontre | Aisance         |

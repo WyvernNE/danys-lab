@@ -28,7 +28,7 @@ export const labConfig = {
 	 * la catégorie d'un article doit porter le nom traduit du pilier.
 	 */
 	pillars: [
-		{ key: "food", icon: "lab-cafe", stat: "perception" },
+		{ key: "food", icon: "lab-cafe", stat: "artisanat" },
 		{ key: "berne", icon: "lab-berne", stat: "exploration" },
 		{ key: "tech", icon: "material-symbols:code-rounded", stat: "savoir" },
 	],
@@ -37,7 +37,7 @@ export const labConfig = {
 	 * les points : +1 par pilier, et +1 par tag de `lab.statTags` (Sport : force, Rencontre :
 	 * aisance). Le champ `stats` d'un article remplace ce calcul. 3 points au maximum.
 	 */
-	stats: ["force", "perception", "exploration", "savoir", "aisance"],
+	stats: ["force", "artisanat", "exploration", "savoir", "aisance"],
 	/**
 	 * Gamification : chaque article publié = +1 pas (1000 = dernier seuil).
 	 * Seuils (en pas) des niveaux ; leurs noms et descriptions sont dans `lab.levels`
