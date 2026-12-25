@@ -23,7 +23,7 @@ habitude. Il a choisi de tout tester. Ce site consigne les résultats.
 L'étude porte sur **mille pas**. Le premier se fait seul. Pour les suivants, les
 données manquent encore.
 
-## Rubriques
+## Quêtes principales
 
 - **Food** : des recettes, validées ou non selon leur simplicité ;
 - **Berne** : des lieux, des balades et de bonnes adresses ;

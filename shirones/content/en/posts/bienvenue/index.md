@@ -18,7 +18,7 @@ The idea: take **a thousand steps**, until Bern feels like home.
 hypothesis. At the bottom, the **verdict**, with a **Comfort Index** out of 10, then
 what the test earned me.
 
-Three sections:
+Three main quests:
 
 - **Food**: recipes I approve or not, starting with the
   [drinks lab](/danys-lab/en/series/labo-cafe/);

@@ -52,7 +52,7 @@ const kind = post ? getKind(post) : null;
 const verdict = exp?.data.result && kind ? kind[exp.data.result] : "";
 // Ligne d'état du Système : verdict du test, test en cours, ou simple article.
 const state = exp ? verdict || kind?.active : t.quest.published;
-const section = pillarName ?? (exp ? "" : t.quest.side);
+const section = pillarName ? `${t.quest.main} ${pillarName}` : exp ? "" : t.quest.side;
 const tool = post?.data.tool;
 const places = post?.data.places ?? [];
 const placeQuery = (p: { name: string; address?: string | null }) => p.address || p.name;

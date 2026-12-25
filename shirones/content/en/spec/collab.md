@@ -5,7 +5,7 @@ protocol: **honest, measured, useful**.
 
 - **Sponsored test**: a product or venue tested in a post, with its Comfort Index;
 - **Event**: an event hosted or supported by a brand;
-- **Spot of the month**: an address featured in the Bern section;
+- **Spot of the month**: an address featured in the Bern main quest;
 - **Marketing project**: visibility, content or community for a business.
 
 ## Rules

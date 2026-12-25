@@ -36,9 +36,9 @@ dans `node_modules/shirones` : on ne le modifie pas, on le configure.
   caractéristiques, donnés par les tags (Sport : Force, Food : Artisanat, Berne : Exploration,
   Tech : Savoir, Rencontre : Aisance ; `lab.statTags`) ou par le champ `stats` ; seuils dans
   `shirones/labConfig.ts`, titres et descriptions dans `lab.levels` / `lab.levelNotes`.
-  Vocabulaire (`lab.kinds`, `getKind`) : Food teste une recette, Berne un lieu, Tech un outil,
+  Vocabulaire : piliers = quêtes principales. Leurs articles (`lab.kinds`, `getKind`) : Food teste une recette, Berne un lieu, Tech un outil,
   « validé » ou « non validé ». Sans tag de pilier = quête annexe (automatique : sport,
-  rencontres, défis), « terminée » ou « échouée ». Ne pas parler de quête pour un pilier. Deux voix : les articles sont écrits par Dany, en « je » ; tout le
+  rencontres, défis), « terminée » ou « échouée ». Dans un pilier, l'article lui-même est une recette, un lieu ou un outil, pas une quête. Deux voix : les articles sont écrits par Dany, en « je » ; tout le
   reste (interface, pages À propos, Events, Collaborer, Statut) est rédigé par le « Système » :
   neutre et scientifique, un laborantin qui observe « le sujet ». Phrases complètes,
   troisième personne, sans « je », sans point d'exclamation ni emoji. Une pointe d'humour

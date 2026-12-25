@@ -23,7 +23,7 @@ everything. This site records the results.
 The study covers **a thousand steps**. The first is taken alone. For the next ones,
 data is still missing.
 
-## Sections
+## Main quests
 
 - **Food**: recipes, approved or not depending on how simple they are;
 - **Bern**: places, walks and good addresses;

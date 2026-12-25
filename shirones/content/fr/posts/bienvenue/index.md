@@ -18,7 +18,7 @@ L'idée : faire **mille pas**, jusqu'à ce que Berne devienne chez moi.
 l'hypothèse. En bas, le **verdict**, avec un **Indice confort** sur 10, puis ce que
 le test m'a rapporté.
 
-Trois rubriques :
+Trois quêtes principales :
 
 - **Food** : des recettes que je valide ou non, à commencer par le
   [labo boissons](/danys-lab/series/labo-cafe/) ;
