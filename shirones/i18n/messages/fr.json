@@ -33,7 +33,7 @@
 			"labo-cafe": {
 				"title": "Food lab",
 				"summary": "Café, matcha, plats. Recettes notées avec l'Indice confort. Ratios et temps fournis.",
-				"coverAlt": "Fiche de la quête espresso"
+				"coverAlt": "Fiche de la recette espresso"
 			}
 		}
 	},
@@ -58,19 +58,44 @@
 		"pillars": {
 			"food": {
 				"name": "Food",
-				"description": "Objectif : identifier les adresses et les recettes du quotidien."
+				"description": "Tester des recettes. Seules les plus simples entrent dans la liste."
 			},
 			"berne": {
 				"name": "Berne",
-				"description": "Objectif : se sentir chez soi. Durée estimée : inconnue."
+				"description": "Repérer les bonnes adresses et se sentir chez soi."
 			},
 			"tech": {
 				"name": "Tech",
-				"description": "Objectif : construire des outils réellement utilisés."
+				"description": "Construire des outils réellement utilisés."
+			}
+		},
+		"kinds": {
+			"food": {
+				"label": "Recette",
+				"active": "Recette en test",
+				"approved": "Recette validée",
+				"failed": "Recette non validée"
+			},
+			"berne": {
+				"label": "Lieu",
+				"active": "Lieu en test",
+				"approved": "Lieu validé",
+				"failed": "Lieu non validé"
+			},
+			"tech": {
+				"label": "Outil",
+				"active": "Outil en test",
+				"approved": "Outil validé",
+				"failed": "Outil non validé"
+			},
+			"quest": {
+				"label": "Quête",
+				"active": "Quête en cours",
+				"approved": "Quête terminée",
+				"failed": "Quête échouée"
 			}
 		},
 		"experience": {
-			"label": "Quête",
 			"hypothesis": "Hypothèse",
 			"variable": "Variable",
 			"duration": "Durée",
@@ -78,24 +103,21 @@
 			"score": "Indice confort",
 			"inProgress": "en cours",
 			"versus": "vs",
-			"keep": "Butin",
+			"keep": "Résultats",
 			"drop": "Rejeté",
-			"next": "Quête suivante",
-			"result": "Résultat",
-			"approved": "quête terminée",
-			"failed": "quête échouée"
+			"next": "Test suivant",
+			"result": "Conclusion"
 		},
 		"quest": {
 			"system": "Système",
 			"main": "Quête principale",
 			"side": "Quête annexe",
 			"sides": "Quêtes annexes",
-			"sideText": "Événements observés hors protocole.",
-			"cleared": "Quête terminée",
-			"failed": "Quête échouée, données exploitables",
-			"active": "Quête en cours",
+			"sideText": "Sport, rencontres et autres défis du sujet.",
 			"step": "pas n°",
-			"levelUp": "Niveau supérieur"
+			"levelUp": "Niveau supérieur",
+			"published": "Article publié",
+			"usable": "Les données restent exploitables."
 		},
 		"stats": {
 			"force": "Force",
@@ -146,16 +168,16 @@
 		"dashboard": {
 			"title": "Statut",
 			"subtitle": "Mesures relevées sur le sujet, recalculées à chaque publication.",
-			"experiences": "quêtes notées",
+			"experiences": "tests notés",
 			"posts": "articles",
 			"avgScore": "Indice confort moyen",
 			"words": "mots écrits",
 			"events": "events",
 			"byPillar": "Articles par quête principale",
-			"scores": "Indice confort par quête",
-			"log": "Journal des quêtes",
+			"scores": "Indice confort par test",
+			"log": "Journal des tests",
 			"colNumber": "#",
-			"colTitle": "Quête",
+			"colTitle": "Test",
 			"colPillar": "Quête principale",
 			"colScore": "Indice",
 			"colDate": "Date",
@@ -227,9 +249,9 @@
 			"landmarks": "pas",
 			"toNext": "encore {n} avant",
 			"maxLevel": "Niveau maximum atteint",
-			"inProgress": "Quête en cours",
+			"inProgress": "Test en cours",
 			"lastVerdict": "Dernier verdict",
-			"firstSoon": "Aucune quête en cours. Le sujet se repose.",
+			"firstSoon": "Aucun test en cours. Le sujet se repose.",
 			"dayN": "Jour"
 		}
 	},

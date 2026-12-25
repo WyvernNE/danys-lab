@@ -19,6 +19,7 @@ import {
 	formatScore,
 	getCriteria,
 	getGains,
+	getKind,
 	getLevelUp,
 	getPillarName,
 	getStep,
@@ -47,8 +48,11 @@ const step = post ? await getStep(post) : 0;
 const gains = post ? getGains(post) : [];
 const levelUp = getLevelUp(step);
 const pillarName = post ? getPillarName(post) : null;
-const questState =
-	exp && !exp.data.result ? t.quest.active : exp?.data.result === "failed" ? t.quest.failed : t.quest.cleared;
+const kind = post ? getKind(post) : null;
+const verdict = exp?.data.result && kind ? kind[exp.data.result] : "";
+// Ligne d'état du Système : verdict du test, test en cours, ou simple article.
+const state = exp ? verdict || kind?.active : t.quest.published;
+const section = pillarName ? `${t.quest.main} ${pillarName}` : exp ? "" : t.quest.side;
 const tool = post?.data.tool;
 const places = post?.data.places ?? [];
 const placeQuery = (p: { name: string; address?: string | null }) => p.address || p.name;
@@ -93,9 +97,9 @@ const delta =
 )}
 
 {exp && (
-	<section class="lab-exp" lang={lang} aria-label={`${t.experience.label} ${formatNumber(exp.data.number)}`}>
+	<section class="lab-exp" lang={lang} aria-label={`${kind?.label} ${formatNumber(exp.data.number)}`}>
 		<p class="lab-exp__title">
-			━━━ {t.experience.label.toUpperCase()} {formatNumber(exp.data.number)} ━━━
+			━━━ {kind?.label.toUpperCase()} {formatNumber(exp.data.number)} ━━━
 		</p>
 		<dl class="lab-exp__grid">
 			<dt>{t.experience.hypothesis}</dt>
@@ -116,9 +120,7 @@ const delta =
 				<>
 					<dt>{t.experience.result}</dt>
 					<dd>
-						<span class:list={["lab-exp__result", `lab-exp__result--${exp.data.result}`]}>
-							{t.experience[exp.data.result]}
-						</span>
+						<span class:list={["lab-exp__result", `lab-exp__result--${exp.data.result}`]}>{verdict}</span>
 					</dd>
 				</>
 			)}
@@ -293,7 +295,8 @@ const delta =
 	<section class="lab-exp lab-exp--verdict lab-system" lang={lang} aria-label={t.quest.system}>
 		<p class="lab-exp__title">[{t.quest.system}]</p>
 		<p>
-			{questState} · {pillarName ? `${t.quest.main} ${pillarName}` : t.quest.side}
+			{[state, section].filter(Boolean).join(" · ")}
+			{exp?.data.result === "failed" && ` · ${t.quest.usable}`}
 		</p>
 		<p class="lab-system__gains">
 			<span class="lab-exp__chip">+1</span>

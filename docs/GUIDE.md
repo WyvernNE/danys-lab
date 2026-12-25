@@ -60,22 +60,22 @@ sujet au maximum, par exemple `tags: [Food, Matcha]`. Un article peut appartenir
 piliers. Le menu et les tuiles de l'accueil mènent aux archives filtrées par ce tag.
 Les recettes reçoivent le tag Food automatiquement.
 
-L'accueil affiche, dans l'ordre : ta fiche de personnage (niveau, pas, radar), la quête en
+L'accueil affiche, dans l'ordre : ta fiche de personnage (niveau, pas, radar), le test en
 cours, les tuiles des piliers et les 3 derniers articles. Le journal en pixels (1 case =
 1 jour) est sur la page Statut. Noms, icônes et textes des piliers : `shirones/labConfig.ts` et
 `lab.pillars` dans `shirones/i18n/messages/`.
 
-## Écrire une expérience
+## Écrire un test (recette, lieu, outil ou quête)
 
-Chaque article (ou recette) peut devenir une expérience numérotée : ajoute ce bloc
-dans son en-tête. Le site affiche alors l'en-tête « Expérience #… » et le verdict avec
+Chaque article (ou recette) peut devenir un test numéroté : ajoute ce bloc
+dans son en-tête. Le site affiche alors l'en-tête « Recette #… » (ou Lieu, Outil, Quête, selon le tag) et le verdict avec
 l'Indice confort, et l'ajoute au [tableau de bord](https://wyvernne.github.io/danys-lab/dashboard/).
 
 ```yaml
 tags: [Food, Cold brew] # le pilier en premier
 experience:
   number: 3
-  result: approved # approved ou failed ; sans result, l'expérience est « en cours »
+  result: approved # approved ou failed ; sans result, le test est « en cours »
   hypothesis: "Un cold brew de 12 h est plus doux qu'un espresso allongé."
   variable: "Le temps d'infusion"
   duration: "2 semaines"

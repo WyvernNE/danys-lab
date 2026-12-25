@@ -8,7 +8,15 @@
 import { Icon } from "astro-icon/components";
 import { getSortedPosts } from "@utils/content-utils";
 import { getTagUrl, url } from "@utils/url-utils";
-import { formatNumber, getExperiences, getLevel, getPillarName, getPillars, getStats } from "../../lab/experiences";
+import {
+	formatNumber,
+	getExperiences,
+	getKind,
+	getLevel,
+	getPillarName,
+	getPillars,
+	getStats,
+} from "../../lab/experiences";
 import { radarSvg } from "../../lab/charts";
 import { currentLocaleCode } from "../../../shirones/i18n/locales.mjs";
 import { messages } from "../../../shirones/i18n/messages.mjs";
@@ -38,8 +46,7 @@ const focus = current ?? lastDone;
 const dayOf = current
 	? Math.max(1, Math.floor((Date.now() - current.post.data.published.getTime()) / 86400000) + 1)
 	: 0;
-const resultText = (r?: string | null) =>
-	r === "approved" ? messages.lab.experience.approved : r === "failed" ? messages.lab.experience.failed : "";
+const kind = focus ? getKind(focus.post) : null;
 
 const pillars = getPillars().map((p) => ({
 	...p,
@@ -75,7 +82,7 @@ const pillars = getPillars().map((p) => ({
 					{current ? (
 						<>
 							<span class="lab-status__pulse" aria-hidden="true"></span>
-							{t.inProgress}
+							{kind?.active}
 						</>
 					) : (
 						t.lastVerdict
@@ -88,7 +95,7 @@ const pillars = getPillars().map((p) => ({
 				<span class="lab-mono lab-status__meta">
 					{current
 						? `${t.dayN} ${nf.format(dayOf)}${focus.data.duration ? ` · ${focus.data.duration}` : ""}`
-						: resultText(focus.data.result)}
+						: focus.data.result && kind?.[focus.data.result]}
 				</span>
 			</a>
 		) : (

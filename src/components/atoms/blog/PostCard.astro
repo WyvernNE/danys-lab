@@ -18,7 +18,7 @@ import { Icon } from "astro-icon/components";
 import type { BlogMetaLink } from "@components/atoms/blog/PostMeta.astro";
 import PostMeta from "@components/atoms/blog/PostMeta.astro";
 import TagBadge from "@components/atoms/blog/TagBadge.astro";
-import { findExperienceByPath, formatNumber, formatScore } from "../../../lab/experiences";
+import { findExperienceByPath, formatNumber, formatScore, getKind } from "../../../lab/experiences";
 import { currentLocaleCode } from "../../../../shirones/i18n/locales.mjs";
 import { messages } from "../../../../shirones/i18n/messages.mjs";
 
@@ -77,7 +77,7 @@ const spec = exp
 	? [
 			formatNumber(exp.data.number),
 			exp.score !== null ? `${lab.score} ${formatScore(exp.score, currentLocaleCode())}/10` : null,
-			exp.data.result ? lab[exp.data.result] : null,
+			exp.data.result ? getKind(exp.post)[exp.data.result].toLowerCase() : null,
 			exp.data.duration,
 		]
 			.filter(Boolean)

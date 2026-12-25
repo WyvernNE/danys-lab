@@ -33,7 +33,7 @@
 			"labo-cafe": {
 				"title": "Food lab",
 				"summary": "Coffee, matcha, dishes. Recipes rated with the Comfort Index. Ratios and timings provided.",
-				"coverAlt": "Espresso quest sheet"
+				"coverAlt": "Espresso recipe sheet"
 			}
 		}
 	},
@@ -58,19 +58,44 @@
 		"pillars": {
 			"food": {
 				"name": "Food",
-				"description": "Objective: identify everyday spots and recipes."
+				"description": "Test recipes. Only the simplest make the list."
 			},
 			"berne": {
 				"name": "Bern",
-				"description": "Objective: feel at home. Estimated duration: unknown."
+				"description": "Find the good addresses and feel at home."
 			},
 			"tech": {
 				"name": "Tech",
-				"description": "Objective: build tools that actually get used."
+				"description": "Build tools that actually get used."
+			}
+		},
+		"kinds": {
+			"food": {
+				"label": "Recipe",
+				"active": "Recipe under test",
+				"approved": "Recipe approved",
+				"failed": "Recipe not approved"
+			},
+			"berne": {
+				"label": "Place",
+				"active": "Place under test",
+				"approved": "Place approved",
+				"failed": "Place not approved"
+			},
+			"tech": {
+				"label": "Tool",
+				"active": "Tool under test",
+				"approved": "Tool approved",
+				"failed": "Tool not approved"
+			},
+			"quest": {
+				"label": "Quest",
+				"active": "Active quest",
+				"approved": "Quest cleared",
+				"failed": "Quest failed"
 			}
 		},
 		"experience": {
-			"label": "Quest",
 			"hypothesis": "Hypothesis",
 			"variable": "Variable",
 			"duration": "Duration",
@@ -78,24 +103,21 @@
 			"score": "Comfort Index",
 			"inProgress": "in progress",
 			"versus": "vs",
-			"keep": "Loot",
+			"keep": "Results",
 			"drop": "Discarded",
-			"next": "Next quest",
-			"result": "Result",
-			"approved": "quest cleared",
-			"failed": "quest failed"
+			"next": "Next test",
+			"result": "Conclusion"
 		},
 		"quest": {
 			"system": "System",
 			"main": "Main quest",
 			"side": "Side quest",
 			"sides": "Side quests",
-			"sideText": "Events observed outside the protocol.",
-			"cleared": "Quest cleared",
-			"failed": "Quest failed, data usable",
-			"active": "Active quest",
+			"sideText": "Sport, encounters and the subject's other challenges.",
 			"step": "step #",
-			"levelUp": "Level up"
+			"levelUp": "Level up",
+			"published": "Post published",
+			"usable": "The data remains usable."
 		},
 		"stats": {
 			"force": "Strength",
@@ -147,16 +169,16 @@
 		"dashboard": {
 			"title": "Status",
 			"subtitle": "Measurements taken on the subject, recomputed on every publish.",
-			"experiences": "scored quests",
+			"experiences": "scored tests",
 			"posts": "posts",
 			"avgScore": "Average Comfort Index",
 			"words": "words written",
 			"events": "events",
 			"byPillar": "Posts per main quest",
-			"scores": "Comfort Index per quest",
-			"log": "Quest log",
+			"scores": "Comfort Index per test",
+			"log": "Test log",
 			"colNumber": "#",
-			"colTitle": "Quest",
+			"colTitle": "Test",
 			"colPillar": "Main quest",
 			"colScore": "Index",
 			"colDate": "Date",
@@ -228,9 +250,9 @@
 			"landmarks": "steps",
 			"toNext": "{n} more to",
 			"maxLevel": "Top level reached",
-			"inProgress": "Active quest",
+			"inProgress": "Test in progress",
 			"lastVerdict": "Latest verdict",
-			"firstSoon": "No active quest. The subject is resting.",
+			"firstSoon": "No test in progress. The subject is resting.",
 			"dayN": "Day"
 		}
 	}
