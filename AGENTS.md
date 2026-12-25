@@ -65,6 +65,8 @@ dans `node_modules/shirones` : on ne le modifie pas, on le configure.
   `shirones/config/FooterConfig.html`.
 - Cartes d'articles : surcharge `src/components/atoms/blog/PostCard.astro` (copie du thème) :
   pas de nombre de mots, ligne de fiche technique sous le résumé des expériences.
+- Barre de rubriques : surcharge `src/components/organisms/CategoryBar.astro` : 3 piliers +
+  quêtes annexes (toujours affichés, même vides), archives à droite.
 - Liens (Luma, Instagram, YouTube, email) : `shirones/labConfig.ts`. Vide = masqué.
 - Champs d'en-tête ajoutés aux articles et recettes (`src/content.config.ts`) :
   `experience` (bloc « Expérience #… » + « Verdict » avec Indice confort et barres),
