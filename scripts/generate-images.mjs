@@ -21,6 +21,13 @@ const C = {
 	matcha: "#7d9a4f",
 	matchaLight: "#b5cc85",
 	oat: "#efe3cf",
+	// Charte du labo : bleu royal, une pointe de cyan.
+	navy: "#000080",
+	royal: "#0047ab",
+	sky: "#82c8e5",
+	cyan: "#82c8e5",
+	ice: "#f3f8fb",
+	mist: "#d3e1ea",
 };
 const SANS = "DejaVu Sans, Liberation Sans, Arial, sans-serif";
 
@@ -40,19 +47,19 @@ function rng(seed) {
 	return () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
 }
 
-// Grains de café éparpillés en fond.
-function beans(w, h, count, seed, color = C.cream, opacity = [0.06, 0.14]) {
+// Fond de labo : papier quadrillé et repères de mesure (+).
+function grid(w, h, count, seed) {
 	const r = rng(seed);
+	const step = 60;
 	let out = "";
+	for (let x = step; x < w; x += step)
+		out += `<path d="M${x} 0V${h}" stroke="${C.ice}" stroke-width="1" opacity="0.09"/>`;
+	for (let y = step; y < h; y += step)
+		out += `<path d="M0 ${y}H${w}" stroke="${C.ice}" stroke-width="1" opacity="0.09"/>`;
 	for (let i = 0; i < count; i++) {
-		const x = r() * w;
-		const y = r() * h;
-		const s = 10 + r() * 18;
-		const a = r() * 180;
-		const o = opacity[0] + r() * (opacity[1] - opacity[0]);
-		out += `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${a.toFixed(0)})" opacity="${o.toFixed(2)}">
-			<ellipse rx="${s.toFixed(0)}" ry="${(s * 0.68).toFixed(0)}" fill="${color}"/>
-			<path d="M${-s} 0q${s / 2} ${-s / 3} ${s} 0t${s} 0" fill="none" stroke="${C.espresso}" stroke-width="3"/></g>`;
+		const x = Math.round((r() * w) / step) * step;
+		const y = Math.round((r() * h) / step) * step;
+		out += `<path d="M${x - 9} ${y}h18M${x} ${y - 9}v18" stroke="${C.cyan}" stroke-width="3" opacity="0.55"/>`;
 	}
 	return out;
 }
@@ -66,13 +73,13 @@ function steam(x, y, height, color = C.cream, opacity = 0.5, width = 10, gap = 3
 		.join("");
 }
 
-function gradientBg(w, h, from, mid, to, glow = "#ffe2bf") {
+function gradientBg(w, h, from, mid, to, glow = C.cyan) {
 	return `<defs>
 		<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
 			<stop offset="0" stop-color="${from}"/><stop offset="0.55" stop-color="${mid}"/><stop offset="1" stop-color="${to}"/>
 		</linearGradient>
 		<radialGradient id="glow" cx="0.72" cy="0.3" r="0.6">
-			<stop offset="0" stop-color="${glow}" stop-opacity="0.35"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/>
+			<stop offset="0" stop-color="${glow}" stop-opacity="0.22"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/>
 		</radialGradient>
 	</defs>
 	<rect width="${w}" height="${h}" fill="url(#bg)"/>
@@ -88,29 +95,22 @@ const logo = (bg, fg, accent) => `
 	<text x="230" y="352" text-anchor="middle" font-family="${SANS}" font-weight="700" font-size="150" fill="${bg}">D</text>
 	<path d="M190 160c-14-22 14-34 0-60M240 160c-14-22 14-34 0-60M290 160c-14-22 14-34 0-60" fill="none" stroke="${accent}" stroke-width="16" stroke-linecap="round"/>
 </svg>`;
-const logoLight = logo(C.brown, C.cream, C.latte);
-const logoDark = logo(C.cream, C.brown, C.caramel);
+const logoLight = logo(C.royal, C.ice, C.cyan);
+const logoDark = logo(C.ice, C.royal, C.sky);
 
 // ── Bannière ──────────────────────────────────────────────────────────────
 function banner(w, h) {
-	const wisps = [0.3, 0.5, 0.7]
-		.map((f, i) => {
-			const x = w * f;
-			return `<path d="M${x} ${h} c-80 -${h * 0.2} 80 -${h * 0.3} 0 -${h * 0.5} s80 -${h * 0.3} 0 -${h * 0.5}" fill="none" stroke="${C.cream}" stroke-width="${18 - i * 4}" stroke-linecap="round" opacity="0.10"/>`;
-		})
-		.join("");
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-		${gradientBg(w, h, C.espresso, C.brown, "#c8986b")}
-		${beans(w, h, 26, 7)}
-		${wisps}
+		${gradientBg(w, h, C.navy, C.royal, C.royal)}
+		${grid(w, h, 26, 7)}
 	</svg>`;
 }
 
 // ── Couverture : Bienvenue au labo (fiole + tasse) ────────────────────────
 function coverWelcome(w = 1600, h = 900) {
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-		${gradientBg(w, h, C.espresso, C.brown, C.caramel)}
-		${beans(w, h, 22, 11)}
+		${gradientBg(w, h, C.navy, C.royal, C.royal)}
+		${grid(w, h, 22, 11)}
 		<!-- Fiole d'Erlenmeyer remplie de café -->
 		<g transform="translate(780 180)">
 			<path d="M90 0h100v170l120 260a40 40 0 0 1-36 56H6a40 40 0 0 1-36-56l120-260z" fill="${C.cream}" opacity="0.18" stroke="${C.cream}" stroke-width="10" stroke-linejoin="round"/>
@@ -135,8 +135,8 @@ function coverWelcome(w = 1600, h = 900) {
 // ── Couverture : Espresso (tasse vue de côté + crema) ─────────────────────
 function coverEspresso(w = 1600, h = 900) {
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-		${gradientBg(w, h, "#1d110b", C.espresso, C.brown)}
-		${beans(w, h, 18, 23)}
+		${gradientBg(w, h, C.navy, C.royal, C.royal)}
+		${grid(w, h, 18, 23)}
 		<g transform="translate(650 290)">
 			<!-- Soucoupe -->
 			<ellipse cx="150" cy="330" rx="260" ry="48" fill="${C.cream}"/>
@@ -200,30 +200,30 @@ function coverMatcha(w = 1600, h = 900) {
 // ── Couverture projet : Dany's Lab (fenêtre de navigateur) ────────────────
 function coverProjectSite(w = 1600, h = 900) {
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-		${gradientBg(w, h, C.espresso, C.brown, C.caramel)}
-		${beans(w, h, 20, 31)}
+		${gradientBg(w, h, C.navy, C.royal, C.royal)}
+		${grid(w, h, 20, 31)}
 		<g transform="translate(220 130)">
-			<rect width="1160" height="660" rx="36" fill="${C.cream}"/>
-			<rect width="1160" height="80" rx="36" fill="${C.oat}"/>
-			<rect y="44" width="1160" height="36" fill="${C.oat}"/>
-			${[0, 1, 2].map((i) => `<circle cx="${50 + i * 40}" cy="40" r="13" fill="${[C.caramel, C.latte, C.matcha][i]}"/>`).join("")}
-			<rect x="180" y="20" width="720" height="40" rx="20" fill="${C.cream}"/>
-			<text x="210" y="49" font-family="${SANS}" font-size="24" fill="${C.brown}">wyvernne.github.io/danys-lab</text>
+			<rect width="1160" height="660" rx="36" fill="${C.ice}"/>
+			<rect width="1160" height="80" rx="36" fill="${C.mist}"/>
+			<rect y="44" width="1160" height="36" fill="${C.mist}"/>
+			${[0, 1, 2].map((i) => `<circle cx="${50 + i * 40}" cy="40" r="13" fill="${[C.cyan, C.sky, C.sky][i]}"/>`).join("")}
+			<rect x="180" y="20" width="720" height="40" rx="20" fill="${C.ice}"/>
+			<text x="210" y="49" font-family="${SANS}" font-size="24" fill="${C.royal}">wyvernne.github.io/danys-lab</text>
 			<!-- Bannière miniature -->
-			<rect x="30" y="100" width="1100" height="230" rx="20" fill="${C.brown}"/>
-			<text x="580" y="235" text-anchor="middle" font-family="${SANS}" font-weight="700" font-size="76" fill="${C.cream}">Dany’s Lab</text>
+			<rect x="30" y="100" width="1100" height="230" rx="20" fill="${C.royal}"/>
+			<text x="580" y="235" text-anchor="middle" font-family="${SANS}" font-weight="700" font-size="76" fill="${C.ice}">Dany’s Lab</text>
 			<!-- Colonne profil -->
-			<rect x="30" y="350" width="260" height="280" rx="20" fill="${C.oat}"/>
+			<rect x="30" y="350" width="260" height="280" rx="20" fill="${C.mist}"/>
 			<g transform="translate(95 370) scale(0.25)">${logoLight.replace(/<\/?svg[^>]*>/g, "")}</g>
-			<rect x="80" y="520" width="160" height="18" rx="9" fill="${C.latte}"/>
-			<rect x="60" y="555" width="200" height="12" rx="6" fill="${C.latte}" opacity="0.6"/>
+			<rect x="80" y="520" width="160" height="18" rx="9" fill="${C.sky}"/>
+			<rect x="60" y="555" width="200" height="12" rx="6" fill="${C.sky}" opacity="0.6"/>
 			<!-- Cartes d'articles -->
 			${[0, 1, 2]
 				.map(
-					(i) => `<rect x="310" y="${350 + i * 96}" width="820" height="80" rx="18" fill="${C.oat}"/>
-				<rect x="335" y="${370 + i * 96}" width="${320 - i * 60}" height="18" rx="9" fill="${C.brown}"/>
-				<rect x="335" y="${400 + i * 96}" width="${500 - i * 40}" height="12" rx="6" fill="${C.latte}"/>
-				<rect x="1020" y="${360 + i * 96}" width="96" height="60" rx="12" fill="${[C.caramel, C.espresso, C.matcha][i]}"/>`,
+					(i) => `<rect x="310" y="${350 + i * 96}" width="820" height="80" rx="18" fill="${C.mist}"/>
+				<rect x="335" y="${370 + i * 96}" width="${320 - i * 60}" height="18" rx="9" fill="${C.royal}"/>
+				<rect x="335" y="${400 + i * 96}" width="${500 - i * 40}" height="12" rx="6" fill="${C.sky}"/>
+				<rect x="1020" y="${360 + i * 96}" width="96" height="60" rx="12" fill="${[C.cyan, C.navy, C.sky][i]}"/>`,
 				)
 				.join("")}
 		</g>
@@ -238,8 +238,8 @@ function coverProjectRecipes(w = 1600, h = 900) {
 			(_, i) => `<rect x="${x}" y="${y + i * 42}" width="${300 - (i % 3) * 50}" height="14" rx="7" fill="${C.latte}"/>`,
 		).join("");
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-		${gradientBg(w, h, "#1d110b", C.espresso, C.brown)}
-		${beans(w, h, 26, 47)}
+		${gradientBg(w, h, C.navy, C.royal, C.royal)}
+		${grid(w, h, 26, 47)}
 		<!-- Fiches empilées -->
 		<g transform="translate(520 150) rotate(-7)">
 			<rect width="560" height="640" rx="30" fill="${C.matchaLight}"/>
@@ -263,12 +263,12 @@ function coverProjectRecipes(w = 1600, h = 900) {
 // ── Image de partage (réseaux sociaux) 1200×630 ───────────────────────────
 function ogImage(w = 1200, h = 630) {
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-		${gradientBg(w, h, C.espresso, C.brown, "#c8986b")}
-		${beans(w, h, 20, 59)}
+		${gradientBg(w, h, C.navy, C.royal, C.royal)}
+		${grid(w, h, 20, 59)}
 		<g transform="translate(90 155) scale(0.62)">${logoLight.replace(/<\/?svg[^>]*>/g, "")}</g>
-		<text x="460" y="300" font-family="${SANS}" font-weight="700" font-size="104" fill="${C.cream}">Dany’s Lab</text>
-		<text x="464" y="372" font-family="${SANS}" font-size="38" fill="${C.cream}" opacity="0.85">Portfolio, projets et labo café</text>
-		<text x="464" y="440" font-family="${SANS}" font-size="28" fill="${C.latte}">wyvernne.github.io/danys-lab</text>
+		<text x="460" y="300" font-family="${SANS}" font-weight="700" font-size="104" fill="${C.ice}">Dany’s Lab</text>
+		<text x="464" y="372" font-family="${SANS}" font-size="38" fill="${C.ice}" opacity="0.85">Un Neuchâtelois égaré à Berne</text>
+		<text x="464" y="440" font-family="${SANS}" font-size="28" fill="${C.cyan}">wyvernne.github.io/danys-lab</text>
 	</svg>`;
 }
 

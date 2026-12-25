@@ -1,50 +1,64 @@
 # About
 
-Hi, I'm **Dany** 👋 A Romand (French-speaking Swiss, from Neuchâtel) lost in Bern.
+| Subject | Dany |
+| --- | --- |
+| Origin | Neuchâtel, French-speaking Switzerland |
+| Location | Bern |
+| Status | Astray |
+| Objective | Feel at home |
 
-New city, new language, new landmarks to find. So I did what I know how to do:
-test. Cafés, walks, spots, routines. I score, I tweak, and I keep whatever makes
-everyday life more comfortable. This site is my logbook, until Bern feels like
-home.
+The subject moved to a new city, with a new language and no habits. He chose to test
+everything. This site records the results.
 
-## Where I come from
+## Protocol
 
-- **Between the bar and the keyboard**: bartender on one side, IT person on the
-  other (BSc in Computer Science, HE-Arc).
-- **Community & Growth**: several years growing the SwissBorg community, in Web3.
-- **Events and marketing**: projects run for others, people brought together
-  around a good idea.
+- **One published post = one step.** It covers something actually tried.
+- **Every quest follows the same protocol**: hypothesis, test, verdict, Comfort Index
+  out of 10.
+- **A failure is a result.** It is published like the others, sometimes with more
+  interest.
+- **Every step earns points.** Level and stats: [Status](/danys-lab/en/dashboard/)
+  page.
 
-## How it works here
+The study covers **a thousand steps**. The first is taken alone. For the next ones,
+data is still missing.
 
-Every post is a **numbered experiment**: a hypothesis, a test, then a **verdict**
-with a **Comfort Index** out of 10. Each experiment earns me **+1 landmark**, and
-landmarks level me up: from "Fresh off the train" to "Bernese by adoption".
-Everything is sorted into four pillars:
+## Main quests
 
-- **Drink** — coffee, matcha, cocktails;
-- **Move** — sport, outings and [events](/danys-lab/en/events/);
-- **Bern** — walks, spots and addresses;
-- **Build** — projects, case studies and the backstage of this site.
+- **Food**: coffee, matcha, cocktails and recipes;
+- **Bern**: walks, spots and addresses;
+- **Tech**: tools, projects and the backstage of this site.
 
-All the numbers live on the [dashboard](/danys-lab/en/dashboard/). Want to work
-together? Head [this way](/danys-lab/en/collab/).
+Events outside the protocol are filed under **side quests**.
 
-## This site, my sandbox
+## Two voices
 
-This site is also my playground: every new idea gets tested, scored and tweaked
-here. The code is public:
+The **System** writes the pages and messages. **Dany** writes the posts, in the first
+person. The System does not correct his opinions. It records them.
+
+## Background
+
+- **Bar**: bartender.
+- **IT**: BSc in Computer Science, HE-Arc.
+- **Community, events, marketing**: several years of practice.
+
+## Interacting with the subject
+
+- **Join**: the [events](/danys-lab/en/events/) are open to all levels. A +1 is
+  permitted.
+- **Collaborate**: the terms for venues, brands and projects are
+  [here](/danys-lab/en/collab/).
+- **Inspect**: the code is public.
 
 ::github{repo="WyvernNE/danys-lab"}
 
 ## Credits
 
-This site is built with [Astro](https://astro.build/) and dressed by the
+Site built with [Astro](https://astro.build/).
 **[Shirone](https://github.com/LyraVoid/Shirone)** theme, created by
 [LyraVoid](https://github.com/LyraVoid) and distributed as an npm package
 ([`shirones`](https://github.com/yCENzh/shirones)) by
-[yCENzh](https://github.com/yCENzh), under the MIT license. Many thanks for
-this wonderful work!
+[yCENzh](https://github.com/yCENzh), under the MIT license.
 
 - **Design**: [Material 3 Expressive](https://m3.material.io/)
 - **Search**: [Pagefind](https://pagefind.app/)

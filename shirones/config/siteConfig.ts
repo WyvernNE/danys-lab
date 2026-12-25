@@ -39,10 +39,10 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 	// IANA time zone for precise post and moment timestamps. It is independent of lang.
 	timeZone: "Europe/Zurich",
 	themeColor: {
-		hue: 35, // Teinte 0-360 : 35 = brun café (315 = rose-violet du thème d’origine)
-		fixed: true, // Couleur fixe (brun chaud) : pas de sélecteur pour les visiteurs
+		hue: 268, // Teinte 0-360 : 268 = bleu royal (210 = cyan)
+		fixed: true, // Couleur fixe (bleu royal) : pas de sélecteur pour les visiteurs
 		// Dynamic Material 3 palette style (TonalSpot/Vibrant/Content/Expressive/Rainbow/FruitSalad/Monochrome/Neutral/Fidelity)
-		style: "tonalSpot",
+		style: "vibrant",
 		// Design spec version: "2021" (MD3) or "2025" (M3 Expressive)。角色集一致，
 		// 差异仅在调色板派生（库的 colorSpec 静态为 2025 委托）
 		spec: "2025",

@@ -7,6 +7,7 @@ import { getSortedPosts } from "@utils/content-utils";
 import { url } from "@utils/url-utils";
 import { Icon } from "astro-icon/components";
 import SpecPage from "../components/lab/SpecPage.astro";
+import LabJournal from "../components/lab/LabJournal.astro";
 import { barsSvg, columnsSvg } from "../lab/charts";
 import { formatNumber, formatScore, getExperiences, getLevel, getPillarName, getPillars } from "../lab/experiences";
 import { currentLocaleCode } from "../../shirones/i18n/locales.mjs";
@@ -43,11 +44,11 @@ const numberFmt = new Intl.NumberFormat(lang);
 const dateFmt = new Intl.DateTimeFormat(lang, { dateStyle: "medium" });
 const today = dateFmt.format(new Date());
 
-const level = getLevel(experiences.length);
+const level = getLevel(posts.length);
 const stats = [
-	{ value: `+${numberFmt.format(experiences.length)}`, label: t.landmarks },
+	{ value: numberFmt.format(posts.length), label: t.landmarks },
 	{ value: avg !== null ? formatScore(avg, lang) : "–", label: t.avgScore },
-	{ value: numberFmt.format(posts.length), label: t.posts },
+	{ value: numberFmt.format(experiences.length), label: t.experiences },
 	{ value: numberFmt.format(words), label: t.words },
 ];
 ---
@@ -65,7 +66,13 @@ const stats = [
 
 		<div class="lab-dash__level">
 			<p>
-				<span>{t.level}</span> <strong>{level.name}</strong>
+				<span>
+					{t.level} {level.number}
+				</span>{" "}
+				<strong>{level.name}</strong>
+			</p>
+			<p>
+				<span>{level.note}</span>
 			</p>
 			<div
 				class="lab-dash__progress"
@@ -79,13 +86,16 @@ const stats = [
 			<p class="lab-muted mono">
 				{level.nextName ? (
 					<>
-						{level.remaining} {t.landmarks.split(" ")[0]} {t.nextLevel} <strong>{level.nextName}</strong>
+						{numberFmt.format(posts.length)} / {numberFmt.format(level.target)} {t.landmarks} · {level.remaining}{" "}
+						{t.nextLevel} <strong>{level.nextName}</strong>
 					</>
 				) : (
 					t.maxLevel
 				)}
 			</p>
 		</div>
+
+		<LabJournal />
 
 		<section>
 			<h2>{t.scores}</h2>
@@ -203,7 +213,7 @@ const stats = [
 		display: block;
 		height: 100%;
 		border-radius: 999px;
-		background: var(--primary);
+		background: var(--lab-accent);
 	}
 	.lab-dash__chart {
 		max-width: 560px;

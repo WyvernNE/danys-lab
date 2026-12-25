@@ -5,19 +5,30 @@
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/** Radar des critères de l'Indice confort (3 critères minimum). */
-export function radarSvg(criteria: Record<string, number>, label: string): string {
-	const entries = Object.entries(criteria);
-	if (entries.length < 3) return "";
+const RADAR_SCALES = [10, 25, 50, 100, 250, 500, 1000, 2500];
+
+/**
+ * Radar des caractéristiques. L'échelle grandit avec elles (10, 25, 50…) ;
+ * `before` trace en pointillé la forme d'avant.
+ */
+export function radarSvg(
+	stats: { name: string; value: number }[],
+	before: { name: string; value: number }[],
+	label: string,
+): string {
+	const entries = stats.map((s) => [s.name, s.value] as const);
+	const top = Math.max(...stats.map((s) => s.value));
+	const max = RADAR_SCALES.find((s) => s >= top) ?? top;
 	const size = 260;
 	const c = size / 2;
 	const r = 78;
 	const angle = (i: number) => (Math.PI * 2 * i) / entries.length - Math.PI / 2;
 	const point = (i: number, v: number) => {
 		const a = angle(i);
-		return [c + Math.cos(a) * r * (v / 10), c + Math.sin(a) * r * (v / 10)];
+		return [c + Math.cos(a) * r * (v / max), c + Math.sin(a) * r * (v / max)];
 	};
-	const rings = [2.5, 5, 7.5, 10]
+	const rings = [0.25, 0.5, 0.75, 1]
+		.map((k) => k * max)
 		.map((v) => {
 			const pts = entries.map((_, i) => point(i, v).join(",")).join(" ");
 			return `<polygon points="${pts}" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>`;
@@ -25,25 +36,28 @@ export function radarSvg(criteria: Record<string, number>, label: string): strin
 		.join("");
 	const axes = entries
 		.map((_, i) => {
-			const [x, y] = point(i, 10);
+			const [x, y] = point(i, max);
 			return `<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="var(--outline-variant)" stroke-width="1"/>`;
 		})
 		.join("");
 	const shape = entries.map(([, v], i) => point(i, v).join(",")).join(" ");
+	const ghost = before.some((s) => s.value > 0)
+		? `<polygon points="${before.map((s, i) => point(i, s.value).join(",")).join(" ")}" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-dasharray="4 4"/>`
+		: "";
 	const dots = entries
 		.map(([, v], i) => {
 			const [x, y] = point(i, v);
-			return `<circle cx="${x}" cy="${y}" r="3.5" fill="var(--primary)"/>`;
+			return `<circle cx="${x}" cy="${y}" r="3.5" fill="var(--lab-accent)"/>`;
 		})
 		.join("");
 	const labels = entries
 		.map(([name, v], i) => {
-			const [x, y] = point(i, 12.6);
+			const [x, y] = point(i, max * 1.26);
 			const anchor = Math.abs(x - c) < 4 ? "middle" : x > c ? "start" : "end";
 			return `<text x="${x}" y="${y}" text-anchor="${anchor}" dominant-baseline="middle" class="lab-radar__label">${esc(name)} <tspan class="lab-radar__value">${v}</tspan></text>`;
 		})
 		.join("");
-	return `<svg class="lab-radar" viewBox="-60 0 ${size + 120} ${size}" role="img" aria-label="${esc(label)}">${rings}${axes}<polygon points="${shape}" fill="var(--primary)" fill-opacity="0.18" stroke="var(--primary)" stroke-width="2" stroke-linejoin="round"/>${dots}${labels}</svg>`;
+	return `<svg class="lab-radar" viewBox="-50 18 ${size + 100} ${size - 42}" role="img" aria-label="${esc(`${label} : ${stats.map((s) => `${s.name} ${s.value}`).join(", ")}`)}">${rings}${axes}${ghost}<polygon points="${shape}" fill="var(--lab-accent-fill)" fill-opacity="0.45" stroke="var(--lab-accent)" stroke-width="2" stroke-linejoin="round"/>${dots}${labels}</svg>`;
 }
 
 /** Barres horizontales simples : [{ label, value }]. */

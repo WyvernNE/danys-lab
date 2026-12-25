@@ -1,31 +1,30 @@
 ---
 title: Welcome to the lab
 published: 2026-10-02
-updated: 2026-11-25
-description: "A Romand lost in Bern: how things work here."
+updated: 2026-12-25
+description: "A Romand astray in Bern: how things work here."
 image: ./cover.webp
 tags: [Tech, Announcement]
 pinned: true
 ---
 
-Welcome to **Dany's Lab**, the logbook of a Romand lost in Bern.
+Welcome to **Dany's Lab**, the logbook of a Romand astray in Bern.
 
-The idea: find my landmarks, one experiment at a time. I test, I score, I tweak,
-and I publish the results.
+The idea: take **a thousand steps**, until Bern feels like home.
 
 ## How to read this site
 
-Every post is a **numbered experiment**. At the top: the hypothesis. At the
-bottom: the **verdict**, with a **Comfort Index** out of 10, what I keep or drop,
-and **+1 landmark** on the counter.
+**One post is one step**: something I actually tried. At the top, the
+hypothesis. At the bottom, the **verdict**, with a **Comfort Index** out of 10, then
+what the quest earned me.
 
-Four pillars:
+Three main quests:
 
-- **Drink** — coffee, matcha, cocktails, in the [drinks lab](/danys-lab/en/series/labo-cafe/);
-- **Move** — sport, outings and [events](/danys-lab/en/events/);
-- **Bern** — walks, spots and addresses;
-- **Build** — [projects](/danys-lab/en/projects/), case studies and the backstage of this site.
+- **Food**: coffee, matcha, cocktails, in the [drinks lab](/danys-lab/en/series/labo-cafe/);
+- **Bern**: walks, spots and addresses;
+- **Tech**: tools, projects and the backstage of this site.
 
-The numbers, and my current level, live on the [dashboard](/danys-lab/en/dashboard/).
+And when something happens that fits none of the three, it's a **side quest**.
 
-*A little less lost than yesterday.*
+At each milestone, I get a new title. I'm starting out as **The Stray**. The rest
+happens on my [Status page](/danys-lab/en/dashboard/).

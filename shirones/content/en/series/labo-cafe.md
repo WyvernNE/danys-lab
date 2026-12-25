@@ -3,5 +3,5 @@ title: Food lab
 status: ongoing
 ---
 
-Coffee, matcha, cocktails: every drink is an experiment, tested and rated with
-the Comfort Index. Backed by weights, temperatures and timings.
+Coffee, matcha, cocktails. One drink, one quest. Test, score, Comfort Index.
+Weights, temperatures and timings provided.

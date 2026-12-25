@@ -1,24 +1,24 @@
 {
 	"site": {
-		"subtitle": "A Romand lost in Bern — I test, I score, I tweak.",
+		"subtitle": "A Romand astray in Bern",
 		"bannerSubtitles": [
-			"Here I write about food, Bern and tech: what I test, what works and what fails."
+			"A Romand astray in Bern. Observation in progress."
 		],
-		"bannerTitle": "Hi, I'm Dany."
+		"bannerTitle": "Subject: Dany."
 	},
 	"profile": {
-		"bio": "A Romand lost in Bern. I test, I score, I tweak, until it feels like home."
+		"bio": "Romand astray in Bern. Tests, scores, adjusts. Under observation."
 	},
 	"announcement": {
-		"content": "Welcome to the lab! The site is under construction, recipes are coming little by little.",
+		"content": "The site is under construction. Anomalies are part of the experiment.",
 		"linkText": "View the repository"
 	},
 	"nav": {
 		"laboCafe": "Food lab",
 		"language": "Language",
-		"dashboard": "Numbers",
+		"dashboard": "Status",
 		"events": "Events",
-		"collab": "Work with me"
+		"collab": "Collaborate"
 	},
 	"projects": {
 		"categories": {
@@ -27,13 +27,13 @@
 		},
 		"items": {
 			"danys-lab": {
-				"summary": "This site, and my sandbox: every idea gets tested, scored and tweaked here. Astro, Shirone theme, home-made data.",
+				"summary": "This site. Testing ground: every idea is tested, scored, adjusted. Astro, Shirone theme, home-made data.",
 				"coverAlt": "Preview of the Dany's Lab home page"
 			},
 			"labo-cafe": {
 				"title": "Food lab",
-				"summary": "Coffee, matcha, dishes: recipes rated with the Comfort Index, backed by ratios and timings.",
-				"coverAlt": "Espresso experiment card"
+				"summary": "Coffee, matcha, dishes. Recipes rated with the Comfort Index. Ratios and timings provided.",
+				"coverAlt": "Espresso quest sheet"
 			}
 		}
 	},
@@ -58,19 +58,19 @@
 		"pillars": {
 			"food": {
 				"name": "Food",
-				"description": "Is it worth a taste?"
+				"description": "Objective: identify everyday spots and recipes."
 			},
 			"berne": {
 				"name": "Bern",
-				"description": "How do you feel at home here?"
+				"description": "Objective: feel at home. Estimated duration: unknown."
 			},
 			"tech": {
 				"name": "Tech",
-				"description": "Does it actually help me?"
+				"description": "Objective: build tools that actually get used."
 			}
 		},
 		"experience": {
-			"label": "Experiment",
+			"label": "Quest",
 			"hypothesis": "Hypothesis",
 			"variable": "Variable",
 			"duration": "Duration",
@@ -78,20 +78,36 @@
 			"score": "Comfort Index",
 			"inProgress": "in progress",
 			"versus": "vs",
-			"keep": "Keep",
-			"drop": "Drop",
-			"next": "Next experiment",
-			"signature": "A little less lost than yesterday.",
-			"radar": "Comfort Index breakdown",
-			"landmark": "+1 landmark",
-			"landmarkNumber": "landmark #",
+			"keep": "Loot",
+			"drop": "Discarded",
+			"next": "Next quest",
 			"result": "Result",
-			"approved": "approved",
-			"failed": "failed"
+			"approved": "quest cleared",
+			"failed": "quest failed"
 		},
+		"quest": {
+			"system": "System",
+			"main": "Main quest",
+			"side": "Side quest",
+			"sides": "Side quests",
+			"sideText": "Events observed outside the protocol.",
+			"cleared": "Quest cleared",
+			"failed": "Quest failed, data usable",
+			"active": "Active quest",
+			"step": "step #",
+			"levelUp": "Level up"
+		},
+		"stats": {
+			"gout": "Taste",
+			"orientation": "Orientation",
+			"technique": "Technique",
+			"lien": "Bond",
+			"audace": "Nerve"
+		},
+		"radar": "Stats",
 		"conceptual": {
 			"badge": "Concept project",
-			"note": "A self-initiated study, not commissioned by or affiliated with the brands or places mentioned."
+			"note": "Study carried out without a commission, and with no link to the brands or places mentioned."
 		},
 		"translated": {
 			"note": "Translated from French with AI.",
@@ -119,70 +135,92 @@
 			"verdict": "In one sentence"
 		},
 		"dashboard": {
-			"title": "Dashboard",
-			"subtitle": "The lab in numbers, recomputed on every publish.",
-			"experiences": "experiments",
+			"title": "Status",
+			"subtitle": "Measurements taken on the subject, recomputed on every publish.",
+			"experiences": "scored quests",
 			"posts": "posts",
 			"avgScore": "Average Comfort Index",
 			"words": "words written",
 			"events": "events",
-			"byPillar": "Posts per pillar",
-			"scores": "Comfort Index per experiment",
-			"log": "Experiment log",
+			"byPillar": "Posts per main quest",
+			"scores": "Comfort Index per quest",
+			"log": "Quest log",
 			"colNumber": "#",
-			"colTitle": "Experiment",
-			"colPillar": "Pillar",
+			"colTitle": "Quest",
+			"colPillar": "Main quest",
 			"colScore": "Index",
 			"colDate": "Date",
 			"download": "Download the data (CSV)",
-			"empty": "No data yet: the first experiment is on its way.",
+			"empty": "No data yet. The System is patient.",
 			"updated": "Data as of",
-			"landmarks": "landmarks found",
+			"landmarks": "steps",
 			"level": "Level",
 			"nextLevel": "to",
-			"maxLevel": "Top level reached. Bern has no secrets left."
+			"maxLevel": "1000 steps reached. Objective complete."
 		},
 		"events": {
 			"title": "Events",
-			"subtitle": "Move, drink something good, meet people. In Bern.",
+			"subtitle": "Group observations, in Bern. Drink included in the protocol.",
 			"luma": "See the events on Luma",
 			"soon": "Sign-ups open soon on Luma."
 		},
 		"collab": {
-			"title": "Work with me",
-			"subtitle": "Brands, venues and Bern projects: let's work together.",
+			"title": "Collaborate",
+			"subtitle": "Brands, venues and Bern projects.",
 			"email": "Send an email",
-			"soon": "The contact address is coming soon."
+			"soon": "The contact address will be available soon."
 		},
 		"levels": [
-			"Fresh off the train",
-			"Curious tourist",
-			"Almost Bernese",
-			"Bernese by adoption"
+			"The Stray",
+			"The Tourist",
+			"The New Guy",
+			"The Wanderer",
+			"The Customer",
+			"The Neighbour",
+			"The Regular",
+			"The Romand",
+			"The Familiar Face",
+			"The Guide",
+			"The Local",
+			"Dany"
 		],
+		"levelNotes": [
+			"The subject holds his map upside down. It's a start.",
+			"The subject photographs the Zytglogge. Expected behaviour.",
+			"The subject still takes the wrong tram. The data remains useful.",
+			"The subject moves without GPS. No disappearance reported.",
+			"The subject returns to the same café. Result reproducible.",
+			"People greet the subject. He replies.",
+			"The subject no longer orders. The coffee arrives anyway.",
+			"The subject is identified by his accent. No correction planned.",
+			"The subject is recognised in the street, by several witnesses.",
+			"People ask the subject for directions. He knows them.",
+			"Nobody asks the subject where he's from. Hypothesis: here.",
+			"The term “subject” is no longer required."
+		],
+		"levelShort": "lvl.",
 		"home": {
-			"pillarsLabel": "Sections",
+			"pillarsLabel": "Main quests",
 			"articles": "posts",
-			"journalTitle": "1 pixel = 1 landmark",
-			"journalText": "Each square is a day. The darker it is, the more I published that day.",
+			"journalTitle": "1 pixel = 1 step",
+			"journalText": "One square is one day. The darker it is, the more the subject published.",
 			"all": "All",
-			"journalTotal": "landmarks since",
+			"journalTotal": "steps since",
 			"less": "Less",
 			"more": "More",
 			"latest": "Latest posts",
 			"allPosts": "The whole blog",
 			"dayNone": "nothing that day",
-			"day": "landmark(s)",
+			"day": "step(s)",
 			"article": "post",
-			"statusLabel": "Where I'm at",
+			"statusLabel": "Subject status",
 			"level": "Level",
-			"landmark": "landmark",
-			"landmarks": "landmarks",
+			"landmarks": "steps",
 			"toNext": "{n} more to",
-			"maxLevel": "Top level",
-			"inProgress": "In progress",
+			"maxLevel": "Top level reached",
+			"inProgress": "Active quest",
 			"lastVerdict": "Latest verdict",
-			"firstSoon": "First experiment coming soon.",
+			"firstSoon": "No active quest. The subject is resting.",
 			"dayN": "Day"
 		}
 	}

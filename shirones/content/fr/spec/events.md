@@ -1,17 +1,17 @@
-## Le concept
+## Protocole
 
-Un peu de sport, une bonne boisson, des gens sympas. Pas de chrono, pas de
-performance : le but, c'est de passer un bon moment et de découvrir un coin de
-Berne.
+Du sport, une boisson, des gens. Aucun chronomètre n'est utilisé et aucune performance
+n'est mesurée.
 
-- **Bouger** — une sortie accessible à tous les niveaux ;
-- **Boire** — on finit dans un spot choisi pour l'occasion ;
-- **Rencontrer** — expats, Bernois, curieux : tout le monde est bienvenu.
+1. **Bouger** : une sortie accessible à tous les niveaux.
+2. **Boire** : l'expérience se termine dans un spot choisi pour l'occasion.
+3. **Rencontrer** : expats, Bernois et curieux sont les bienvenus.
 
-Chaque event devient ensuite une expérience sur le site, avec photos, parcours et
-verdict.
+Venir seul est prévu par le protocole. Venir avec un +1 aussi.
 
-## Organiser un event avec moi
+Chaque event peut devenir une quête sur le site, avec photos, parcours et verdict.
 
-Tu tiens un café, un bar, une salle ou une marque de sport ? Accueillir ou
-soutenir un event, c'est par [ici](/danys-lab/collab/).
+## Accueillir un event
+
+Cafés, bars, salles et marques de sport peuvent mettre un terrain d'essai à disposition.
+Les conditions sont sur la page [Collaborer](/danys-lab/collab/).
