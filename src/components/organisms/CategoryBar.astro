@@ -49,7 +49,7 @@ const softCategory = !isHome && !isArchive && postCategory ? postCategory : "";
 	class:list={{ hidden: Astro.url.pathname.startsWith("/categories") || Astro.url.pathname.startsWith("/tags") }}
 >
 	<Card color="var(--card-bg)" radius="l" class="category-bar onload-animation mb-4 p-2" id="category-bar">
-		<div class="category-bar-inner flex gap-2 items-center">
+		<div class="category-bar-inner hide-scrollbar flex gap-2 items-center">
 			<Chip variant="tonal" href={homeUrl} selected={isHome} label={i18n(I18nKey.home)} class="shrink-0">
 				<Icon name="material-symbols:home" class="text-lg" aria-hidden="true" />
 			</Chip>
@@ -72,6 +72,14 @@ const softCategory = !isHome && !isArchive && postCategory ? postCategory : "";
 </nav>
 
 <style lang="stylus">
+	// Téléphone : tout se suit et glisse d'un bloc, archives comprises.
+	@media (max-width: 767px)
+		.category-bar-inner
+			overflow-x: auto
+		.category-bar-list
+			flex: none
+			overflow: visible
+
 	.category-bar__count
 		font-size: 0.7rem
 		font-weight: 600
