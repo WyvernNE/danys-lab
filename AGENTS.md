@@ -34,7 +34,7 @@ dans `node_modules/shirones` : on ne le modifie pas, on le configure.
   Méthode : je teste, je note, j'ajuste. Signature : « +1. »
   Gamification : un article publié = +1 pas et jusqu'à 3 points de
   caractéristiques, donnés par les tags (Sport : Force, Food : Artisanat, Berne : Exploration,
-  Tech : Savoir, Rencontre : Aisance ; `lab.statTags`) ou par le champ `stats` ; seuils dans
+  Tech : Compétences, Rencontre : Aisance ; `lab.statTags`) ou par le champ `stats` ; seuils dans
   `shirones/labConfig.ts`, titres et descriptions dans `lab.levels` / `lab.levelNotes`.
   Vocabulaire : piliers = quêtes principales. Leurs articles (`lab.kinds`, `getKind`) : Food teste une recette, Berne un lieu, Tech un outil,
   « validé » ou « non validé ». Sans tag de pilier = quête annexe (automatique : sport,
