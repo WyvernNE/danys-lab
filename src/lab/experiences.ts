@@ -103,10 +103,20 @@ export async function getStep(post: Post): Promise<number> {
 	return sorted.findIndex((p) => p.id === post.id) + 1;
 }
 
-/** Caractéristiques gagnées avec un article (champ `stats`, sinon +1 dans celle du pilier). */
+/** Nombre maximum de points par article (aussi vérifié pour le champ `stats`). */
+const MAX_GAINS = 3;
+
+/**
+ * Caractéristiques gagnées avec un article : le champ `stats` s'il existe, sinon les tags
+ * (+1 par pilier, +1 par tag de `lab.statTags`), dans l'ordre où ils sont écrits.
+ */
 export function getGains(post: Post): { key: StatKey; name: string; value: number }[] {
-	const pillar = getPillars().find((p) => p.name === getPillarName(post));
-	const gains: Partial<Record<StatKey, number>> = post.data.stats ?? (pillar ? { [pillar.stat]: 1 } : {});
+	const statTags = Object.entries(messages.lab.statTags) as [StatKey, string[]][];
+	const fromTags = (post.data.tags ?? []).map(
+		(tag) => getPillars().find((p) => p.name === tag)?.stat ?? statTags.find(([, tags]) => tags.includes(tag))?.[0],
+	);
+	const unique = [...new Set(fromTags.filter((key) => key !== undefined))].slice(0, MAX_GAINS);
+	const gains: Partial<Record<StatKey, number>> = post.data.stats ?? Object.fromEntries(unique.map((key) => [key, 1]));
 	return labConfig.stats
 		.filter((key) => gains[key])
 		.map((key) => ({ key, name: messages.lab.stats[key], value: gains[key] ?? 0 }));

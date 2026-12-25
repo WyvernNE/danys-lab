@@ -87,7 +87,7 @@ experience:
   keep: "L'infusion de 12 h"
   drop: "Le café moulu trop fin"
   next: "#004 : la même chose avec du thé"
-stats: { gout: 1, audace: 1 } # 3 points au maximum ; sans ce champ : +1 dans celle du pilier
+stats: { artisanat: 1, aisance: 1 } # facultatif, 3 points au maximum ; sinon calculé avec les tags
 sponsor: "Nom du partenaire" # seulement pour un contenu sponsorisé
 conceptual: true # seulement pour une étude de cas non commandée
 ```
@@ -95,8 +95,18 @@ conceptual: true # seulement pour une étude de cas non commandée
 Les liens Luma, Instagram, YouTube et l'email de contact se règlent dans
 `shirones/labConfig.ts`.
 
-Caractéristiques : `gout`, `orientation`, `technique`, `lien`, `audace`. Un article sans
-tag de pilier devient une quête annexe et ne rapporte que son pas, sauf s'il a un champ `stats`.
+Les tags donnent les caractéristiques, +1 chacun et 3 au maximum :
+
+| Tag       | Caractéristique |
+| --------- | --------------- |
+| Sport     | Force           |
+| Food      | Artisanat       |
+| Berne     | Exploration     |
+| Tech      | Savoir          |
+| Rencontre | Aisance         |
+
+Un article sans tag Food, Berne ou Tech devient une quête annexe ; il gagne quand même les
+points de Sport et Rencontre. Le champ `stats` remplace ce calcul si besoin.
 
 ## Un format par pilier
 

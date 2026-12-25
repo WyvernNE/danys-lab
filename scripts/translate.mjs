@@ -262,7 +262,7 @@ const SYSTEM = `You translate the files of a personal website — a blog, a port
 
 Return the translated file between <file> and </file>, with nothing before or after: no notes, no explanations.
 
-Keep everything that is not natural-language prose exactly as it is: front matter keys, dates, numbers, URLs and link targets, image and file paths, slugs and identifiers, HTML, code blocks and inline code, Markdown syntax, directives such as ::github{...}, and emoji. In front matter, translate only the values of title, description, tags, category, defaultCategory, time and difficulty; copy every other line unchanged.
+Keep everything that is not natural-language prose exactly as it is: front matter keys, dates, numbers, URLs and link targets, image and file paths, slugs and identifiers, HTML, code blocks and inline code, Markdown syntax, directives such as ::github{...}, and emoji. In front matter, translate only the values of title, description, tags, category, defaultCategory, time and difficulty; copy every other line unchanged. In English, the tag Rencontre is always Encounter and the tag Sport stays Sport.
 
 Cooklang recipes (.cook): keep every marker with its braces — @ingredient{quantity%unit}, #cookware{}, ~{quantity%unit} — and the lines starting with "== " (section titles: translate the title, keep the == markers), "> " (notes) and "-- " (comments). Translate ingredient and cookware names and the prose. A unit may become its usual equivalent in the target language ("c. à café" → "tsp"), but never change a number, and keep the timer units s, min and h as they are. A multi-word name is directly followed by its braces: @oat milk{180%ml}.
 
