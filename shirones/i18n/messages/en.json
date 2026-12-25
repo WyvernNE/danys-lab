@@ -120,11 +120,11 @@
 			"usable": "The data remains usable."
 		},
 		"stats": {
-			"force": "Strength",
-			"artisanat": "Crafting",
 			"exploration": "Exploration",
-			"savoir": "Knowledge",
-			"aisance": "Ease"
+			"competences": "Skills",
+			"aisance": "Ease",
+			"force": "Strength",
+			"artisanat": "Crafting"
 		},
 		"statTags": {
 			"force": [

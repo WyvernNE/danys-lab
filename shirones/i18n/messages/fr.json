@@ -120,11 +120,11 @@
 			"usable": "Les données restent exploitables."
 		},
 		"stats": {
-			"force": "Force",
-			"artisanat": "Artisanat",
 			"exploration": "Exploration",
-			"savoir": "Savoir",
-			"aisance": "Aisance"
+			"competences": "Compétences",
+			"aisance": "Aisance",
+			"force": "Force",
+			"artisanat": "Artisanat"
 		},
 		"statTags": {
 			"force": [
