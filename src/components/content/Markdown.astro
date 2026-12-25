@@ -12,8 +12,18 @@
  * - Berne : le « Carnet d'adresses » Google Maps en fin d'article (champ `places`) ;
  * - Food : le script du sélecteur de portions des recettes (voir integrations/cooklang.mjs).
  */
-import { findExperienceByPath, findPostByPath, formatNumber, formatScore, getCriteria } from "../../lab/experiences";
-import { radarSvg } from "../../lab/charts";
+import {
+	findExperienceByPath,
+	findPostByPath,
+	formatNumber,
+	formatScore,
+	getCriteria,
+	getGains,
+	getLevelUp,
+	getPillarName,
+	getStep,
+} from "../../lab/experiences";
+import { barsSvg } from "../../lab/charts";
 import { currentLocaleCode, DEFAULT_LOCALE, localeBase } from "../../../shirones/i18n/locales.mjs";
 import { messages } from "../../../shirones/i18n/messages.mjs";
 
@@ -26,7 +36,19 @@ const lang = currentLocaleCode();
 const t = messages.lab;
 const post = await findPostByPath(Astro.url.pathname);
 const exp = post?.data.experience ? await findExperienceByPath(Astro.url.pathname) : null;
-const radar = exp ? radarSvg(getCriteria(exp.data), t.experience.radar) : "";
+const criteria = exp
+	? barsSvg(
+			Object.entries(getCriteria(exp.data)).map(([label, value]) => ({ label, value })),
+			10,
+		)
+	: "";
+// Message du Système, en fin de chaque article : pas, caractéristiques, niveau.
+const step = post ? await getStep(post) : 0;
+const gains = post ? getGains(post) : [];
+const levelUp = getLevelUp(step);
+const pillarName = post ? getPillarName(post) : null;
+const questState =
+	exp && !exp.data.result ? t.quest.active : exp?.data.result === "failed" ? t.quest.failed : t.quest.cleared;
 const tool = post?.data.tool;
 const places = post?.data.places ?? [];
 const placeQuery = (p: { name: string; address?: string | null }) => p.address || p.name;
@@ -243,7 +265,7 @@ const delta =
 			)}
 			{delta && <span class="lab-exp__delta">({delta})</span>}
 		</p>
-		{radar && <div class="lab-exp__radar" set:html={radar} />}
+		{criteria && <div class="lab-exp__criteria" set:html={criteria} />}
 		<dl class="lab-exp__grid">
 			{exp.data.keep && (
 				<>
@@ -264,14 +286,27 @@ const delta =
 				</>
 			)}
 		</dl>
-		<p class="lab-exp__landmark">
-			<span class="lab-exp__chip">{t.experience.landmark}</span>
-			<span>
-				{t.experience.landmarkNumber}
-				{exp.landmark}
-			</span>
+	</section>
+)}
+
+{post && (
+	<section class="lab-exp lab-exp--verdict lab-system" lang={lang} aria-label={t.quest.system}>
+		<p class="lab-exp__title">[{t.quest.system}]</p>
+		<p>
+			{questState} · {pillarName ? `${t.quest.main} ${pillarName}` : t.quest.side}
 		</p>
-		<p class="lab-exp__signature">{t.experience.signature}</p>
+		<p class="lab-system__gains">
+			<span class="lab-exp__chip">+1</span>
+			<span>{`${t.quest.step} ${step}`}</span>
+			{gains.map((g) => (
+				<span>{`${g.name} +${g.value}`}</span>
+			))}
+		</p>
+		{levelUp && (
+			<p>
+				{t.quest.levelUp} : <strong>{levelUp.name}</strong>. {levelUp.note}
+			</p>
+		)}
 	</section>
 )}
 
@@ -319,21 +354,21 @@ const delta =
 	}
 	/* Fiche technique en tête d'article : bloc sombre, façon datasheet. */
 	.lab-exp:not(.lab-exp--verdict) {
-		background: var(--inverse-surface, #2b1a12);
-		color: var(--inverse-on-surface, #f6e7d8);
+		background: var(--inverse-surface, #0f1b4c);
+		color: var(--inverse-on-surface, #eef4ff);
 	}
 	.lab-exp:not(.lab-exp--verdict) .lab-exp__title {
-		color: var(--inverse-primary, #e0b98f);
+		color: var(--inverse-primary, #b9c8ff);
 	}
 	.lab-exp:not(.lab-exp--verdict) .lab-exp__grid dt {
-		color: color-mix(in oklab, var(--inverse-on-surface, #f6e7d8) 70%, transparent);
+		color: color-mix(in oklab, var(--inverse-on-surface, #eef4ff) 70%, transparent);
 	}
 	.lab-exp__result {
 		padding: 0.05rem 0.55rem;
 		border-radius: 999px;
 		font-weight: 700;
-		background: var(--inverse-primary, #e0b98f);
-		color: var(--inverse-surface, #2b1a12);
+		background: var(--inverse-primary, #b9c8ff);
+		color: var(--inverse-surface, #0f1b4c);
 	}
 	.lab-exp__result--failed {
 		background: transparent;
@@ -389,29 +424,26 @@ const delta =
 	.lab-exp__delta {
 		color: var(--on-surface-variant);
 	}
-	.lab-exp__radar {
-		max-width: 340px;
-		margin: 0 auto 0.75rem;
+	.lab-exp__criteria {
+		max-width: 460px;
+		margin: 0 0 0.75rem;
 	}
-	.lab-radar {
+	.lab-exp__criteria .lab-chart {
 		width: 100%;
 		height: auto;
-		overflow: visible;
 	}
-	.lab-radar__label {
-		font-size: 11px;
-		fill: var(--on-surface-variant);
+	.lab-exp__criteria text {
+		font-size: 13px;
+		fill: var(--on-surface);
 	}
-	.lab-radar__value {
-		font-weight: 700;
-		fill: var(--primary);
+	.lab-system p {
+		margin: 0 0 0.4rem;
 	}
-	.lab-exp__landmark {
+	.lab-system__gains {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.6rem;
-		margin: 1rem 0 0;
-		color: var(--on-surface-variant);
+		gap: 0.4rem 0.9rem;
 	}
 	.lab-exp__chip {
 		padding: 0.15rem 0.6rem;
@@ -419,11 +451,6 @@ const delta =
 		background: var(--primary);
 		color: var(--on-primary);
 		font-weight: 700;
-	}
-	.lab-exp__signature {
-		margin: 0.6rem 0 0;
-		font-weight: 700;
-		font-style: italic;
 	}
 	/* Clin d'œil : 改善 (kaizen), en tampon discret. */
 	.lab-stamp {
@@ -506,13 +533,13 @@ const delta =
 	}
 	.lab-tool__list li::before {
 		content: "+ ";
-		color: var(--inverse-primary, #e0b98f);
+		color: var(--inverse-primary, #b9c8ff);
 	}
 	.lab-tool__list--cons li::before {
 		content: "− ";
 	}
 	.lab-tool a {
-		color: var(--inverse-primary, #e0b98f);
+		color: var(--inverse-primary, #b9c8ff);
 	}
 
 	/* ── Berne : carnet d'adresses ── */

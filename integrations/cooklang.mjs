@@ -39,6 +39,7 @@ const PASSTHROUGH = [
 	"lang",
 	"sponsor",
 	"experience",
+	"stats",
 	"conceptual",
 ];
 

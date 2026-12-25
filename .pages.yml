@@ -76,7 +76,7 @@ content:
           - { name: variable, label: Variable, type: string }
           - { name: duration, label: Durée, type: string }
           - name: criteria
-            label: Critères de l'Indice confort (notes sur 10, 3 minimum pour le radar)
+            label: Critères de l'Indice confort (notes sur 10)
             type: object
             list: true
             fields:
@@ -86,6 +86,15 @@ content:
           - { name: keep, label: On garde, type: string }
           - { name: drop, label: On jette, type: string }
           - { name: next, label: Expérience suivante, type: string }
+      - name: stats
+        label: "Caractéristiques gagnées (3 points au maximum ; vide : +1 dans celle du pilier)"
+        type: object
+        fields:
+          - { name: gout, label: Goût, type: number }
+          - { name: orientation, label: Orientation, type: number }
+          - { name: technique, label: Technique, type: number }
+          - { name: lien, label: Lien, type: number }
+          - { name: audace, label: Audace, type: number }
       - name: sponsor
         label: Partenaire (contenu sponsorisé)
         type: string
@@ -149,7 +158,7 @@ content:
           - { name: variable, label: Variable, type: string }
           - { name: duration, label: Durée, type: string }
           - name: criteria
-            label: Critères de l'Indice confort (notes sur 10, 3 minimum pour le radar)
+            label: Critères de l'Indice confort (notes sur 10)
             type: object
             list: true
             fields:
@@ -159,6 +168,15 @@ content:
           - { name: keep, label: On garde, type: string }
           - { name: drop, label: On jette, type: string }
           - { name: next, label: Expérience suivante, type: string }
+      - name: stats
+        label: "Caractéristiques gagnées (3 points au maximum ; vide : +1 dans celle du pilier)"
+        type: object
+        fields:
+          - { name: gout, label: Goût, type: number }
+          - { name: orientation, label: Orientation, type: number }
+          - { name: technique, label: Technique, type: number }
+          - { name: lien, label: Lien, type: number }
+          - { name: audace, label: Audace, type: number }
       - name: sponsor
         label: Partenaire (contenu sponsorisé)
         type: string

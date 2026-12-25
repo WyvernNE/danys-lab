@@ -5,7 +5,7 @@
 import type { CollectionEntry } from "astro:content";
 import { getSortedPosts } from "@utils/content-utils";
 import { getPostUrl } from "@utils/url-utils";
-import { labConfig } from "../../shirones/labConfig";
+import { labConfig, type StatKey } from "../../shirones/labConfig";
 import { messages } from "../../shirones/i18n/messages.mjs";
 
 type Post = CollectionEntry<"posts">;
@@ -21,8 +21,6 @@ export interface Experience {
 	previous: { number: number; score: number } | null;
 	/** Écart avec l'expérience précédente du même pilier. */
 	delta: number | null;
-	/** Numéro du repère gagné (1 = première expérience publiée). */
-	landmark: number;
 }
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
@@ -47,14 +45,14 @@ export async function getExperiences(): Promise<Experience[]> {
 	const posts = (await getSortedPosts()).filter((p) => p.data.experience);
 	const sorted = posts.sort((a, b) => a.data.experience!.number - b.data.experience!.number);
 	const lastByPillar = new Map<string, { number: number; score: number }>();
-	return sorted.map((post, index) => {
+	return sorted.map((post) => {
 		const data = post.data.experience!;
 		const score = computeScore(data);
 		const pillar = getPillarName(post) ?? "";
 		const previous = lastByPillar.get(pillar) ?? null;
 		const delta = previous && score !== null ? round1(score - previous.score) : null;
 		if (score !== null) lastByPillar.set(pillar, { number: data.number, score });
-		return { post, url: getPostUrl(post), data, score, previous, delta, landmark: index + 1 };
+		return { post, url: getPostUrl(post), data, score, previous, delta };
 	});
 }
 
@@ -97,20 +95,53 @@ export function getPillars() {
 	return labConfig.pillars.map((p) => ({ ...p, ...texts[p.key] }));
 }
 
-/** Niveau atteint pour un nombre de repères, et progression vers le suivant. */
+/** Numéro du pas d'un article : sa place dans l'ordre de publication (1 = le premier). */
+export async function getStep(post: Post): Promise<number> {
+	const sorted = [...(await getSortedPosts())].sort(
+		(a, b) => a.data.published.getTime() - b.data.published.getTime() || a.id.localeCompare(b.id),
+	);
+	return sorted.findIndex((p) => p.id === post.id) + 1;
+}
+
+/** Caractéristiques gagnées avec un article (champ `stats`, sinon +1 dans celle du pilier). */
+export function getGains(post: Post): { key: StatKey; name: string; value: number }[] {
+	const pillar = getPillars().find((p) => p.name === getPillarName(post));
+	const gains: Partial<Record<StatKey, number>> = post.data.stats ?? (pillar ? { [pillar.stat]: 1 } : {});
+	return labConfig.stats
+		.filter((key) => gains[key])
+		.map((key) => ({ key, name: messages.lab.stats[key], value: gains[key] ?? 0 }));
+}
+
+/** Total des caractéristiques pour une liste d'articles, dans l'ordre du radar. */
+export function getStats(posts: Post[]) {
+	return labConfig.stats.map((key) => ({
+		name: messages.lab.stats[key],
+		value: posts.flatMap(getGains).reduce((sum, g) => sum + (g.key === key ? g.value : 0), 0),
+	}));
+}
+
+/** Niveau gagné exactement à ce pas (ou null). */
+export const getLevelUp = (step: number) =>
+	step > 0 && (labConfig.levels as readonly number[]).includes(step) ? getLevel(step) : null;
+
+/** Niveau atteint pour un nombre de pas, et progression vers le suivant. */
 export function getLevel(landmarks: number) {
 	const names = messages.lab.levels as string[];
+	const notes = messages.lab.levelNotes as string[];
 	const thresholds = labConfig.levels as readonly number[];
 	let index = 0;
 	thresholds.forEach((t, i) => {
 		if (landmarks >= t) index = i;
 	});
 	const next = index + 1 < thresholds.length ? thresholds[index + 1] : null;
-	const from = thresholds[index];
 	return {
+		number: index + 1,
 		name: names[index] ?? "",
+		note: notes[index] ?? "",
 		nextName: next !== null ? (names[index + 1] ?? "") : null,
 		remaining: next !== null ? next - landmarks : 0,
-		progress: next !== null ? (landmarks - from) / (next - from) : 1,
+		/** Seuil affiché dans la barre : celui du prochain niveau. */
+		target: next ?? thresholds[index],
+		progress: next !== null ? landmarks / next : 1,
 	};
 }

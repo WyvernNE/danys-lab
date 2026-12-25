@@ -3,5 +3,5 @@ title: Food lab
 status: ongoing
 ---
 
-Café, matcha, cocktails : chaque boisson est une expérience, testée et notée avec
-l'Indice confort. Grammages, températures et temps à l'appui.
+Café, matcha, cocktails. Une boisson, une quête. Test, note, Indice confort.
+Grammages, températures et temps fournis.
