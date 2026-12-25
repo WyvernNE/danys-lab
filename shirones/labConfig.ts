@@ -28,15 +28,22 @@ export const labConfig = {
 	 * la catégorie d'un article doit porter le nom traduit du pilier.
 	 */
 	pillars: [
-		{ key: "food", icon: "lab-cafe" },
-		{ key: "berne", icon: "lab-berne" },
-		{ key: "tech", icon: "material-symbols:code-rounded" },
+		{ key: "food", icon: "lab-cafe", stat: "gout" },
+		{ key: "berne", icon: "lab-berne", stat: "orientation" },
+		{ key: "tech", icon: "material-symbols:code-rounded", stat: "technique" },
 	],
 	/**
-	 * Gamification : chaque expérience publiée = +1 repère. Seuils (en repères)
-	 * des niveaux ; leurs noms sont dans `lab.levels` des messages, même ordre.
+	 * Caractéristiques du personnage, dans l'ordre du radar. Chaque article en rapporte
+	 * 1 à 3 points (champ `stats`) ; sans ce champ : +1 dans la `stat` de son pilier.
 	 */
-	levels: [0, 5, 15, 30],
+	stats: ["gout", "orientation", "technique", "lien", "audace"],
+	/**
+	 * Gamification : chaque article publié = +1 pas (1000 = dernier seuil).
+	 * Seuils (en pas) des niveaux ; leurs noms et descriptions sont dans `lab.levels`
+	 * et `lab.levelNotes` des messages, même ordre.
+	 */
+	levels: [0, 10, 25, 50, 75, 100, 125, 175, 200, 250, 500, 1000],
 } as const;
 
+export type StatKey = (typeof labConfig.stats)[number];
 export type PillarKey = (typeof labConfig.pillars)[number]["key"];

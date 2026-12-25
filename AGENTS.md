@@ -30,9 +30,20 @@ dans `node_modules/shirones` : on ne le modifie pas, on le configure.
 
 ## Le labo (surcouche Dany's Lab)
 
-- Positionnement : « Un Neuchâtelois perdu à Berne » (EN : « A Romand lost in Bern »).
-  Méthode : je teste, je note, j'ajuste. Signature : « Un peu moins perdu qu'hier. »
-  Gamification : chaque expérience = +1 repère ; niveaux dans `shirones/labConfig.ts`.
+- Positionnement : « Un Neuchâtelois égaré à Berne » (EN : « A Romand astray in Bern »).
+  Méthode : je teste, je note, j'ajuste. Signature : « +1. »
+  Gamification : un article publié = +1 pas et 1 à 3 points de
+  caractéristiques (champ `stats`, sinon +1 dans celle du pilier) ; seuils dans
+  `shirones/labConfig.ts`, titres et descriptions dans `lab.levels` / `lab.levelNotes`.
+  Vocabulaire : article = quête ; piliers = quêtes principales ; sans tag de pilier = quête
+  annexe (automatique). Deux voix : les articles sont écrits par Dany, en « je » ; tout le
+  reste (interface, pages À propos, Events, Collaborer, Statut) est rédigé par le « Système » :
+  neutre et scientifique, un laborantin qui observe « le sujet ». Phrases complètes,
+  troisième personne, sans « je », sans point d'exclamation ni emoji. Une pointe d'humour
+  pince-sans-rire de temps en temps, jamais aux dépens du lecteur ni dans les engagements
+  envers les marques. Aucun nom ni visuel d'une œuvre existante.
+- Couleurs : bleu royal (`themeColor.hue` dans `siteConfig.ts`) ; le cyan (`--lab-accent`) est
+  réservé à la progression du sujet. Images : palette `C` de `scripts/generate-images.mjs`.
 - Règles de design « Cozy · Simple · Opti » (internes, pas un slogan). Charte minimaliste et un peu geek : pas d'effets décoratifs (machine à écrire, carrousel,
   vagues, sélecteurs de couleurs) ; seul décor admis : le papier quadrillé très léger.
   Le côté « riche » est réservé aux données (fiches techniques, graphiques).
@@ -42,10 +53,11 @@ dans `node_modules/shirones` : on ne le modifie pas, on le configure.
   `recipes.defaultTag` automatiquement. Liste et icônes : `shirones/labConfig.ts` ;
   textes : `lab.pillars` des messages. Le menu les lie aux archives filtrées (`/archive/?tag=…`).
 - Accueil (page 1) : `src/components/organisms/PostPage.astro` ajoute
-  `src/components/lab/LabHome.astro` (carte Niveau de repères + carte « En cours », tuiles des
-  piliers, journal en pixels filtrable en CSS) avant la liste du thème (3 articles).
+  `src/components/lab/LabHome.astro` (fiche de personnage avec radar + carte « Quête en cours », tuiles des
+  piliers) avant la liste du thème (3 articles).
   « En cours » = l'expérience publiée la plus récente sans `experience.result`, sinon le
-  dernier verdict (`approved` / `failed`). Le journal couvre au plus `JOURNAL_MONTHS` (3) mois.
+  dernier verdict (`approved` / `failed`). Le journal en pixels
+  (`LabJournal.astro`, page Statut) couvre au plus `JOURNAL_MONTHS` (3) mois.
 - Style « labo » global (papier quadrillé léger, `--lab-mono` pour les chiffres, bannière
   d'accueil plus basse, barre de catégories cachée sur l'accueil) : bloc `<style>` de
   `shirones/config/FooterConfig.html`.
@@ -53,7 +65,7 @@ dans `node_modules/shirones` : on ne le modifie pas, on le configure.
   pas de nombre de mots, ligne de fiche technique sous le résumé des expériences.
 - Liens (Luma, Instagram, YouTube, email) : `shirones/labConfig.ts`. Vide = masqué.
 - Champs d'en-tête ajoutés aux articles et recettes (`src/content.config.ts`) :
-  `experience` (bloc « Expérience #… » + « Verdict » avec Indice confort et radar),
+  `experience` (bloc « Expérience #… » + « Verdict » avec Indice confort et barres),
   `sponsor` (mention « Collaboration commerciale », obligatoire pour tout contenu
   sponsorisé), `conceptual` (badge « Projet conceptuel »).
 - Rendu de ces blocs : surcharge `src/components/content/Markdown.astro` (retrouve

@@ -60,9 +60,9 @@ sujet au maximum, par exemple `tags: [Food, Matcha]`. Un article peut appartenir
 piliers. Le menu et les tuiles de l'accueil mènent aux archives filtrées par ce tag.
 Les recettes reçoivent le tag Food automatiquement.
 
-L'accueil affiche, dans l'ordre : ton niveau de repères et l'expérience en cours, les tuiles des
-piliers, le journal en pixels (1 case = 1 jour, recalculé à chaque publication) et les
-3 derniers articles. Noms, icônes et textes des piliers : `shirones/labConfig.ts` et
+L'accueil affiche, dans l'ordre : ta fiche de personnage (niveau, pas, radar), la quête en
+cours, les tuiles des piliers et les 3 derniers articles. Le journal en pixels (1 case =
+1 jour) est sur la page Statut. Noms, icônes et textes des piliers : `shirones/labConfig.ts` et
 `lab.pillars` dans `shirones/i18n/messages/`.
 
 ## Écrire une expérience
@@ -79,7 +79,7 @@ experience:
   hypothesis: "Un cold brew de 12 h est plus doux qu'un espresso allongé."
   variable: "Le temps d'infusion"
   duration: "2 semaines"
-  criteria: # notes sur 10 ; 3 critères minimum pour le radar
+  criteria: # notes sur 10
     - { name: Goût, score: 8 }
     - { name: Effort, score: 9 }
     - { name: Prix, score: 7 }
@@ -87,12 +87,16 @@ experience:
   keep: "L'infusion de 12 h"
   drop: "Le café moulu trop fin"
   next: "#004 : la même chose avec du thé"
+stats: { gout: 1, audace: 1 } # 3 points au maximum ; sans ce champ : +1 dans celle du pilier
 sponsor: "Nom du partenaire" # seulement pour un contenu sponsorisé
 conceptual: true # seulement pour une étude de cas non commandée
 ```
 
 Les liens Luma, Instagram, YouTube et l'email de contact se règlent dans
 `shirones/labConfig.ts`.
+
+Caractéristiques : `gout`, `orientation`, `technique`, `lien`, `audace`. Un article sans
+tag de pilier devient une quête annexe et ne rapporte que son pas, sauf s'il a un champ `stats`.
 
 ## Un format par pilier
 

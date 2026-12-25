@@ -58,6 +58,22 @@ const posts = defineCollection({
 					})
 					.optional(),
 			),
+			// Caractéristiques gagnées : { orientation: 1, lien: 1 }, 3 points au maximum.
+			// Pages CMS peut laisser des champs vides : on les retire.
+			stats: z.preprocess(
+				(v) => {
+					if (!v || typeof v !== "object") return undefined;
+					const filled = Object.entries(v).filter(([, n]) => n);
+					return filled.length ? Object.fromEntries(filled) : undefined;
+				},
+				z
+					.partialRecord(z.enum(labConfig.stats), z.number().int().positive())
+					.refine(
+						(s) => Object.values(s).reduce((a, n) => a + (n ?? 0), 0) <= 3,
+						"stats : 3 points au maximum par article",
+					)
+					.optional(),
+			),
 			// Berne (blog) : adresses partagées depuis Google Maps, en « carnet d'adresses »
 			// en fin d'article. Pages CMS peut écrire des entrées vides : on les retire.
 			places: z.preprocess(
@@ -102,7 +118,7 @@ const posts = defineCollection({
 			...data,
 			// Les piliers sont des tags. Le thème, lui, affiche une catégorie : on lui donne
 			// le premier tag de pilier, pour ne jamais voir « Sans catégorie ».
-			category: data.category || (data.tags ?? []).find((tag) => pillarNames.includes(tag)) || data.category,
+			category: data.category || (data.tags ?? []).find((tag) => pillarNames.includes(tag)) || messages.lab.quest.side,
 		})),
 });
 
