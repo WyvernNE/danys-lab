@@ -42,8 +42,10 @@ dans `node_modules/shirones` : on ne le modifie pas, on le configure.
   troisième personne, sans « je », sans point d'exclamation ni emoji. Une pointe d'humour
   pince-sans-rire de temps en temps, jamais aux dépens du lecteur ni dans les engagements
   envers les marques. Aucun nom ni visuel d'une œuvre existante.
-- Couleurs : bleu royal (`themeColor.hue` dans `siteConfig.ts`) ; le cyan (`--lab-accent`) est
-  réservé à la progression du sujet. Images : palette `C` de `scripts/generate-images.mjs`.
+- Couleurs : palette « Cobalt sky » (cobalt #0047AB, marine #000080, ciel #82C8E5, ardoise
+  #6D8196), clair et sombre, dans le bloc `<style>` de `FooterConfig.html` (elle remplace les
+  couleurs calculées par le thème). `--lab-accent` : progression du sujet. Le ciel est trop pâle
+  pour du texte ou un trait sur fond blanc. Images : palette `C` de `scripts/generate-images.mjs`.
 - Règles de design « Cozy · Simple · Opti » (internes, pas un slogan). Charte minimaliste et un peu geek : pas d'effets décoratifs (machine à écrire, carrousel,
   vagues, sélecteurs de couleurs) ; seul décor admis : le papier quadrillé très léger.
   Le côté « riche » est réservé aux données (fiches techniques, graphiques).

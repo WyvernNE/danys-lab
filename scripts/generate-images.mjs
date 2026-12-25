@@ -22,12 +22,12 @@ const C = {
 	matchaLight: "#b5cc85",
 	oat: "#efe3cf",
 	// Charte du labo : bleu royal, une pointe de cyan.
-	navy: "#0f1b4c",
-	royal: "#2f55d4",
-	sky: "#5b8def",
-	cyan: "#4fd8f0",
-	ice: "#eef4ff",
-	mist: "#d6e2fb",
+	navy: "#000080",
+	royal: "#0047ab",
+	sky: "#82c8e5",
+	cyan: "#82c8e5",
+	ice: "#f3f8fb",
+	mist: "#d3e1ea",
 };
 const SANS = "DejaVu Sans, Liberation Sans, Arial, sans-serif";
 
@@ -101,7 +101,7 @@ const logoDark = logo(C.ice, C.royal, C.sky);
 // ── Bannière ──────────────────────────────────────────────────────────────
 function banner(w, h) {
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-		${gradientBg(w, h, C.navy, C.royal, C.sky)}
+		${gradientBg(w, h, C.navy, C.royal, C.royal)}
 		${grid(w, h, 26, 7)}
 	</svg>`;
 }
@@ -109,7 +109,7 @@ function banner(w, h) {
 // ── Couverture : Bienvenue au labo (fiole + tasse) ────────────────────────
 function coverWelcome(w = 1600, h = 900) {
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-		${gradientBg(w, h, C.navy, C.royal, C.sky)}
+		${gradientBg(w, h, C.navy, C.royal, C.royal)}
 		${grid(w, h, 22, 11)}
 		<!-- Fiole d'Erlenmeyer remplie de café -->
 		<g transform="translate(780 180)">
@@ -135,7 +135,7 @@ function coverWelcome(w = 1600, h = 900) {
 // ── Couverture : Espresso (tasse vue de côté + crema) ─────────────────────
 function coverEspresso(w = 1600, h = 900) {
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-		${gradientBg(w, h, C.navy, C.royal, C.sky)}
+		${gradientBg(w, h, C.navy, C.royal, C.royal)}
 		${grid(w, h, 18, 23)}
 		<g transform="translate(650 290)">
 			<!-- Soucoupe -->
@@ -200,7 +200,7 @@ function coverMatcha(w = 1600, h = 900) {
 // ── Couverture projet : Dany's Lab (fenêtre de navigateur) ────────────────
 function coverProjectSite(w = 1600, h = 900) {
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-		${gradientBg(w, h, C.navy, C.royal, C.sky)}
+		${gradientBg(w, h, C.navy, C.royal, C.royal)}
 		${grid(w, h, 20, 31)}
 		<g transform="translate(220 130)">
 			<rect width="1160" height="660" rx="36" fill="${C.ice}"/>
@@ -238,7 +238,7 @@ function coverProjectRecipes(w = 1600, h = 900) {
 			(_, i) => `<rect x="${x}" y="${y + i * 42}" width="${300 - (i % 3) * 50}" height="14" rx="7" fill="${C.latte}"/>`,
 		).join("");
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-		${gradientBg(w, h, C.navy, C.royal, C.sky)}
+		${gradientBg(w, h, C.navy, C.royal, C.royal)}
 		${grid(w, h, 26, 47)}
 		<!-- Fiches empilées -->
 		<g transform="translate(520 150) rotate(-7)">
@@ -263,7 +263,7 @@ function coverProjectRecipes(w = 1600, h = 900) {
 // ── Image de partage (réseaux sociaux) 1200×630 ───────────────────────────
 function ogImage(w = 1200, h = 630) {
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-		${gradientBg(w, h, C.navy, C.royal, C.sky)}
+		${gradientBg(w, h, C.navy, C.royal, C.royal)}
 		${grid(w, h, 20, 59)}
 		<g transform="translate(90 155) scale(0.62)">${logoLight.replace(/<\/?svg[^>]*>/g, "")}</g>
 		<text x="460" y="300" font-family="${SANS}" font-weight="700" font-size="104" fill="${C.ice}">Dany’s Lab</text>

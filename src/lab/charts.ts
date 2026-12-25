@@ -57,7 +57,7 @@ export function radarSvg(
 			return `<text x="${x}" y="${y}" text-anchor="${anchor}" dominant-baseline="middle" class="lab-radar__label">${esc(name)} <tspan class="lab-radar__value">${v}</tspan></text>`;
 		})
 		.join("");
-	return `<svg class="lab-radar" viewBox="-50 18 ${size + 100} ${size - 42}" role="img" aria-label="${esc(`${label} : ${stats.map((s) => `${s.name} ${s.value}`).join(", ")}`)}">${rings}${axes}${ghost}<polygon points="${shape}" fill="var(--lab-accent)" fill-opacity="0.18" stroke="var(--lab-accent)" stroke-width="2" stroke-linejoin="round"/>${dots}${labels}</svg>`;
+	return `<svg class="lab-radar" viewBox="-50 18 ${size + 100} ${size - 42}" role="img" aria-label="${esc(`${label} : ${stats.map((s) => `${s.name} ${s.value}`).join(", ")}`)}">${rings}${axes}${ghost}<polygon points="${shape}" fill="var(--lab-accent-fill)" fill-opacity="0.45" stroke="var(--lab-accent)" stroke-width="2" stroke-linejoin="round"/>${dots}${labels}</svg>`;
 }
 
 /** Barres horizontales simples : [{ label, value }]. */

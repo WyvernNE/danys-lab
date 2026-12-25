@@ -13,10 +13,75 @@
 	:root {
 		--lab-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
 		--lab-grid: color-mix(in oklab, var(--primary) 7%, transparent);
-		/* Cyan : réservé à la progression du sujet (barre de pas, radar). */
-		--lab-accent: #0e9fc4;
+		/* Progression du sujet (barre de pas, radar) : trait cobalt, remplissage ciel. */
+		--lab-accent: #0047ab;
+		--lab-accent-fill: #82c8e5;
 	}
-	:root.dark, .dark { --lab-accent: #4fd8f0; }
+	.dark { --lab-accent: #82c8e5; }
+	/* Palette « Cobalt sky » : cobalt #0047AB, marine #000080, ciel #82C8E5, ardoise #6D8196.
+	   Remplace les couleurs calculées par le thème (posées en style sur <html>). */
+	html:root {
+		--mc-primary: #0047ab !important;
+		--mc-on-primary: #ffffff !important;
+		--mc-primary-container: #82c8e5 !important;
+		--mc-on-primary-container: #00004d !important;
+		--mc-primary-dim: #003a8c !important;
+		--mc-inverse-primary: #82c8e5 !important;
+		--mc-secondary: #566a80 !important;
+		--mc-on-secondary: #ffffff !important;
+		--mc-secondary-container: #d3eaf5 !important;
+		--mc-on-secondary-container: #000080 !important;
+		--mc-tertiary: #000080 !important;
+		--mc-on-tertiary: #ffffff !important;
+		--mc-tertiary-container: #cfe9f5 !important;
+		--mc-on-tertiary-container: #000080 !important;
+		--mc-surface: #f7fafc !important;
+		--mc-surface-bright: #ffffff !important;
+		--mc-surface-container-lowest: #ffffff !important;
+		--mc-surface-container-low: #f3f8fb !important;
+		--mc-surface-container: #eaf2f7 !important;
+		--mc-surface-container-high: #dfeaf1 !important;
+		--mc-surface-container-highest: #d3e1ea !important;
+		--mc-surface-variant: #d3e1ea !important;
+		--mc-on-surface: #0b1233 !important;
+		--mc-on-surface-variant: #52657a !important;
+		--mc-outline: #6d8196 !important;
+		--mc-outline-variant: #b4c1cd !important;
+		--mc-inverse-surface: #000080 !important;
+		--mc-inverse-on-surface: #e8f4fa !important;
+		--mc-surface-tint: #0047ab !important;
+	}
+	html:root.dark {
+		--mc-primary: #82c8e5 !important;
+		--mc-on-primary: #00004d !important;
+		--mc-primary-container: #0047ab !important;
+		--mc-on-primary-container: #e3f4fb !important;
+		--mc-primary-dim: #6bb8d8 !important;
+		--mc-inverse-primary: #0047ab !important;
+		--mc-secondary: #a9bac9 !important;
+		--mc-on-secondary: #0b1233 !important;
+		--mc-secondary-container: #123a80 !important;
+		--mc-on-secondary-container: #d3eaf5 !important;
+		--mc-tertiary: #82c8e5 !important;
+		--mc-on-tertiary: #00004d !important;
+		--mc-tertiary-container: #0f2f78 !important;
+		--mc-on-tertiary-container: #d3eaf5 !important;
+		--mc-surface: #05083a !important;
+		--mc-surface-bright: #1a2168 !important;
+		--mc-surface-container-lowest: #0a0f4a !important;
+		--mc-surface-container-low: #080c42 !important;
+		--mc-surface-container: #0e1454 !important;
+		--mc-surface-container-high: #151c61 !important;
+		--mc-surface-container-highest: #1d266f !important;
+		--mc-surface-variant: #1d266f !important;
+		--mc-on-surface: #eaf4fa !important;
+		--mc-on-surface-variant: #a9bac9 !important;
+		--mc-outline: #6d8196 !important;
+		--mc-outline-variant: #3a4a7c !important;
+		--mc-inverse-surface: #d3eaf5 !important;
+		--mc-inverse-on-surface: #00004d !important;
+		--mc-surface-tint: #82c8e5 !important;
+	}
 	html {
 		background-image:
 			linear-gradient(var(--lab-grid) 1px, transparent 1px),
