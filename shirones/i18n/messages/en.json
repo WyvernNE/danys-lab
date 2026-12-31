@@ -52,7 +52,22 @@
 		"servingsLess": "One person less",
 		"servingsMore": "One person more",
 		"servingsReset": "Back to the original",
-		"defaultTag": "Food"
+		"defaultTag": "Food",
+		"nutrition": {
+			"title": "Nutrition facts",
+			"perServing": "Per serving",
+			"total": "Total ({n} serv.)",
+			"of": "of which",
+			"calories": "Energy",
+			"fat": "Fat",
+			"saturatedFat": "saturates",
+			"carbohydrates": "Carbohydrates",
+			"sugars": "sugars",
+			"fiber": "Fibre",
+			"protein": "Protein",
+			"salt": "Salt",
+			"note": "Estimated values, entered by the subject from nutrition tables. The lab did not measure them."
+		}
 	},
 	"lab": {
 		"pillars": {

@@ -61,6 +61,19 @@ content:
         label: Difficulté
         type: string
         description: "Ex. : facile, moyen, difficile"
+      - name: nutrition
+        label: Valeurs nutritionnelles (facultatif, par portion)
+        type: object
+        description: "Valeurs estimées, par portion (pas pour toute la recette). Laisser vide pour ne rien afficher. Source conseillée : valeursnutritives.ch. Même format que CookCLI."
+        fields:
+          - { name: calories, label: Énergie (kcal), type: number }
+          - { name: fat, label: Matières grasses (g), type: number }
+          - { name: saturatedFat, label: dont acides gras saturés (g), type: number }
+          - { name: carbohydrates, label: Glucides (g), type: number }
+          - { name: sugars, label: dont sucres (g), type: number }
+          - { name: fiber, label: Fibres (g), type: number }
+          - { name: protein, label: Protéines (g), type: number }
+          - { name: salt, label: Sel (g), type: number }
       - name: experience
         label: Test (bloc en tête + verdict en fin d'article)
         type: object

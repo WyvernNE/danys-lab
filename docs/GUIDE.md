@@ -177,6 +177,20 @@ Mousser @lait{120%ml} jusqu'à 60 °C.
 - `== Section ==` pour découper les étapes.
 - Couverture : une image `ma-recette.webp` à côté du fichier, ou le champ `image`.
 - Par défaut, la recette reçoit le tag Food et rejoint la série « Food lab ».
+- Valeurs nutritionnelles (facultatif) : un bloc `nutrition` dans l'en-tête, **par portion**,
+  au même format que CookCLI (0.44+). Le site affiche un encadré « Valeurs nutritionnelles »
+  (par portion + total qui suit le sélecteur de portions) avec la mention « valeurs estimées ».
+  Rien n'est calculé : ce sont les chiffres saisis (source conseillée : valeursnutritives.ch).
+
+  ```yaml
+  nutrition:
+    calories: 539 # kcal (ou « 2250 kJ », converti)
+    fat: 18 # g ; sous-ligne : saturated-fat
+    carbohydrates: 32 # g ; sous-ligne : sugars
+    fiber: 4 # g
+    protein: 54 # g
+    salt: 1.2 # g (« 400 mg » est converti)
+  ```
 
 À chaque `pnpm dev` ou `pnpm build`, les recettes sont converties en articles dans
 `shirones/content/<langue>/posts/recettes/` (dossier généré, ignoré par Git : on ne le
