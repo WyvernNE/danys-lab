@@ -64,7 +64,7 @@ content:
       - name: nutrition
         label: Valeurs nutritionnelles (facultatif, par portion)
         type: object
-        description: "Valeurs estimées, par portion (pas pour toute la recette). Laisser vide pour ne rien afficher. Source conseillée : valeursnutritives.ch. Même format que CookCLI."
+        description: "Facultatif : laissé vide, le site calcule les valeurs avec la base suisse (voir « Aliments (valeurs nutritives) »). Rempli, il remplace le calcul. Valeurs par portion, même format que CookCLI."
         fields:
           - { name: calories, label: Énergie (kcal), type: number }
           - { name: fat, label: Matières grasses (g), type: number }
@@ -127,6 +127,34 @@ content:
         label: Recette (Cooklang)
         type: code
         description: "@ingrédient{quantité%unité} · @sel{=1%pincée} (= : ne change pas avec les portions) · #ustensile{} · ~{durée%min} (unités de temps : s, min, h) · > note"
+
+  # ── Correspondances ingrédients → base suisse des valeurs nutritives ──────
+  - name: aliments
+    label: Aliments (valeurs nutritives)
+    type: file
+    path: shirones/nutrition/ingredients.yml
+    format: yaml
+    fields:
+      - name: ingredients
+        label: Ingrédients
+        type: object
+        list: true
+        description: "Relie un ingrédient des recettes à un aliment de la base suisse (naehrwertdaten.ch). Les ingrédients non reliés sont signalés sous l'encadré."
+        fields:
+          - name: names
+            label: Noms dans les recettes (toutes langues)
+            type: string
+            list: true
+            required: true
+          - { name: food, label: Numéro (ID) de l'aliment dans la base, type: number }
+          - {
+              name: factor,
+              label: "Facteur (facultatif, ex. 2 : 1 g de café en grains = 2 g de café en tasse)",
+              type: number,
+            }
+          - { name: piece, label: "Poids d'une pièce en g (facultatif, pour @œuf{2})", type: number }
+          - { name: density, label: "Densité en g/ml (facultatif, 1 par défaut)", type: number }
+          - { name: ignore, label: Ne pas compter, type: boolean, default: false }
 
   # ── Articles de blog ─────────────────────────────────────────────────────
   - name: articles

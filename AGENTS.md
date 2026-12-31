@@ -76,6 +76,10 @@ dans `node_modules/shirones` : on ne le modifie pas, on le configure.
   sponsorisé), `conceptual` (badge « Projet conceptuel »).
 - Rendu de ces blocs : surcharge `src/components/content/Markdown.astro` (retrouve
   l'article par son URL). Calculs : `src/lab/experiences.ts` ; graphiques SVG : `src/lab/charts.ts`.
+- Valeurs nutritionnelles des recettes : `integrations/nutrition.mjs`. Bloc `nutrition` manuel
+  (format CookCLI, par portion) sinon calcul avec la Base de données suisse des valeurs nutritives
+  (`shirones/nutrition/base-suisse.json`, `pnpm nutrition-db`) et les correspondances
+  `shirones/nutrition/ingredients.yml`. Toujours citer la source (condition de réutilisation).
 - Pages ajoutées : `src/pages/dashboard.astro`, `events.astro`, `collab.astro`,
   `experiences.csv.ts`. Textes des pages Events et Collaborer :
   `shirones/content/<code>/spec/events.md` et `collab.md`.

@@ -11,6 +11,7 @@ pnpm-lock.yaml
 shirones/content/
 shirones/recipes/
 shirones/i18n/
+shirones/nutrition/
 
 # HTML injecté tel quel par le thème
 shirones/config/FooterConfig.html

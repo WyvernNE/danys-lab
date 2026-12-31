@@ -66,7 +66,11 @@
 			"fiber": "Fibre",
 			"protein": "Protein",
 			"salt": "Salt",
-			"note": "Estimated values, entered by the subject from nutrition tables. The lab did not measure them."
+			"note": "Estimated values, entered by the subject from nutrition tables. The lab did not measure them.",
+			"computed": "Estimated values, calculated by the System from the recipe quantities (original recipe).",
+			"source": "Source:",
+			"missing": "Not counted, for lack of a match in the database or of a quantity in grams:",
+			"details": "Calculation details"
 		}
 	},
 	"lab": {
