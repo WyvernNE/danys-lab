@@ -527,6 +527,67 @@ const delta =
 	.lab-qty.is-scaled {
 		color: var(--primary);
 	}
+	/* ── Food : valeurs nutritionnelles (facultatif, bloc `nutrition`) ── */
+	.lab-nutrition {
+		margin: 0 0 1.5rem;
+		padding: 0.75rem 1rem;
+		border: 1px solid var(--outline-variant, var(--outline));
+		border-radius: var(--shape-corner-m, 12px);
+		background: var(--surface-container-low, var(--surface-container));
+		max-width: 28rem;
+	}
+	.lab-nutrition__title {
+		margin: 0 0 0.4rem;
+		font-family: var(--lab-mono, ui-monospace, monospace);
+		font-size: 0.8rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--on-surface-variant);
+	}
+	.lab-nutrition__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto auto;
+		font-size: 0.95rem;
+	}
+	.lab-nutrition.is-single .lab-nutrition__grid {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+	.lab-nutrition__row {
+		display: contents;
+	}
+	.lab-nutrition__row > * {
+		padding: 0.3rem 0;
+		border-bottom: 1px solid var(--outline-variant, var(--outline));
+	}
+	.lab-nutrition__row:last-child > * {
+		border-bottom: 0;
+	}
+	.lab-nutrition__row > :not(:first-child) {
+		padding-left: 1.25rem;
+		text-align: right;
+		white-space: nowrap;
+	}
+	.lab-nutrition__row > [role="cell"] {
+		font-family: var(--lab-mono, ui-monospace, monospace);
+		font-variant-numeric: tabular-nums;
+	}
+	.lab-nutrition__row > [role="rowheader"] {
+		font-weight: 500;
+	}
+	.lab-nutrition__row.is-sub > [role="rowheader"] {
+		padding-left: 1rem;
+		font-weight: 400;
+		color: var(--on-surface-variant);
+	}
+	.lab-nutrition__head > * {
+		font-size: 0.8rem;
+		color: var(--on-surface-variant);
+	}
+	.lab-nutrition__note {
+		margin: 0.5rem 0 0;
+		font-size: 0.8rem;
+		color: var(--on-surface-variant);
+	}
 
 	/* ── Tech : fiche outil ── */
 	.lab-tool__list {
@@ -682,6 +743,8 @@ const delta =
 		if (reset) reset.hidden = next === base;
 
 		const article = control.closest(".markdown-content") ?? document;
+		for (const count of article.querySelectorAll<HTMLElement>("[data-servings-count]"))
+			count.textContent = String(next);
 		for (const el of article.querySelectorAll<HTMLElement>(".lab-qty")) {
 			const min = Number(el.dataset.qty) * ratio;
 			const max = el.dataset.qtyMax ? Number(el.dataset.qtyMax) * ratio : null;

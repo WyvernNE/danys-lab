@@ -52,7 +52,22 @@
 		"servingsLess": "Une personne de moins",
 		"servingsMore": "Une personne de plus",
 		"servingsReset": "Revenir à la recette",
-		"defaultTag": "Food"
+		"defaultTag": "Food",
+		"nutrition": {
+			"title": "Valeurs nutritionnelles",
+			"perServing": "Par portion",
+			"total": "Total ({n} pers.)",
+			"of": "dont",
+			"calories": "Énergie",
+			"fat": "Matières grasses",
+			"saturatedFat": "acides gras saturés",
+			"carbohydrates": "Glucides",
+			"sugars": "sucres",
+			"fiber": "Fibres",
+			"protein": "Protéines",
+			"salt": "Sel",
+			"note": "Valeurs estimées, saisies par le sujet à partir de tables nutritionnelles. Le labo ne les a pas mesurées."
+		}
 	},
 	"lab": {
 		"pillars": {
