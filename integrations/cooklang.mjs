@@ -14,6 +14,7 @@ import { fileURLToPath } from "node:url";
 import { Parser, quantity_display } from "@cooklang/cooklang";
 import { currentLocaleCode, LOCALES } from "../shirones/i18n/locales.mjs";
 import { getMessages } from "../shirones/i18n/messages.mjs";
+import { loadNutritionData, nutritionBox } from "./nutrition.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const recipesDir = (code) => join(ROOT, "shirones/recipes", code);
@@ -185,113 +186,7 @@ function servingsControl(base, t) {
 	].join("");
 }
 
-// ── Valeurs nutritionnelles ─────────────────────────────────────────────────
-//
-// Bloc `nutrition` de l'en-tête, au format de CookCLI (0.44+) : valeurs PAR
-// PORTION, saisies à la main (rien n'est calculé). Un nombre seul est dans
-// l'unité par défaut (kcal, g) ; « 539 kcal », « 2250 kJ », « 400 mg » sont
-// convertis. Les clés suivent les noms de CookCLI : nom schema.org
-// (`fatContent`…) ou alias (`fat`, `saturated-fat`, `carbs`…), sans tenir
-// compte de la casse, des tirets, des soulignés ni des espaces.
-const NUTRIENTS = [
-	{ id: "calories", keys: ["calories", "kcal", "cal", "energy"], unit: "kcal" },
-	{ id: "fat", keys: ["fatContent", "lipids", "fat", "fats", "lipid"], unit: "g" },
-	{ id: "saturatedFat", keys: ["saturatedFatContent", "saturated-fat"], unit: "g", sub: true },
-	{ id: "carbohydrates", keys: ["carbohydrateContent", "carbohydrates", "carbohydrate", "carbs"], unit: "g" },
-	{ id: "sugars", keys: ["sugarContent", "sugars", "sugar"], unit: "g", sub: true },
-	{ id: "fiber", keys: ["fiberContent", "fibers", "fiber", "fibre", "fibres"], unit: "g" },
-	{ id: "protein", keys: ["proteinContent", "proteins", "protein"], unit: "g" },
-	{ id: "salt", keys: ["salt"], unit: "g" },
-];
-const normalizeKey = (k) =>
-	String(k)
-		.replace(/[-_\s]/g, "")
-		.toLowerCase();
-const MASS_IN_G = { g: 1, gr: 1, gram: 1, grams: 1, mg: 1e-3, milligram: 1e-3, milligrams: 1e-3 };
-const ENERGY_IN_KCAL = {
-	kcal: 1,
-	cal: 1,
-	calorie: 1,
-	calories: 1,
-	kj: 1 / 4.184,
-	kilojoule: 1 / 4.184,
-	kilojoules: 1 / 4.184,
-};
-
-/** Valeur d'un nutriment dans son unité (kcal ou g), sinon null. */
-export function nutrientAmount(value, unit) {
-	if (typeof value === "number") return Number.isFinite(value) && value >= 0 ? value : null;
-	const match = /^\s*(\d+(?:[.,]\d+)?)\s*%?\s*([a-zA-Zµ]*)\s*$/.exec(String(value ?? ""));
-	if (!match) return null;
-	const n = Number(match[1].replace(",", "."));
-	const written = match[2].toLowerCase();
-	if (!written) return n;
-	const factor = (unit === "kcal" ? ENERGY_IN_KCAL : MASS_IN_G)[written];
-	return factor ? n * factor : null;
-}
-
-/** Lit le bloc `nutrition` : [{ id, unit, sub, value }] dans l'ordre d'affichage. */
-export function readNutrition(raw) {
-	if (!raw || typeof raw !== "object") return [];
-	const entries = Object.entries(raw instanceof Map ? Object.fromEntries(raw) : raw);
-	const rows = [];
-	for (const nutrient of NUTRIENTS) {
-		const wanted = nutrient.keys.map(normalizeKey);
-		const entry = entries.find(([k]) => wanted.includes(normalizeKey(k)));
-		const value = entry ? nutrientAmount(entry[1], nutrient.unit) : null;
-		if (value !== null) rows.push({ ...nutrient, value });
-	}
-	return rows;
-}
-
-const roundNutrient = (n, unit) => (unit === "kcal" ? Math.round(n) : Math.round(n * 10) / 10);
-
-/**
- * Encadré « Valeurs nutritionnelles » : colonne par portion (fixe) et colonne
- * pour toute la recette, qui suit le sélecteur de portions (spans .lab-qty).
- * Grille ARIA plutôt que <table> : le thème impose aux tableaux un habillage
- * (défilement, rembourrage !important) qu'on ne peut pas surcharger proprement.
- */
-function nutritionBox(raw, base, t, code) {
-	const rows = readNutrition(raw);
-	if (!rows.length) return "";
-	const n = t.nutrition;
-	// Sans nombre de portions, pas de colonne « Total ».
-	const total = base ?? 1;
-	const number = new Intl.NumberFormat(code, { maximumFractionDigits: 1 });
-	const cell = (value, unit) => `${number.format(roundNutrient(value, unit))} ${unit}`;
-	const head = [
-		`<div role="row" class="lab-nutrition__row lab-nutrition__head">`,
-		`<span role="columnheader"></span>`,
-		`<span role="columnheader">${n.perServing}</span>`,
-		base
-			? `<span role="columnheader">${n.total.replace("{n}", `<span data-servings-count>${total}</span>`)}</span>`
-			: "",
-		`</div>`,
-	].join("");
-	const body = rows
-		.map((r) =>
-			[
-				`<div role="row" class="lab-nutrition__row${r.sub ? " is-sub" : ""}">`,
-				`<span role="rowheader">${r.sub ? `${n.of} ` : ""}${n[r.id]}</span>`,
-				`<span role="cell">${cell(r.value, r.unit)}</span>`,
-				base
-					? `<span role="cell"><span class="lab-qty" data-qty="${r.value * total}" data-unit="${r.unit}">${cell(r.value * total, r.unit)}</span></span>`
-					: "",
-				`</div>`,
-			].join(""),
-		)
-		.join("");
-	return [
-		`<section class="lab-nutrition${base ? "" : " is-single"}" aria-labelledby="lab-nutrition-title">`,
-		`<p class="lab-nutrition__title" id="lab-nutrition-title">${n.title}</p>`,
-		`<div role="table" aria-labelledby="lab-nutrition-title" class="lab-nutrition__grid">${head}${body}</div>`,
-		`<p class="lab-nutrition__note">${n.note}</p>`,
-		`</section>`,
-	].join("");
-}
-
-function renderBody(recipe, metadata, t, nutrition, code) {
+function renderBody(recipe, metadata, t, nutrition) {
 	const out = [];
 
 	// Notes placées avant la première étape : introduction de l'article.
@@ -328,7 +223,7 @@ function renderBody(recipe, metadata, t, nutrition, code) {
 	}
 
 	// Valeurs nutritionnelles (facultatif : bloc `nutrition` de l'en-tête)
-	const box = nutritionBox(nutrition, base, t, code);
+	const box = nutritionBox(nutrition, recipe, base, t);
 	if (box) out.push(box, "");
 
 	// Matériel
@@ -399,6 +294,7 @@ export function convertRecipes(code = currentLocaleCode(), logger = {}) {
 	const log = logger.log ?? console.log;
 	const warn = logger.warn ?? console.warn;
 	const t = getMessages(code).recipes;
+	const nutritionData = loadNutritionData();
 	const RECIPES_DIR = recipesDir(code);
 	const OUTPUT_DIR = outputDir(code);
 
@@ -447,7 +343,7 @@ export function convertRecipes(code = currentLocaleCode(), logger = {}) {
 		const note = `<!-- Généré depuis ${relative(ROOT, file)} : modifie la recette, pas ce fichier. -->\n\n`;
 		writeFileSync(
 			join(outDir, "index.md"),
-			`${header}\n${note}${renderBody(recipe, metadata, t, raw.nutrition, code)}`,
+			`${header}\n${note}${renderBody(recipe, metadata, t, { ...nutritionData, manual: raw.nutrition, code, file: `${code}/${name}`, warn })}`,
 		);
 	}
 	log(`[cooklang] ${code} : ${files.length} recette(s) convertie(s)`);

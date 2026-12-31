@@ -66,7 +66,11 @@
 			"fiber": "Fibres",
 			"protein": "Protéines",
 			"salt": "Sel",
-			"note": "Valeurs estimées, saisies par le sujet à partir de tables nutritionnelles. Le labo ne les a pas mesurées."
+			"note": "Valeurs estimées, saisies par le sujet à partir de tables nutritionnelles. Le labo ne les a pas mesurées.",
+			"computed": "Valeurs estimées, calculées par le Système à partir des quantités de la recette (recette de base).",
+			"source": "Source :",
+			"missing": "Non comptés, faute de correspondance dans la base ou de quantité en grammes :",
+			"details": "Détail du calcul"
 		}
 	},
 	"lab": {

@@ -1,0 +1,28 @@
+# Correspondances entre les ingrédients des recettes et les aliments de la
+# Base de données suisse des valeurs nutritives (OSAV, naehrwertdaten.ch).
+# Sert à calculer l'encadré « Valeurs nutritionnelles » quand une recette n'a
+# pas de bloc `nutrition` écrit à la main.
+#
+# - names  : le nom de l'ingrédient tel qu'écrit dans les recettes, dans
+#            toutes les langues (@lait d'avoine{…}, @oat milk{…}).
+# - food   : numéro (ID) de l'aliment dans la base (voir base-suisse.json ou
+#            la recherche sur naehrwertdaten.ch).
+# - factor : facultatif, grammes d'aliment par gramme d'ingrédient (ex. 2 pour
+#            du café en grains compté comme café en tasse).
+# - piece  : facultatif, poids en grammes d'une pièce, pour les quantités
+#            sans unité (@œuf{2}).
+# - density: facultatif, g/ml, si la base n'en donne pas (1 par défaut).
+# - ignore : true pour ne pas compter l'ingrédient sans le signaler.
+#
+# Unités converties : g, kg, mg, ml, cl, dl, l, c. à café / tsp (5 ml),
+# c. à soupe / tbsp (15 ml), pincée / pinch (0,4 g).
+ingredients:
+  - names: [café en grains, coffee beans]
+    food: 994 # Café, noir, non sucré
+    factor: 2 # ratio 1:2 : 18 g de grains donnent environ 36 g de café en tasse
+  - names: [eau, water]
+    food: 47 # Eau potable (en moyenne en Suisse)
+  - names: [lait d'avoine, oat milk]
+    food: 14114 # Boisson à base d'avoine
+  - names: [sirop d'érable, maple syrup]
+    food: 14093 # Sirop d'érable
